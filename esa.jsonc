@@ -1,0 +1,14 @@
+{
+  // 阿里云 ESA「函数和 Pages」标准配置文件
+  // 控制台导入 GitHub 仓库或使用 esa-cli 部署时自动生效
+  "name": "xmas-star-card",
+  "entry": "./src/index.js",
+  "installCommand": "",
+  "buildCommand": "",
+  "assets": {
+    "directory": "./public",
+    "notFoundStrategy": "singlePageApplication"
+  },
+  // 仅 /api/* 走边缘函数读写 KV；首页与静态资源直接由边缘节点缓存极速返回，省 Credits
+  "edgeFunctionFirst": ["/api/*"]
+}
