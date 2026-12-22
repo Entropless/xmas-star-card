@@ -196,6 +196,52 @@
     0%, 100% { transform: rotate(-5deg); }
     50% { transform: rotate(5deg); }
   }
+  .wish-charm.has-photo-thumb .charm-body {
+    width: 38px;
+    height: 46px;
+  }
+  .charm-photo-card {
+    position: relative;
+    width: 34px;
+    height: 40px;
+    margin-top: 5px;
+    padding: 3px 3px 7px;
+    border-radius: 3.5px;
+    background: linear-gradient(180deg, #fffdf7 0%, #f3e6cb 100%);
+    border: 1.2px solid rgba(232, 191, 108, 0.92);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65), 0 0 10px rgba(255, 224, 146, 0.42);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .charm-photo-string {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.6px;
+    height: 6px;
+    background: #f7d788;
+  }
+  .charm-photo-clip {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 4.5px;
+    border-radius: 1.2px;
+    background: #f2c464;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .charm-photo-thumb {
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5px;
+    object-fit: cover;
+    display: block;
+    background: #14223a;
+  }
 
   /* Subtle pulsing surprise ring around unread hanging gift envelopes */
   .charm-pulse {
@@ -1319,6 +1365,13 @@
     color: #3d2a18;
     position: relative;
   }
+  .polaroid-frame.zoom-reveal {
+    animation: photoZoomIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes photoZoomIn {
+    0% { transform: scale(0.76) translateY(12px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
   .polaroid-img-wrap {
     position: relative;
     width: 100%;
@@ -1422,38 +1475,81 @@
   }
   .heart-hold-tip { font-size: 11px; color: #fce3a8; letter-spacing: 0.06em; }
 
-  /* 3. Gift 3-Tap Unbox + 4 Reveal Templates */
+  /* 3. Gift Hold-to-Inflate & Pop Reveal (Zero Hints, Idle Wiggle Prompt) */
   .gift-unbox-stage {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 14px 8px;
+    justify-content: center;
+    min-height: 176px;
+    padding: 20px 8px;
+    overflow: visible;
+  }
+  .gift-charge-aura {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 112px;
+    margin-left: -56px;
+    margin-top: -56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 128, 0.52) 0%, rgba(255, 118, 92, 0.22) 52%, transparent 74%);
+    border: 2px solid rgba(255, 224, 138, 0.45);
+    opacity: 0;
+    transform: scale(0.7);
+    pointer-events: none;
+    z-index: 0;
   }
   .gift-box-btn {
     position: relative;
-    width: 112px;
-    height: 108px;
+    z-index: 2;
+    width: 116px;
+    height: 112px;
     border: none;
     background: transparent;
     cursor: pointer;
     padding: 0;
-    transition: transform 0.15s ease;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    will-change: transform, filter;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 14px rgba(255, 212, 110, 0.28));
+    animation: giftIdleWiggle 2.35s ease-in-out infinite;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
-  .gift-box-btn.shake { animation: giftShake 0.36s ease; }
-  @keyframes giftShake {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    20% { transform: rotate(-10deg) scale(1.06); }
-    45% { transform: rotate(10deg) scale(1.08); }
-    70% { transform: rotate(-6deg) scale(1.04); }
+  .gift-box-btn.holding {
+    animation: none;
+    transition: none;
   }
-  .gift-tap-progress {
-    font-size: 12px;
-    color: #ffe39c;
-    background: rgba(246, 213, 138, 0.14);
-    border: 1px solid rgba(246, 213, 138, 0.35);
-    padding: 5px 12px;
-    border-radius: 999px;
+  .gift-box-btn.bursting {
+    animation: none;
+    transform: scale(1.92) !important;
+    opacity: 0;
+    transition: transform 0.22s ease-out, opacity 0.2s ease-out;
+    pointer-events: none;
+  }
+  @keyframes giftIdleWiggle {
+    0%, 54%, 100% { transform: rotate(0deg) scale(1); }
+    62% { transform: rotate(-7deg) scale(1.04) translateY(-3px); }
+    70% { transform: rotate(7deg) scale(1.06) translateY(-5px); }
+    78% { transform: rotate(-5deg) scale(1.03) translateY(-2px); }
+    86% { transform: rotate(4deg) scale(1.01); }
+    92% { transform: rotate(-2deg) scale(1); }
+  }
+  .gift-pop-spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 6;
+    box-shadow: 0 0 10px currentColor;
+    transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.58s ease;
   }
   .gift-voucher-card {
     position: relative;
@@ -1570,29 +1666,94 @@
   }
   .blind-card.dimmed { opacity: 0.42; }
 
-  /* 4. Vinyl Voice Player */
+  /* 4. Vinyl Voice Player (Zero Prompts, Motion-Driven) */
   .vinyl-player-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 8px 4px 4px;
+    gap: 14px;
+    padding: 16px 4px 10px;
   }
-  .vinyl-disc {
-    width: 104px;
-    height: 104px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 50% 50%, #f6d58a 0 14%, #9e1c2b 14% 34%, #111622 34% 100%),
-      repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0 1px, transparent 1px 4px);
-    border: 2px solid rgba(248, 216, 138, 0.72);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(248, 206, 114, 0.25);
+  .vinyl-btn-stage {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
     display: grid;
     place-items: center;
-    animation: spinSlow 6s linear infinite;
-    animation-play-state: paused;
+    -webkit-tap-highlight-color: transparent;
   }
-  .vinyl-disc.playing { animation-play-state: running; }
+  .vinyl-pulse-ring {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(250, 218, 138, 0.62);
+    animation: vinylSonar 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  .vinyl-pulse-ring.r2 { animation-delay: 1.1s; }
+  .vinyl-btn-stage.playing .vinyl-pulse-ring {
+    border-color: rgba(255, 232, 168, 0.78);
+    animation-duration: 1.5s;
+  }
+  @keyframes vinylSonar {
+    0% { transform: scale(0.86); opacity: 0.9; }
+    100% { transform: scale(1.24); opacity: 0; }
+  }
+  .vinyl-disc {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, #f6d58a 0 12%, #9e1c2b 12% 35%, #111622 35% 100%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09) 0 1px, transparent 1px 4px);
+    border: 2px solid rgba(248, 216, 138, 0.78);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(248, 206, 114, 0.28);
+    display: grid;
+    place-items: center;
+    animation: spinSlow 5.5s linear infinite;
+    animation-play-state: paused;
+    transition: box-shadow 0.28s ease;
+  }
+  .vinyl-disc.idle-hint {
+    animation: vinylIdleNudge 2.6s ease-in-out infinite;
+  }
+  .vinyl-disc.playing {
+    animation: spinSlow 5.5s linear infinite;
+    animation-play-state: running;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 216, 120, 0.52);
+  }
+  @keyframes vinylIdleNudge {
+    0%, 60%, 100% { transform: scale(1) rotate(0deg); }
+    72% { transform: scale(1.06) rotate(10deg); }
+    84% { transform: scale(1.03) rotate(-6deg); }
+  }
+  .vinyl-play-badge {
+    position: relative;
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe7a8 0%, #c88b28 100%);
+    color: #201202;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52), 0 0 0 2px rgba(255, 248, 224, 0.75);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+  .vinyl-btn-stage:active .vinyl-play-badge { transform: scale(0.9); }
+  .vinyl-btn-stage:not(.playing) .vinyl-play-badge {
+    animation: badgeBreath 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes badgeBreath {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
   .voice-wave-bars {
     display: flex;
     align-items: center;
@@ -1607,26 +1768,17 @@
     background: linear-gradient(180deg, #fff0ba, #e2a238);
     transition: height 0.15s ease;
   }
+  .voice-wave-bars.idle-breath span {
+    animation: eqIdleBreath 1.8s ease-in-out infinite alternate;
+  }
   .voice-wave-bars.playing span {
-    animation: eqBounce 0.75s ease-in-out infinite alternate;
+    animation: eqBounce 0.7s ease-in-out infinite alternate;
   }
   .voice-wave-bars span:nth-child(2n) { animation-delay: 0.15s; }
   .voice-wave-bars span:nth-child(3n) { animation-delay: 0.3s; }
   .voice-wave-bars span:nth-child(4n) { animation-delay: 0.45s; }
+  @keyframes eqIdleBreath { 0% { height: 4px; opacity: 0.45; } 100% { height: 10px; opacity: 0.85; } }
   @keyframes eqBounce { 0% { height: 5px; } 100% { height: 24px; } }
-  .voice-play-btn {
-    border: none;
-    padding: 9px 22px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f3cd7a, #c78b2a);
-    color: #201202;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(236, 184, 78, 0.35);
-  }
-  .voice-duck-note { font-size: 11px; color: rgba(249, 223, 160, 0.72); text-align: center; }
-
   /* 5. Fortune Stick Tube & Slip */
   .fortune-stage {
     display: flex;
@@ -1759,7 +1911,7 @@
               <path d="M3 8c-1 2.5-1 5.5 0 8M21 8c1 2.5 1 5.5 0 8"/>
             </svg>
           </button>
-          <button class="circle-btn" id="musicToggleBtn" type="button" title="圣诞配乐开关">♪</button>
+          <button class="circle-btn" id="musicToggleBtn" type="button" title="轻点切换圣诞歌曲 · 长按关闭音乐">♪</button>
           <button class="circle-btn" id="replayExperienceBtn" type="button" title="重开圣诞惊喜">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
@@ -2021,7 +2173,6 @@
       <div class="wish-card-dialog">
         <div class="wish-tag-head">
           <span id="modalIndexTag">✨ 树上惊喜</span>
-          <span id="modalFromTag">Merry Christmas</span>
         </div>
         <div class="wish-dialog-title" id="modalTitle">圣诞惊喜</div>
         <div class="modal-stage-area" id="modalStageArea"></div>
@@ -2306,7 +2457,7 @@
       {
         type: "voice",
         label: "听听我的圣诞语音",
-        text: "点下方按钮收听圣诞小彩蛋（送礼人点击左上角「✎」图标即可在手机网页里录下你的原声祝福哦！）",
+        text: "",
         audio: "",
         duration: 4
       }
@@ -3221,8 +3372,8 @@
   }
   const gl = acquireWebGLContext();
 
-  const N_TRUNK        = 1050;  // Role 0: Organic curved core trunk + root flare + inner branch stems
-  const N_SPIRAL       = 6850;  // Role 1: Golden spiral garland + tiered bough bridges + lush volumetric pine tree
+  const N_TRUNK        = 550;   // Role 0: Slightly more visible glowing curved trunk + root flare
+  const N_SPIRAL       = 6850;  // Role 1: Golden spiral garland + soft-focus branching skeleton + lush interior
   const N_COMET_HEAD   = 24;    // Role 2 (aux.x < 0.5): Blazing comet core + tight coma + thick bright head/neck
   const N_COMET_SPINE  = 220;   // Role 2 (0.5..1.5): Cohesive unbroken thick-to-thin glowing comet core stream
   const N_COMET_PLUME  = 220;   // Role 2 (1.5..2.5): Tapered volumetric outer comet body (thick front -> thin tail)
@@ -3693,8 +3844,8 @@
           float baseEnergy = ((aRole < 0.5) ? 0.64 : mix(0.62, 0.90, isMainSpiral)) * energyScale;
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
-          alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.16, 1.0);
-          vMode = (isMainSpiral > 0.5 && aSize > 3.55 && settled > 0.5) ? 1.0 : 0.0;
+          alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.14, 1.0);
+          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 3.55 && settled > 0.5) ? 1.0 : 0.0);
         }
 
         vec4 mvPos = uView * vec4(pos, 1.0);
@@ -3832,47 +3983,30 @@
       cursor++;
     }
 
-    // ROLE 0: Organic Curved Trunk + Root Flare + Inner Branch Stems (1,050)
-    const N_TRUNK_CORE = 450;
+    // ROLE 0: Slightly More Visible Soft-Glowing Trunk + Root Flare (550)
     for (let i = 0; i < N_TRUNK; i++) {
       const ground = randomGroundDebrisPos();
-      if (i < N_TRUNK_CORE) {
-        const hFrac = Math.pow(i / N_TRUNK_CORE, 0.90);
-        const y = -2.30 + hFrac * 4.02; // extends seamlessly up to y = +1.72
-        const [cx, cz] = getTrunkCenter(hFrac);
-        const rootFlare = Math.exp(-hFrac * 10.2) * 0.25;
-        const baseR = 0.175 * Math.pow(1.0 - hFrac * 0.86, 1.12) + rootFlare;
-        const ang = i * 2.39996 + Math.sin(hFrac * 9.0) * 0.4;
-        const noiseR = baseR * (0.38 + 0.68 * Math.sqrt(Math.random())) * (0.85 + 0.24 * Math.sin(ang * 3.0 + hFrac * 6.0));
-        const tx = cx + Math.cos(ang) * noiseR;
-        const tz = cz + Math.sin(ang) * noiseR;
-        const blendTop = Math.max(0, (hFrac - 0.22) / 0.78);
-        const col = [
-          (0.88 - 0.34 * blendTop) + Math.random() * 0.10,
-          (0.54 + 0.24 * blendTop) + Math.random() * 0.09,
-          (0.22 + 0.18 * blendTop) + Math.random() * 0.07
-        ];
-        pushP(ground, [tx, y, tz], col, 2.0 + Math.random() * 1.05, 0, hFrac * 0.88, [0, 0.92, 0]);
+      const hFrac = Math.pow(i / N_TRUNK, 0.88);
+      const y = -2.30 + hFrac * 4.06; // extends seamlessly up to y = +1.76
+      const [cx, cz] = getTrunkCenter(hFrac);
+      const rootFlare = Math.exp(-hFrac * 9.8) * 0.28;
+      const baseR = 0.205 * Math.pow(1.0 - hFrac * 0.84, 1.05) + rootFlare;
+      const ang = i * 2.39996 + Math.sin(hFrac * 9.0) * 0.35;
+      const isSoftCore = (i % 3 !== 0);
+      const noiseR = baseR * (isSoftCore ? (0.18 + 0.58 * Math.sqrt(Math.random())) : (0.58 + 0.44 * Math.random()))
+        * (0.88 + 0.18 * Math.sin(ang * 3.0 + hFrac * 5.5));
+      const tx = cx + Math.cos(ang) * noiseR;
+      const tz = cz + Math.sin(ang) * noiseR;
+      const blendTop = Math.max(0, (hFrac - 0.28) / 0.72);
+      const col = [
+        (0.94 - 0.28 * blendTop) + Math.random() * 0.06,
+        (0.60 + 0.18 * blendTop) + Math.random() * 0.08,
+        (0.26 + 0.14 * blendTop) + Math.random() * 0.06
+      ];
+      if (isSoftCore) {
+        pushP(ground, [tx, y, tz], col, 3.2 + Math.random() * 1.4, 0, hFrac * 0.88, [0, 0.78, 1.0]);
       } else {
-        const idx = i - N_TRUNK_CORE;
-        const p = 0.02 + Math.pow(idx / (N_TRUNK - N_TRUNK_CORE), 0.92) * 0.90;
-        const strand = idx % 6;
-        const baseAngle = (strand / 6) * Math.PI * 2;
-        const spiralAng = p * Math.PI * 2 * SPIRAL_TURNS + baseAngle;
-        const coneR = getSpiralRadius(p);
-        const [cx, cz] = getTrunkCenter(p);
-        const bridgeFrac = 0.06 + Math.random() * 0.78;
-        const brR = coneR * bridgeFrac;
-        const twistAng = spiralAng - (1.0 - bridgeFrac) * 0.48 + (Math.random() - 0.5) * 0.20;
-        const y = TREE_BOTTOM_Y + p * TREE_HEIGHT - Math.pow(bridgeFrac, 1.35) * 0.14 + (Math.random() - 0.5) * 0.07;
-        const tx = cx + Math.cos(twistAng) * brR;
-        const tz = cz + Math.sin(twistAng) * brR;
-        const col = [
-          0.80 * (1.0 - bridgeFrac) + 0.24 * bridgeFrac + Math.random() * 0.07,
-          0.52 * (1.0 - bridgeFrac) + 0.76 * bridgeFrac + Math.random() * 0.07,
-          0.22 * (1.0 - bridgeFrac) + 0.48 * bridgeFrac + Math.random() * 0.07
-        ];
-        pushP(ground, [tx, y, tz], col, 1.80 + Math.random() * 0.90, 0, p, [0, 0.82, 0]);
+        pushP(ground, [tx, y, tz], col, 2.0 + Math.random() * 0.9, 0, hFrac * 0.88, [0, 0.92, 0.0]);
       }
     }
 
@@ -3909,51 +4043,120 @@
       pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0]);
     }
 
-    // ROLE 1b: Structured Tiered Pine Bough Bridges (1,900) — weaves trunk seamlessly into spiral silhouette
-    const N_BOUGH_BRIDGES = 1900;
-    const BOUGH_TIERS = 14;
-    for (let i = 0; i < N_BOUGH_BRIDGES; i++) {
-      const ground = randomGroundDebrisPos();
-      const tier = i % BOUGH_TIERS;
-      const tierFrac = tier / (BOUGH_TIERS - 1);
-      const pBase = 0.02 + tierFrac * 0.91;
-      const boughsInTier = Math.round(7 - tierFrac * 1.5);
-      const boughIdx = Math.floor(i / BOUGH_TIERS) % Math.max(4, boughsInTier);
-      const boughAng = (boughIdx / Math.max(4, boughsInTier)) * Math.PI * 2 + tier * 0.72 + (Math.random() - 0.5) * 0.10;
-      const bridgeFrac = 0.06 + Math.random() * 0.90;
-      const p = Math.max(0.01, Math.min(0.98, pBase + (Math.random() - 0.5) * 0.026));
-      const coneR = getSpiralRadius(p);
-      const [cx, cz] = getTrunkCenter(p);
-
-      const archDroop = -Math.pow(bridgeFrac, 1.45) * 0.16 * (1.0 - p * 0.5);
-      const scatterAng = (Math.random() - 0.5) * (0.14 + 0.12 * (1.0 - bridgeFrac));
-      const r = coneR * bridgeFrac;
-      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + archDroop + (Math.random() - 0.5) * 0.055;
-      const tx = cx + Math.cos(boughAng + scatterAng) * r;
-      const tz = cz + Math.sin(boughAng + scatterAng) * r;
-
-      let col, sz;
-      const rnd = Math.random();
-      if (bridgeFrac > 0.78 && rnd < 0.34) {
-        col = [1.0, 0.89 + Math.random() * 0.08, 0.56 + Math.random() * 0.16];
-        sz = 2.0 + Math.random() * 0.95;
-      } else if (bridgeFrac > 0.72 && rnd < 0.44) {
-        col = [0.76, 0.94, 1.0];
-        sz = 1.9 + Math.random() * 0.85;
-      } else {
-        const gMix = bridgeFrac;
-        col = [
-          0.14 + 0.16 * (1.0 - gMix) + Math.random() * 0.08,
-          0.56 + 0.24 * gMix + Math.random() * 0.12,
-          0.34 + 0.18 * gMix + Math.random() * 0.10
-        ];
-        sz = 1.65 + Math.random() * 0.88;
+    // ROLE 1b: Soft-Focus Branching Skeleton (2,400) — primary conifer boughs + V-shaped forking twigs
+    // Connects the glowing trunk continuously to the outer spiral with dreamy soft-glow depth
+    const N_BRANCH_SKELETON = 2400;
+    const BRANCH_TIERS = 10;
+    const branchSpecs = [];
+    for (let t = 0; t < BRANCH_TIERS; t++) {
+      const tf = t / (BRANCH_TIERS - 1);
+      const pTier = 0.04 + tf * 0.84;
+      const count = (t < 6) ? 6 : 5;
+      const rotOff = t * 0.68;
+      for (let b = 0; b < count; b++) {
+        const ang = (b / count) * Math.PI * 2 + rotOff + (Math.random() - 0.5) * 0.14;
+        branchSpecs.push({ p: pTier, ang, isMain: true, startS: 0.0, endS: 1.0, yawDelta: 0 });
       }
-      pushP(ground, [tx, y, tz], col, sz, 1, p, [0.16 + 0.24 * bridgeFrac, 0.72, 0]);
+    }
+    const perBough = Math.floor(N_BRANCH_SKELETON / branchSpecs.length);
+    let bPlaced = 0;
+    for (let bi = 0; bi < branchSpecs.length && bPlaced < N_BRANCH_SKELETON; bi++) {
+      const spec = branchSpecs[bi];
+      const budget = (bi === branchSpecs.length - 1) ? (N_BRANCH_SKELETON - bPlaced) : perBough;
+      const p = spec.p;
+      const coneR = getSpiralRadius(p);
+      const trunkR = 0.205 * Math.pow(Math.max(0.05, 1.0 - p * 0.84), 1.05);
+      const [cx, cz] = getTrunkCenter(p);
+      const mainBudget = Math.round(budget * 0.58);
+      const twigBudget = budget - mainBudget;
+
+      // Helper: sample a point along the gently drooping primary bough arch
+      const boughPoint = (s) => {
+        const r = (trunkR * 0.6) + (coneR * 0.98 - trunkR * 0.6) * s;
+        const arch = Math.sin(s * Math.PI * 0.85) * 0.07 - Math.pow(s, 1.7) * 0.24 * (1.0 - p * 0.55);
+        const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + arch;
+        const x = cx + Math.cos(spec.ang) * r;
+        const z = cz + Math.sin(spec.ang) * r;
+        return [x, y, z, r];
+      };
+
+      // Primary continuous bough from trunk to outer spiral
+      for (let k = 0; k < mainBudget && bPlaced < N_BRANCH_SKELETON; k++) {
+        const ground = randomGroundDebrisPos();
+        const s = (k + Math.random() * 0.9) / Math.max(1, mainBudget);
+        const [bx, by, bz] = boughPoint(Math.min(1, s));
+        const tubeR = (0.048 * (1.0 - s * 0.52)) * (1.0 - p * 0.42);
+        const jitA = Math.random() * Math.PI * 2;
+        const jitM = Math.sqrt(Math.random()) * tubeR;
+        const tx = bx + Math.cos(jitA) * jitM;
+        const ty = by + (Math.random() - 0.5) * tubeR * 1.1;
+        const tz = bz + Math.sin(jitA) * jitM;
+
+        // Warm amber-wood near trunk -> soft luminous pine-gold toward spiral edge
+        const warmMix = Math.max(0, 1.0 - s * 1.35);
+        const col = [
+          0.22 + 0.68 * warmMix + Math.random() * 0.08,
+          0.62 - 0.04 * warmMix + 0.14 * s + Math.random() * 0.08,
+          0.42 - 0.18 * warmMix + 0.12 * s + Math.random() * 0.08
+        ];
+        const sz = (3.4 + (1.0 - s * 0.35) * 1.1) + Math.random() * 0.6;
+        const eScale = 0.44 + 0.12 * warmMix + 0.04 * s;
+        pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.18 + 0.32 * s, eScale, 1.0]);
+        bPlaced++;
+      }
+
+      // Two V-shaped secondary forking twigs per bough (at s ≈ 0.42 & s ≈ 0.68)
+      const forks = [
+        { s0: 0.42, dir: -1, spread: 0.48 + (bi % 2) * 0.12 },
+        { s0: 0.68, dir:  1, spread: 0.44 + ((bi + 1) % 2) * 0.14 }
+      ];
+      for (let fi = 0; fi < forks.length; fi++) {
+        const fk = forks[fi];
+        const [fx0, fy0, fz0, fr0] = boughPoint(fk.s0);
+        const forkAng = spec.ang + fk.dir * fk.spread;
+        const fCount = (fi === 0) ? Math.floor(twigBudget * 0.55) : (twigBudget - Math.floor(twigBudget * 0.55));
+        const endR = coneR * 0.96;
+        const ex = cx + Math.cos(forkAng) * endR;
+        const ez = cz + Math.sin(forkAng) * endR;
+        const ey = fy0 - 0.11 * (1.0 - p * 0.5);
+
+        for (let k = 0; k < fCount && bPlaced < N_BRANCH_SKELETON; k++) {
+          const ground = randomGroundDebrisPos();
+          const u = (k + Math.random() * 0.9) / Math.max(1, fCount);
+          const tubeR = (0.036 * (1.0 - u * 0.5)) * (1.0 - p * 0.42);
+          const tx = fx0 + (ex - fx0) * u + (Math.random() - 0.5) * tubeR * 2.0;
+          const ty = fy0 + (ey - fy0) * u + Math.sin(u * Math.PI) * 0.025 + (Math.random() - 0.5) * tubeR * 1.4;
+          const tz = fz0 + (ez - fz0) * u + (Math.random() - 0.5) * tubeR * 2.0;
+          const tipGlow = u > 0.78 ? 1.0 : 0.0;
+          const col = tipGlow
+            ? [0.96, 0.88 + Math.random() * 0.08, 0.56 + Math.random() * 0.14]
+            : [
+                0.18 + 0.14 * (1.0 - u) + Math.random() * 0.07,
+                0.62 + 0.16 * u + Math.random() * 0.09,
+                0.42 + 0.10 * u + Math.random() * 0.08
+              ];
+          const sz = tipGlow ? (3.0 + Math.random() * 0.9) : (3.1 + Math.random() * 1.0);
+          const eScale = tipGlow ? 0.56 : 0.46;
+          pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.24 + 0.30 * u, eScale, 1.0]);
+          bPlaced++;
+        }
+      }
+    }
+    // Fill any rounding remainder smoothly along lower soft branches
+    while (bPlaced < N_BRANCH_SKELETON) {
+      const ground = randomGroundDebrisPos();
+      const p = 0.06 + Math.random() * 0.76;
+      const s = 0.15 + Math.random() * 0.80;
+      const ang = Math.random() * Math.PI * 2;
+      const r = getSpiralRadius(p) * s;
+      const [cx, cz] = getTrunkCenter(p);
+      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT - Math.pow(s, 1.6) * 0.20;
+      pushP(ground, [cx + Math.cos(ang) * r, y, cz + Math.sin(ang) * r], [0.22, 0.66, 0.44], 3.4, 1, p, [0.22, 0.44, 1.0]);
+      bPlaced++;
     }
 
-    // ROLE 1c: Secondary Shimmer Garland + Lush Volumetric Pine Interior Fill (3,400)
-    const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_BOUGH_BRIDGES;
+    // ROLE 1c: Secondary Shimmer Garland + Sparkling Pine Interior (2,900)
+    const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_BRANCH_SKELETON;
     for (let i = 0; i < N_VOL_TREE; i++) {
       const ground = randomGroundDebrisPos();
       const strand = (i % 4) + 1;
@@ -3976,18 +4179,18 @@
         isMain = 0.55;
         eScale = 0.94;
       } else {
-        depthFrac = 0.12 + 0.86 * Math.pow(Math.random(), 0.72);
+        depthFrac = 0.14 + 0.84 * Math.pow(Math.random(), 0.70);
         angOffset = (Math.random() - 0.5) * (0.34 + (1.0 - depthFrac) * 0.42);
         yDroop = -depthFrac * 0.11 + (Math.random() - 0.5) * 0.10;
         const rnd = Math.random();
         if (depthFrac < 0.48) {
           col = [0.16 + Math.random() * 0.14, 0.58 + Math.random() * 0.18, 0.38 + Math.random() * 0.14];
           sz = 1.72 + Math.random() * 0.85;
-          eScale = 0.68;
+          eScale = 0.66;
         } else if (rnd < 0.70) {
           col = [0.12 + Math.random() * 0.14, 0.76 + Math.random() * 0.20, 0.48 + Math.random() * 0.18];
           sz = 1.88 + Math.random() * 0.92;
-          eScale = 0.74;
+          eScale = 0.72;
         } else if (rnd < 0.85) {
           col = [0.80, 0.94, 1.0];
           sz = 2.05 + Math.random() * 0.90;
@@ -4276,6 +4479,7 @@
       kind: "item",
       itemIdx: idx,
       svgKey: getItemCharmIconKey(it, idx),
+      photoSrc: it.type === "photo" ? (it.photo || DEFAULT_PHOTO_SVG) : "",
       title: it.label || `圣诞惊喜`,
       opened: openedItemSet.has(idx)
     }));
@@ -4302,14 +4506,18 @@
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "wish-charm" + (spec.opened ? " opened" : "");
+      btn.className = "wish-charm" + (spec.opened ? " opened" : "") + (spec.photoSrc ? " has-photo-thumb" : "");
       if (spec.kind !== "item") btn.dataset.special = spec.kind;
       btn.title = spec.title;
       btn.setAttribute("aria-label", spec.title);
 
       const body = document.createElement("span");
       body.className = "charm-body";
-      body.innerHTML = `<span class="charm-pulse"></span>${getCharmSvg(spec.svgKey)}`;
+      if (spec.photoSrc) {
+        body.innerHTML = `<span class="charm-pulse"></span><span class="charm-photo-card"><span class="charm-photo-string"></span><span class="charm-photo-clip"></span><img class="charm-photo-thumb" src="${escapeHtml(spec.photoSrc)}" alt="${escapeHtml(spec.title)}" /></span>`;
+      } else {
+        body.innerHTML = `<span class="charm-pulse"></span>${getCharmSvg(spec.svgKey)}`;
+      }
       btn.appendChild(body);
 
       btn.addEventListener("click", (e) => {
@@ -4573,6 +4781,241 @@
   let musicPlaying = false;
   let userMuted = false;
   let bgmSuspendedForVoice = false;
+  let currentSongIdx = 0;
+
+  // 5-Track Christmas Playlist (Index 0 = embedded MP3; 1-4 = polyphonic Web Audio Celesta/Music-Box)
+  // Note tuple: [melodyFreqHz (0=rest), beats, bassFreqHz (0=none), sleighBellBoolean]
+  const CHRISTMAS_SONGS = [
+    { id: "wish", name: "圣诞快乐歌 · We Wish You a Merry Christmas", type: "mp3" },
+    {
+      id: "jingle", name: "铃儿响叮当 · Jingle Bells", type: "synth", tempo: 138, timbre: "celesta",
+      notes: [
+        [659.25,1,261.63,1],[659.25,1,0,0],[659.25,2,196.00,1],
+        [659.25,1,261.63,1],[659.25,1,0,0],[659.25,2,196.00,1],
+        [659.25,1,261.63,1],[783.99,1,0,0],[523.25,1.5,196.00,1],[587.33,0.5,0,0],
+        [659.25,4,261.63,1],
+        [698.46,1,174.61,1],[698.46,1,0,0],[698.46,1.5,261.63,1],[698.46,0.5,0,0],
+        [698.46,1,261.63,1],[659.25,1,0,0],[659.25,1,196.00,1],[659.25,0.5,0,0],[659.25,0.5,0,0],
+        [659.25,1,196.00,1],[587.33,1,0,0],[587.33,1,146.83,1],[659.25,1,0,0],
+        [587.33,2,196.00,1],[783.99,2,246.94,1],
+        [659.25,1,261.63,1],[659.25,1,0,0],[659.25,2,196.00,1],
+        [659.25,1,261.63,1],[659.25,1,0,0],[659.25,2,196.00,1],
+        [659.25,1,261.63,1],[783.99,1,0,0],[523.25,1.5,196.00,1],[587.33,0.5,0,0],
+        [659.25,4,261.63,1],
+        [698.46,1,174.61,1],[698.46,1,0,0],[698.46,1.5,261.63,1],[698.46,0.5,0,0],
+        [698.46,1,261.63,1],[659.25,1,0,0],[659.25,1,196.00,1],[659.25,0.5,0,0],[659.25,0.5,0,0],
+        [783.99,1,196.00,1],[783.99,1,0,0],[698.46,1,146.83,1],[587.33,1,196.00,0],
+        [523.25,4,130.81,1]
+      ]
+    },
+    {
+      id: "silent", name: "平安夜 · Silent Night", type: "synth", tempo: 88, timbre: "musicbox",
+      notes: [
+        [783.99,1.5,261.63,0],[880.00,0.5,0,0],[783.99,1,329.63,0],
+        [659.25,3,261.63,0],
+        [783.99,1.5,261.63,0],[880.00,0.5,0,0],[783.99,1,329.63,0],
+        [659.25,3,261.63,0],
+        [1174.66,2,196.00,0],[1174.66,1,293.66,0],
+        [987.77,3,196.00,0],
+        [1046.50,2,261.63,0],[1046.50,1,329.63,0],
+        [783.99,3,261.63,0],
+        [880.00,2,174.61,0],[880.00,1,261.63,0],
+        [1046.50,1.5,174.61,0],[987.77,0.5,0,0],[880.00,1,261.63,0],
+        [783.99,1.5,261.63,0],[880.00,0.5,0,0],[783.99,1,329.63,0],
+        [659.25,3,261.63,0],
+        [880.00,2,174.61,0],[880.00,1,261.63,0],
+        [1046.50,1.5,174.61,0],[987.77,0.5,0,0],[880.00,1,261.63,0],
+        [783.99,1.5,261.63,0],[880.00,0.5,0,0],[783.99,1,329.63,0],
+        [659.25,3,261.63,0],
+        [1174.66,2,196.00,0],[1174.66,1,293.66,0],
+        [1396.91,1.5,196.00,0],[1174.66,0.5,0,0],[987.77,1,246.94,0],
+        [1046.50,3,261.63,0],[1318.51,3,130.81,0],
+        [1046.50,1,261.63,0],[783.99,1,196.00,0],[659.25,1,164.81,0],
+        [783.99,1.5,196.00,0],[698.46,0.5,0,0],[587.33,1,146.83,0],
+        [523.25,6,130.81,0]
+      ]
+    },
+    {
+      id: "tannenbaum", name: "圣诞树之歌 · O Tannenbaum", type: "synth", tempo: 102, timbre: "celesta",
+      notes: [
+        [523.25,1,0,0],
+        [698.46,1,174.61,0],[698.46,0.5,0,0],[698.46,1,261.63,0],[783.99,0.5,0,0],
+        [880.00,1,174.61,0],[880.00,0.5,0,0],[880.00,1,220.00,0],[880.00,0.5,0,0],
+        [783.99,1,233.08,0],[880.00,0.5,0,0],[932.33,1,261.63,0],[659.25,0.5,0,0],
+        [783.99,1,174.61,0],[698.46,1,0,0],[523.25,1,0,0],
+        [698.46,1,174.61,0],[698.46,0.5,0,0],[698.46,1,261.63,0],[783.99,0.5,0,0],
+        [880.00,1,174.61,0],[880.00,0.5,0,0],[880.00,1,220.00,0],[880.00,0.5,0,0],
+        [783.99,1,233.08,0],[880.00,0.5,0,0],[932.33,1,261.63,0],[659.25,0.5,0,0],
+        [783.99,1,174.61,0],[698.46,1,0,0],[1046.50,1,0,0],
+        [1046.50,0.5,174.61,0],[880.00,0.5,0,0],[1174.66,1.5,233.08,0],[1046.50,0.5,0,0],
+        [1046.50,0.5,261.63,0],[932.33,0.5,0,0],[932.33,1.5,233.08,0],[932.33,0.5,0,0],
+        [932.33,0.5,261.63,0],[783.99,0.5,0,0],[1046.50,1.5,220.00,0],[932.33,0.5,0,0],
+        [932.33,0.5,174.61,0],[880.00,0.5,0,0],[880.00,1,261.63,0],[523.25,1,0,0],
+        [698.46,1,174.61,0],[698.46,0.5,0,0],[698.46,1,261.63,0],[783.99,0.5,0,0],
+        [880.00,1,174.61,0],[880.00,0.5,0,0],[880.00,1,220.00,0],[880.00,0.5,0,0],
+        [783.99,1,233.08,0],[880.00,0.5,0,0],[932.33,1,261.63,0],[659.25,0.5,0,0],
+        [783.99,1,174.61,0],[698.46,2,174.61,0]
+      ]
+    },
+    {
+      id: "deck", name: "装点大厅 · Deck the Halls", type: "synth", tempo: 128, timbre: "celesta",
+      notes: [
+        [783.99,1.5,261.63,1],[698.46,0.5,0,0],[659.25,1,196.00,1],[587.33,1,0,0],
+        [523.25,1,261.63,1],[587.33,1,0,0],[659.25,1,196.00,1],[523.25,1,0,0],
+        [587.33,0.5,174.61,1],[659.25,0.5,0,0],[698.46,0.5,0,0],[587.33,0.5,0,0],
+        [659.25,1.5,261.63,1],[587.33,0.5,0,0],[523.25,1,196.00,1],[493.88,1,0,0],[523.25,2,261.63,1],
+        [783.99,1.5,261.63,1],[698.46,0.5,0,0],[659.25,1,196.00,1],[587.33,1,0,0],
+        [523.25,1,261.63,1],[587.33,1,0,0],[659.25,1,196.00,1],[523.25,1,0,0],
+        [587.33,0.5,174.61,1],[659.25,0.5,0,0],[698.46,0.5,0,0],[587.33,0.5,0,0],
+        [659.25,1.5,261.63,1],[587.33,0.5,0,0],[523.25,1,196.00,1],[493.88,1,0,0],[523.25,2,261.63,1],
+        [587.33,1.5,196.00,1],[659.25,0.5,0,0],[698.46,1,246.94,1],[587.33,1,0,0],
+        [659.25,1.5,261.63,1],[698.46,0.5,0,0],[783.99,1,196.00,1],[587.33,1,0,0],
+        [659.25,0.5,220.00,1],[698.46,0.5,0,0],[783.99,1,196.00,1],[880.00,0.5,174.61,0],[987.77,0.5,0,0],[1046.50,1,261.63,1],
+        [987.77,1,246.94,1],[880.00,1,220.00,0],[783.99,2,196.00,1],
+        [783.99,1.5,261.63,1],[698.46,0.5,0,0],[659.25,1,196.00,1],[587.33,1,0,0],
+        [523.25,1,261.63,1],[587.33,1,0,0],[659.25,1,196.00,1],[523.25,1,0,0],
+        [880.00,0.5,174.61,1],[880.00,0.5,0,0],[880.00,0.5,0,0],[880.00,0.5,0,0],
+        [783.99,1.5,261.63,1],[698.46,0.5,0,0],[659.25,1,196.00,1],[587.33,1,0,0],[523.25,2,130.81,1]
+      ]
+    }
+  ];
+
+  // Lightweight Polyphonic Web Audio Sequencer (Celesta / Music-Box / Harp Bass / Sleigh Bell Shimmer)
+  const ChristmasSynthPlayer = {
+    timer: null,
+    song: null,
+    noteIdx: 0,
+    nextTime: 0,
+    active: false,
+    paused: false,
+    sleighBuf: null,
+
+    ensureSleighBuf(ctx) {
+      if (this.sleighBuf) return this.sleighBuf;
+      const len = Math.floor(ctx.sampleRate * 0.065);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.018));
+      this.sleighBuf = buf;
+      return buf;
+    },
+
+    triggerNote(ctx, freq, t, dur, timbre) {
+      if (!freq) return;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      const peak = timbre === "musicbox" ? 0.14 : 0.16;
+      const tail = Math.min(2.2, Math.max(0.32, dur * 1.45));
+      g.gain.setValueAtTime(0.0008, t);
+      g.gain.linearRampToValueAtTime(peak, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + tail);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + tail + 0.04);
+
+      // Crystalline harmonic overtone shimmer
+      const ov = ctx.createOscillator();
+      const og = ctx.createGain();
+      ov.type = "sine";
+      ov.frequency.setValueAtTime(freq * (timbre === "musicbox" ? 3.0 : 2.0), t);
+      og.gain.setValueAtTime(0.0008, t);
+      og.gain.linearRampToValueAtTime(timbre === "musicbox" ? 0.032 : 0.048, t + 0.008);
+      og.gain.exponentialRampToValueAtTime(0.0006, t + Math.min(0.65, tail * 0.55));
+      ov.connect(og).connect(ctx.destination);
+      ov.start(t);
+      ov.stop(t + Math.min(0.7, tail * 0.6) + 0.03);
+    },
+
+    triggerBass(ctx, freq, t, dur) {
+      if (!freq) return;
+      const osc = ctx.createOscillator();
+      const flt = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, t);
+      flt.type = "lowpass";
+      flt.frequency.setValueAtTime(520, t);
+      const tail = Math.min(1.8, Math.max(0.45, dur * 1.6));
+      g.gain.setValueAtTime(0.0008, t);
+      g.gain.linearRampToValueAtTime(0.085, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + tail);
+      osc.connect(flt).connect(g).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + tail + 0.05);
+    },
+
+    triggerSleigh(ctx, t) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.ensureSleighBuf(ctx);
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(6400, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.026, t);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.06);
+      src.connect(hp).connect(g).connect(ctx.destination);
+      src.start(t);
+    },
+
+    scheduleAhead() {
+      if (!this.active || this.paused || !this.song) return;
+      const ctx = getSfxCtx();
+      if (!ctx) return;
+      if (this.nextTime < ctx.currentTime) this.nextTime = ctx.currentTime + 0.05;
+      const secPerBeat = 60.0 / this.song.tempo;
+      const lookahead = ctx.currentTime + 0.28;
+      while (this.nextTime < lookahead) {
+        const [f, beats, bass, sleigh] = this.song.notes[this.noteIdx];
+        const dur = beats * secPerBeat;
+        this.triggerNote(ctx, f, this.nextTime, dur, this.song.timbre);
+        if (bass) this.triggerBass(ctx, bass, this.nextTime, dur);
+        if (sleigh) this.triggerSleigh(ctx, this.nextTime);
+        this.nextTime += dur;
+        this.noteIdx = (this.noteIdx + 1) % this.song.notes.length;
+      }
+    },
+
+    start(songDef, fromStart) {
+      if (this.song !== songDef || fromStart) {
+        this.song = songDef;
+        this.noteIdx = 0;
+      }
+      const ctx = getSfxCtx();
+      this.active = true;
+      this.paused = false;
+      this.nextTime = ctx ? (ctx.currentTime + 0.05) : 0;
+      clearInterval(this.timer);
+      this.scheduleAhead();
+      this.timer = setInterval(() => this.scheduleAhead(), 80);
+    },
+
+    pause() {
+      this.paused = true;
+      clearInterval(this.timer);
+      this.timer = null;
+    },
+
+    resume() {
+      if (!this.song) return;
+      const ctx = getSfxCtx();
+      this.active = true;
+      this.paused = false;
+      this.nextTime = ctx ? (ctx.currentTime + 0.05) : 0;
+      clearInterval(this.timer);
+      this.scheduleAhead();
+      this.timer = setInterval(() => this.scheduleAhead(), 80);
+    },
+
+    stop() {
+      this.active = false;
+      this.paused = false;
+      this.noteIdx = 0;
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+  };
 
   function syncMusicBtnUI(playing) {
     musicPlaying = playing;
@@ -4588,16 +5031,24 @@
   function startMerryChristmasAudio(fromStart) {
     userMuted = false;
     bgmSuspendedForVoice = false;
-    if (!bgmAudio) return;
-    bgmAudio.volume = 0.88;
-    if (fromStart) {
-      try { bgmAudio.currentTime = 0; } catch (e) {}
-    }
-    const p = bgmAudio.play();
-    if (p && typeof p.then === "function") {
-      p.then(() => syncMusicBtnUI(true)).catch(() => {});
+    const song = CHRISTMAS_SONGS[currentSongIdx] || CHRISTMAS_SONGS[0];
+    if (song.type === "mp3") {
+      ChristmasSynthPlayer.stop();
+      if (!bgmAudio) return;
+      bgmAudio.volume = 0.88;
+      if (fromStart) {
+        try { bgmAudio.currentTime = 0; } catch (e) {}
+      }
+      const p = bgmAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => syncMusicBtnUI(true)).catch(() => {});
+      } else {
+        syncMusicBtnUI(!bgmAudio.paused);
+      }
     } else {
-      syncMusicBtnUI(!bgmAudio.paused);
+      if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+      ChristmasSynthPlayer.start(song, !!fromStart);
+      syncMusicBtnUI(true);
     }
   }
 
@@ -4605,51 +5056,99 @@
     userMuted = true;
     bgmSuspendedForVoice = false;
     if (bgmAudio) bgmAudio.pause();
+    ChristmasSynthPlayer.pause();
     syncMusicBtnUI(false);
   }
 
   function stopBgmAndRewind(markUserMuted) {
     if (markUserMuted) userMuted = true;
     bgmSuspendedForVoice = false;
+    currentSongIdx = 0;
     if (bgmAudio) {
       bgmAudio.pause();
       try { bgmAudio.currentTime = 0; } catch (e) {}
     }
+    ChristmasSynthPlayer.stop();
     syncMusicBtnUI(false);
   }
 
   // Strictly pause Christmas BGM when recording or playing personal voice, then auto-resume afterward!
   function suspendBgmForVoice() {
-    if (bgmAudio && !bgmAudio.paused && !userMuted) {
+    if (userMuted) return;
+    const song = CHRISTMAS_SONGS[currentSongIdx] || CHRISTMAS_SONGS[0];
+    if (song.type === "mp3") {
+      if (bgmAudio && !bgmAudio.paused) {
+        bgmSuspendedForVoice = true;
+        bgmAudio.pause();
+      }
+    } else if (ChristmasSynthPlayer.active && !ChristmasSynthPlayer.paused) {
       bgmSuspendedForVoice = true;
-      bgmAudio.pause();
+      ChristmasSynthPlayer.pause();
     }
   }
 
   function resumeBgmAfterVoice() {
-    if (bgmSuspendedForVoice && !userMuted && currentStage === "tree" && bgmAudio) {
+    if (bgmSuspendedForVoice && !userMuted && currentStage === "tree") {
       bgmSuspendedForVoice = false;
-      bgmAudio.volume = 0.88;
-      bgmAudio.play().catch(() => {});
+      const song = CHRISTMAS_SONGS[currentSongIdx] || CHRISTMAS_SONGS[0];
+      if (song.type === "mp3" && bgmAudio) {
+        bgmAudio.volume = 0.88;
+        bgmAudio.play().catch(() => {});
+      } else if (song.type === "synth") {
+        ChristmasSynthPlayer.resume();
+        syncMusicBtnUI(true);
+      }
     } else {
       bgmSuspendedForVoice = false;
     }
   }
 
   function ensureAudioUnlocked() {
-    if (currentStage === "tree" && !userMuted && !bgmSuspendedForVoice && bgmAudio && bgmAudio.paused) {
+    if (currentStage === "tree" && !userMuted && !bgmSuspendedForVoice && !musicPlaying) {
       startMerryChristmasAudio(false);
     }
   }
 
   if (bgmAudio) {
-    bgmAudio.addEventListener("play", () => syncMusicBtnUI(true));
-    bgmAudio.addEventListener("pause", () => syncMusicBtnUI(false));
+    bgmAudio.addEventListener("play", () => { if (currentSongIdx === 0) syncMusicBtnUI(true); });
+    bgmAudio.addEventListener("pause", () => { if (currentSongIdx === 0) syncMusicBtnUI(false); });
   }
 
-  musicToggleBtn.addEventListener("click", () => {
-    if (musicPlaying) stopMerryChristmasAudio();
-    else startMerryChristmasAudio(false);
+  // Music Button: Short Tap = Switch Song / Resume | Long Press (>= 520ms) = Turn Off Music
+  let musicPressTimer = null;
+  let musicLongPressFired = false;
+  musicToggleBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+  musicToggleBtn.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    musicLongPressFired = false;
+    clearTimeout(musicPressTimer);
+    musicPressTimer = setTimeout(() => {
+      musicLongPressFired = true;
+      if (musicPlaying || !userMuted) {
+        stopMerryChristmasAudio();
+        if (navigator.vibrate) try { navigator.vibrate(22); } catch (err) {}
+        showToast("🔇 已关闭圣诞音乐（轻点可重新开启）");
+      }
+    }, 520);
+  });
+  const clearMusicPress = () => { clearTimeout(musicPressTimer); musicPressTimer = null; };
+  musicToggleBtn.addEventListener("pointerleave", clearMusicPress);
+  musicToggleBtn.addEventListener("pointercancel", clearMusicPress);
+  musicToggleBtn.addEventListener("pointerup", (e) => {
+    e.stopPropagation();
+    clearMusicPress();
+    if (musicLongPressFired) {
+      musicLongPressFired = false;
+      return;
+    }
+    if (!musicPlaying) {
+      startMerryChristmasAudio(false);
+      showToast(`🎵 已开启：${CHRISTMAS_SONGS[currentSongIdx].name}`);
+    } else {
+      currentSongIdx = (currentSongIdx + 1) % CHRISTMAS_SONGS.length;
+      startMerryChristmasAudio(true);
+      showToast(`🎵 切换歌曲：${CHRISTMAS_SONGS[currentSongIdx].name}`);
+    }
   });
 
   // Lightweight Web Audio Interactive SFX (Gift Tap, Unbox Chime, Fortune Rattle, Wax Stamp, Demo Celesta)
@@ -5163,7 +5662,6 @@
   // =========================================================================
   const wishModal = document.getElementById("wishModal");
   const modalIndexTag = document.getElementById("modalIndexTag");
-  const modalFromTag = document.getElementById("modalFromTag");
   const modalTitle = document.getElementById("modalTitle");
   const modalStageArea = document.getElementById("modalStageArea");
 
@@ -5189,133 +5687,23 @@
     }
   }
 
-  // --- 6A: PHOTO ORNAMENT (Polaroid Develop + Interactive Winter Frost Wipe) ---
+  // --- 6A: PHOTO ORNAMENT (Direct Enlarged Polaroid — Zero Wipe, Zero Prompts) ---
   function renderPhotoStage(item) {
     const src = item.photo || DEFAULT_PHOTO_SVG;
-    const isFrost = (item.revealMode || "frost") === "frost";
+    const hasMeta = !!(item.caption || item.date);
     modalStageArea.innerHTML = `
-      <div class="polaroid-frame">
+      <div class="polaroid-frame zoom-reveal">
         <div class="polaroid-img-wrap">
-          <img id="polaroidPhotoImg" class="${isFrost ? "" : "developing"}" src="${escapeHtml(src)}" alt="冬日记忆照片" />
-          ${isFrost ? `<canvas class="frost-canvas" id="frostCanvas"></canvas><div class="frost-hint-pill" id="frostHintPill">❄️ 用手指擦去冰霜 · 显影冬日记忆</div>` : ""}
+          <img id="polaroidPhotoImg" src="${escapeHtml(src)}" alt="冬日记忆照片" />
         </div>
-        <div class="polaroid-meta">
-          <div class="polaroid-caption">${escapeHtml(item.caption || "冬夜里的专属记忆")}</div>
-          <div class="polaroid-date">${escapeHtml(item.date || "2026.12.25")}</div>
-        </div>
+        ${hasMeta ? `
+          <div class="polaroid-meta">
+            <div class="polaroid-caption">${escapeHtml(item.caption || "")}</div>
+            <div class="polaroid-date">${escapeHtml(item.date || "")}</div>
+          </div>
+        ` : ""}
       </div>
-      ${isFrost ? `<div style="margin-top:8px;text-align:right;"><button type="button" id="quickMeltBtn" style="border:none;background:transparent;color:#bae8ff;font-size:11px;cursor:pointer;text-decoration:underline;">一键融化冰霜</button></div>` : `<div style="margin-top:8px;text-align:center;font-size:11px;color:rgba(249,223,160,0.75);">📸 拍立得相纸显影完成</div>`}
     `;
-
-    if (!isFrost) {
-      const img = document.getElementById("polaroidPhotoImg");
-      const t = setTimeout(() => { if (img) img.classList.remove("developing"); }, 120);
-      activeModalCleanups.push(() => clearTimeout(t));
-      return;
-    }
-
-    const canvas = document.getElementById("frostCanvas");
-    const hint = document.getElementById("frostHintPill");
-    const quickMeltBtn = document.getElementById("quickMeltBtn");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    const initFrost = () => {
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.max(220, Math.round(rect.width || 280));
-      const h = Math.max(165, Math.round(rect.height || 210));
-      canvas.width = w;
-      canvas.height = h;
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, "rgba(218, 240, 255, 0.96)");
-      g.addColorStop(0.5, "rgba(186, 224, 248, 0.94)");
-      g.addColorStop(1, "rgba(212, 236, 252, 0.97)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-      // Frost crystal speckles
-      for (let i = 0; i < 220; i++) {
-        ctx.fillStyle = `rgba(255,255,255,${(0.25 + Math.random() * 0.55).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
-      ctx.lineWidth = 1.2;
-      for (let i = 0; i < 18; i++) {
-        const cx = Math.random() * w, cy = Math.random() * h, rad = 8 + Math.random() * 14;
-        for (let a = 0; a < 3; a++) {
-          const ang = (a * Math.PI) / 3;
-          ctx.beginPath();
-          ctx.moveTo(cx - Math.cos(ang) * rad, cy - Math.sin(ang) * rad);
-          ctx.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
-          ctx.stroke();
-        }
-      }
-    };
-    requestAnimationFrame(initFrost);
-
-    let rubbing = false;
-    let cleared = false;
-    const cols = 10, rows = 8;
-    const cells = new Uint8Array(cols * rows);
-    let clearedCount = 0;
-
-    function finishMelt() {
-      if (cleared) return;
-      cleared = true;
-      canvas.style.opacity = "0";
-      canvas.style.pointerEvents = "none";
-      if (hint) hint.style.opacity = "0";
-      if (quickMeltBtn) quickMeltBtn.style.display = "none";
-      playSfx("chime");
-    }
-
-    function wipeAt(clientX, clientY) {
-      if (cleared) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * canvas.width;
-      const y = ((clientY - rect.top) / rect.height) * canvas.height;
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
-      const rad = Math.max(24, canvas.width * 0.095);
-      const rg = ctx.createRadialGradient(x, y, rad * 0.2, x, y, rad);
-      rg.addColorStop(0, "rgba(0,0,0,1)");
-      rg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = rg;
-      ctx.beginPath();
-      ctx.arc(x, y, rad, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      const gx = Math.floor((x / canvas.width) * cols);
-      const gy = Math.floor((y / canvas.height) * rows);
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = gx + dx, ny = gy + dy;
-          if (nx >= 0 && nx < cols && ny >= 0 && ny < rows) {
-            const idx = ny * cols + nx;
-            if (!cells[idx]) { cells[idx] = 1; clearedCount++; }
-          }
-        }
-      }
-      if (clearedCount / (cols * rows) >= 0.42) finishMelt();
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      rubbing = true;
-      canvas.setPointerCapture(e.pointerId);
-      wipeAt(e.clientX, e.clientY);
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!rubbing) return;
-      e.preventDefault();
-      wipeAt(e.clientX, e.clientY);
-    });
-    const endRub = () => { rubbing = false; };
-    canvas.addEventListener("pointerup", endRub);
-    canvas.addEventListener("pointercancel", endRub);
-    if (quickMeltBtn) quickMeltBtn.addEventListener("click", finishMelt);
   }
 
   // --- 6B: LETTER ORNAMENT (Plain or 1.2s Heart Hold Secret Unlock) ---
@@ -5541,11 +5929,11 @@
       renderGiftRevealed(item, idx);
       return;
     }
-    let taps = 0;
     modalStageArea.innerHTML = `
-      <div class="gift-unbox-stage">
-        <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="连点拆开圣诞礼盒">
-          <svg width="110" height="106" viewBox="0 0 110 106" fill="none">
+      <div class="gift-unbox-stage" id="giftUnboxStage">
+        <div class="gift-charge-aura" id="giftChargeAura"></div>
+        <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="长按拆开圣诞礼盒">
+          <svg width="116" height="112" viewBox="0 0 110 106" fill="none">
             <rect x="14" y="38" width="82" height="58" rx="10" fill="#a81d2f" stroke="#ffe8a8" stroke-width="3"/>
             <rect x="8" y="25" width="94" height="18" rx="6" fill="#ca263b" stroke="#ffe8a8" stroke-width="3"/>
             <rect x="48" y="25" width="14" height="71" fill="#f7d47c"/>
@@ -5553,54 +5941,142 @@
             <path d="M55 25 C40 4 22 14 36 25 M55 25 C70 4 88 14 74 25" stroke="#ffe8a8" stroke-width="5.5" stroke-linecap="round"/>
           </svg>
         </button>
-        <div class="gift-tap-progress" id="giftTapProgress">✨ 连续轻点礼盒拆开惊喜 (0 / 3)</div>
       </div>
     `;
+    const stage = document.getElementById("giftUnboxStage");
     const boxBtn = document.getElementById("giftBoxBtn");
-    const prog = document.getElementById("giftTapProgress");
-    boxBtn.addEventListener("click", () => {
-      taps++;
-      boxBtn.classList.remove("shake");
-      void boxBtn.offsetWidth;
-      boxBtn.classList.add("shake");
-      if (taps < 3) {
-        playSfx("tap");
-        prog.textContent = `✨ 礼盒在摇晃啦！再点 ${3 - taps} 下拆开 (${taps} / 3)`;
-      } else {
-        unboxedGiftSet.add(idx);
-        playSfx("unbox");
-        renderGiftRevealed(item, idx);
+    const aura = document.getElementById("giftChargeAura");
+    const HOLD_MS = 1000;
+    let holdStart = 0;
+    let holdRaf = 0;
+    let burstTimer = 0;
+    let exploded = false;
+
+    function spawnGiftBurst() {
+      const colors = ["#ffe89c", "#ff5c72", "#fff6d8", "#f6c14c", "#8be8ff"];
+      for (let i = 0; i < 22; i++) {
+        const sp = document.createElement("span");
+        sp.className = "gift-pop-spark";
+        const sz = 5 + Math.random() * 5.5;
+        sp.style.width = `${sz.toFixed(1)}px`;
+        sp.style.height = `${sz.toFixed(1)}px`;
+        sp.style.color = colors[i % colors.length];
+        sp.style.background = colors[i % colors.length];
+        sp.style.transform = "translate(-50%, -50%) scale(1)";
+        sp.style.opacity = "1";
+        stage.appendChild(sp);
+        const ang = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+        const dist = 62 + Math.random() * 78;
+        requestAnimationFrame(() => {
+          sp.style.transform = `translate(calc(-50% + ${(Math.cos(ang) * dist).toFixed(1)}px), calc(-50% + ${(Math.sin(ang) * dist).toFixed(1)}px)) scale(0.15)`;
+          sp.style.opacity = "0";
+        });
       }
+    }
+
+    function tickInflate(now) {
+      if (!holdStart || exploded) return;
+      const f = Math.min(1, (now - holdStart) / HOLD_MS);
+      const scale = 1 + f * 0.44;
+      const jitter = f * 7.5;
+      const rot = Math.sin(now * 0.048) * jitter;
+      const tx = Math.cos(now * 0.064) * (f * 3.5);
+      const ty = Math.sin(now * 0.056) * (f * 2.5);
+      boxBtn.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      boxBtn.style.filter = `drop-shadow(0 8px 18px rgba(0,0,0,0.52)) drop-shadow(0 0 ${(14 + f * 30).toFixed(0)}px rgba(255,218,120,${(0.32 + f * 0.65).toFixed(2)}))`;
+      if (aura) {
+        aura.style.opacity = (0.2 + f * 0.8).toFixed(2);
+        aura.style.transform = `scale(${(0.75 + f * 1.15).toFixed(2)})`;
+      }
+      if (f >= 1) {
+        exploded = true;
+        holdStart = 0;
+        boxBtn.classList.remove("holding");
+        boxBtn.classList.add("bursting");
+        if (aura) {
+          aura.style.transition = "transform 0.28s ease-out, opacity 0.28s ease-out";
+          aura.style.transform = "scale(2.4)";
+          aura.style.opacity = "0";
+        }
+        spawnGiftBurst();
+        if (navigator.vibrate) try { navigator.vibrate([18, 25, 32]); } catch (err) {}
+        playSfx("unbox");
+        unboxedGiftSet.add(idx);
+        burstTimer = setTimeout(() => {
+          renderGiftRevealed(item, idx);
+        }, 220);
+      } else {
+        holdRaf = requestAnimationFrame(tickInflate);
+      }
+    }
+
+    function cancelInflate() {
+      if (exploded) return;
+      holdStart = 0;
+      cancelAnimationFrame(holdRaf);
+      boxBtn.classList.remove("holding");
+      boxBtn.style.transform = "";
+      boxBtn.style.filter = "";
+      if (aura) {
+        aura.style.opacity = "0";
+        aura.style.transform = "scale(0.7)";
+      }
+    }
+
+    boxBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (exploded) return;
+      playSfx("tap");
+      try { boxBtn.setPointerCapture(e.pointerId); } catch (err) {}
+      boxBtn.classList.add("holding");
+      holdStart = performance.now();
+      holdRaf = requestAnimationFrame(tickInflate);
+    });
+    boxBtn.addEventListener("pointerup", cancelInflate);
+    boxBtn.addEventListener("pointerleave", cancelInflate);
+    boxBtn.addEventListener("pointercancel", cancelInflate);
+    activeModalCleanups.push(() => {
+      cancelAnimationFrame(holdRaf);
+      clearTimeout(burstTimer);
     });
   }
 
-  // --- 6D: VOICE ORNAMENT (Vinyl Record + Strict BGM Mute/Resume) ---
+  // --- 6D: VOICE ORNAMENT (Motion-Driven Vinyl Record, Zero Prompts, BGM Mutex) ---
   function renderVoiceStage(item) {
     const hasAudio = !!(item.audio && item.audio.startsWith("data:audio"));
+    const customNote = (item.text || "").trim();
+    const playSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+    const pauseSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>`;
     modalStageArea.innerHTML = `
       <div class="vinyl-player-wrap">
-        <div class="vinyl-disc" id="vinylDisc">
-          <span style="font-size:20px;">🎄</span>
-        </div>
-        <div class="voice-wave-bars" id="voiceWaveBars">
+        <button type="button" class="vinyl-btn-stage" id="vinylPlayBtn" aria-label="播放圣诞语音">
+          <span class="vinyl-pulse-ring"></span>
+          <span class="vinyl-pulse-ring r2"></span>
+          <div class="vinyl-disc idle-hint" id="vinylDisc">
+            <span class="vinyl-play-badge" id="vinylPlayBadge">${playSvg}</span>
+          </div>
+        </button>
+        <div class="voice-wave-bars idle-breath" id="voiceWaveBars">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <button type="button" class="voice-play-btn" id="voicePlayBtn">▶ 播放专属圣诞语音</button>
-        <div class="voice-duck-note">${hasAudio ? "🔇 播放语音时自动关闭圣诞配乐，播完后自动续播" : "🎵 示范声模式 · 播放时自动暂停背景配乐（定制台可直录原声）"}</div>
-        ${item.text ? `<div class="wish-dialog-body" style="width:100%;margin-top:4px;font-size:13px;">${escapeHtml(item.text)}</div>` : ""}
+        ${customNote ? `<div class="wish-dialog-body" style="width:100%;margin-top:4px;font-size:13px;text-align:center;">${escapeHtml(customNote)}</div>` : ""}
       </div>
     `;
 
+    const playBtn = document.getElementById("vinylPlayBtn");
     const disc = document.getElementById("vinylDisc");
+    const badge = document.getElementById("vinylPlayBadge");
     const bars = document.getElementById("voiceWaveBars");
-    const playBtn = document.getElementById("voicePlayBtn");
     let playingDemo = false;
     let demoTimer = null;
 
     function setPlayingUI(on) {
+      playBtn.classList.toggle("playing", on);
       disc.classList.toggle("playing", on);
+      disc.classList.toggle("idle-hint", !on);
       bars.classList.toggle("playing", on);
-      playBtn.textContent = on ? "⏸ 暂停语音播放" : "▶ 播放专属圣诞语音";
+      bars.classList.toggle("idle-breath", !on);
+      badge.innerHTML = on ? pauseSvg : playSvg;
     }
 
     function stopVoicePlayback() {
@@ -5633,7 +6109,6 @@
           suspendBgmForVoice();
           voiceAudio.play().then(() => setPlayingUI(true)).catch(() => {
             resumeBgmAfterVoice();
-            showToast("请再轻点一次播放语音");
           });
         } else {
           stopVoicePlayback();
@@ -5672,7 +6147,6 @@
     const item = list[currentItemIdx];
     const typeLabels = { photo: "📸 冬日拍立得", letter: "✉️ 圣诞寄语", gift: "🎁 圣诞礼盒", voice: "🎙️ 圣诞语音" };
     modalIndexTag.textContent = typeLabels[item.type] || "✨ 圣诞惊喜";
-    modalFromTag.textContent = `From: ${state.from || "圣诞老人"}`;
     modalTitle.textContent = item.label || "圣诞惊喜";
 
     if (item.type === "photo") renderPhotoStage(item);
@@ -5713,7 +6187,6 @@
   function openFortuneModal() {
     cleanupActiveModal();
     modalIndexTag.textContent = "🎋 圣诞幸运签";
-    modalFromTag.textContent = "20 支好运签文";
     modalTitle.textContent = "摇一摇 · 抽一支圣诞好运签";
 
     let drawing = false;
@@ -5984,22 +6457,11 @@
             if (!f) return;
             it.photo = await compressPhoto(f);
             renderWishEditorItems();
+            rebuildOrnamentPins();
             showToast("📸 照片已自动压缩并挂上圣诞树");
           };
           row.appendChild(upBtn);
           row.appendChild(fileInp);
-
-          const modeSel = document.createElement("select");
-          modeSel.className = "f-select";
-          modeSel.style.width = "auto"; modeSel.style.padding = "5px 8px"; modeSel.style.fontSize = "11px";
-          [["frost", "❄️ 擦冰霜显影"], ["develop", "📸 拍立得显影"]].forEach(([v, txt]) => {
-            const o = document.createElement("option");
-            o.value = v; o.textContent = txt;
-            if ((it.revealMode || "frost") === v) o.selected = true;
-            modeSel.appendChild(o);
-          });
-          modeSel.onchange = () => { it.revealMode = modeSel.value; };
-          row.appendChild(modeSel);
           card.appendChild(row);
 
           const inpCap = document.createElement("input");
