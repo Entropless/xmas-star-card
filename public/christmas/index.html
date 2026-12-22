@@ -3538,8 +3538,8 @@
   }
   const gl = acquireWebGLContext();
 
-  const N_TRUNK        = 850;   // Role 0: Soft glowing curved trunk melting smoothly into canopy mist
-  const N_SPIRAL       = 8700;  // Role 1: Outer golden spiral + dreamy soft canopy mist + twinkling pine interior
+  const N_TRUNK        = 950;   // Role 0: Warm softly grounded trunk fading naturally into backlit core
+  const N_SPIRAL       = 8200;  // Role 1: Outer golden spiral + cone-volume backlit pine mist + interior stars
   const N_COMET_HEAD   = 24;    // Role 2 (aux.x < 0.5): Blazing comet core + tight coma + thick bright head/neck
   const N_COMET_SPINE  = 220;   // Role 2 (0.5..1.5): Cohesive unbroken thick-to-thin glowing comet core stream
   const N_COMET_PLUME  = 220;   // Role 2 (1.5..2.5): Tapered volumetric outer comet body (thick front -> thin tail)
@@ -4149,35 +4149,35 @@
       cursor++;
     }
 
-    // ROLE 0: Warm Soft-Glowing Organic Trunk Melting Into Canopy Mist (850)
+    // ROLE 0: Warm Softly Grounded Trunk Fading Naturally Into Backlit Core (950)
     for (let i = 0; i < N_TRUNK; i++) {
       const ground = randomGroundDebrisPos();
-      const hFrac = Math.pow(i / N_TRUNK, 0.88);
-      const y = -2.30 + hFrac * 3.98; // extends softly up to y = +1.68
+      const hFrac = Math.pow(i / N_TRUNK, 0.86);
+      const y = -2.30 + hFrac * 3.88; // extends naturally up to y = +1.58
       const [cx, cz] = getTrunkCenter(hFrac);
-      const rootFlare = Math.exp(-hFrac * 9.5) * 0.25;
-      const baseR = 0.175 * (1.0 - hFrac * 0.85) + rootFlare;
-      const ang = i * 2.39996 + Math.sin(hFrac * 8.0) * 0.35;
-      const isSoftCore = (i < Math.round(N_TRUNK * 0.70));
-      const noiseR = baseR * (isSoftCore ? (0.16 + 0.62 * Math.sqrt(Math.random())) : (0.48 + 0.52 * Math.random()))
+      const rootFlare = Math.exp(-hFrac * 9.2) * 0.27;
+      const baseR = 0.185 * (1.0 - hFrac * 0.84) + rootFlare;
+      const ang = i * 2.39996 + Math.sin(hFrac * 8.0) * 0.34;
+      const isSoftCore = (i < 600);
+      const noiseR = baseR * (isSoftCore ? (0.16 + 0.62 * Math.sqrt(Math.random())) : (0.50 + 0.50 * Math.random()))
         * (0.88 + 0.18 * Math.sin(ang * 3.0 + hFrac * 5.0));
       const tx = cx + Math.cos(ang) * noiseR;
       const tz = cz + Math.sin(ang) * noiseR;
       const blendTop = Math.max(0, (hFrac - 0.26) / 0.74);
       const col = [
-        (0.92 - 0.26 * blendTop) + Math.random() * 0.06,
-        (0.58 + 0.16 * blendTop) + Math.random() * 0.07,
-        (0.24 + 0.18 * blendTop) + Math.random() * 0.06
+        (0.94 - 0.26 * blendTop) + Math.random() * 0.05,
+        (0.60 + 0.16 * blendTop) + Math.random() * 0.06,
+        (0.25 + 0.17 * blendTop) + Math.random() * 0.05
       ];
       if (isSoftCore) {
-        pushP(ground, [tx, y, tz], col, 3.2 + Math.random() * 1.4, 0, hFrac * 0.88, [0, 0.72, 1.0]);
+        pushP(ground, [tx, y, tz], col, 3.8 + Math.random() * 1.6, 0, hFrac * 0.88, [0, 0.88, 1.0]);
       } else {
-        pushP(ground, [tx, y, tz], col, 1.9 + Math.random() * 0.7, 0, hFrac * 0.88, [0, 0.78, 0.0]);
+        pushP(ground, [tx, y, tz], col, 2.1 + Math.random() * 0.9, 0, hFrac * 0.88, [0, 0.92, 0.0]);
       }
     }
 
-    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,650)
-    const N_PRIMARY_SPIRAL = 1650;
+    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,750)
+    const N_PRIMARY_SPIRAL = 1750;
     for (let i = 0; i < N_PRIMARY_SPIRAL; i++) {
       const ground = randomGroundDebrisPos();
       const uRaw = i / N_PRIMARY_SPIRAL;
@@ -4209,84 +4209,95 @@
       pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0]);
     }
 
-    // ROLE 1b: Dreamy Soft-Focus Pine Canopy Mist (3,400) — velvety translucent bokeh fill, zero thin lines
-    const N_CANOPY_MIST = 3400;
-    for (let i = 0; i < N_CANOPY_MIST; i++) {
+    // ROLE 1b: Secondary Champagne/Ice Shimmer Spiral (850)
+    const N_SECOND_GARLAND = 850;
+    for (let i = 0; i < N_SECOND_GARLAND; i++) {
       const ground = randomGroundDebrisPos();
-      const uRaw = Math.random();
-      const p = 0.01 + (1.0 - Math.pow(1.0 - uRaw, 1.28)) * 0.94;
+      const uRaw = i / N_SECOND_GARLAND;
+      const p = 1.0 - Math.pow(1.0 - uRaw, 1.24);
+      const theta = p * Math.PI * 2 * SPIRAL_TURNS + Math.PI + 0.62;
+      const coneR = getSpiralRadius(p);
+      const [cx, cz] = getTrunkCenter(p);
+      const depthFrac = 0.92 + Math.random() * 0.08;
+      const angOffset = (Math.random() - 0.5) * 0.12;
+      const yDroop = (Math.random() - 0.5) * 0.06;
+      const col = Math.random() > 0.35 ? [0.98, 0.86, 0.54] : [0.78, 0.94, 1.0];
+      const sz = 2.15 + Math.random() * 0.95;
+      const r = coneR * depthFrac;
+      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
+      pushP(ground, [cx + Math.cos(theta + angOffset) * r, y, cz + Math.sin(theta + angOffset) * r], col, sz, 1, p, [0.55, 0.92, 0]);
+    }
+
+    // ROLE 1c: Clearly Visible Cone-Volume Backlit Pine Bokeh Mist (2,200)
+    // Uses 3D cone-volume height bias (p ~ 1 - rand^0.46) so lower/middle belly is lush & never hollow
+    const N_PINE_GLOW = 2200;
+    for (let i = 0; i < N_PINE_GLOW; i++) {
+      const ground = randomGroundDebrisPos();
+      const p = 0.01 + (1.0 - Math.pow(Math.random(), 0.46)) * 0.93;
       const ang = Math.random() * Math.PI * 2;
       const coneR = getSpiralRadius(p);
       const [cx, cz] = getTrunkCenter(p);
-      // Biased toward mid-interior so the formerly hollow core fills with soft glowing haze
-      const depthFrac = 0.08 + 0.86 * Math.pow(Math.random(), 0.78);
-      const lobe = 1.0 + 0.10 * Math.sin(ang * 5.0 + p * 5.5);
-      const r = coneR * depthFrac * lobe;
-      const yDroop = -depthFrac * 0.14 * (1.0 - p * 0.4) + (Math.random() - 0.5) * 0.14;
+      const tierWave = (p * 8.5) % 1.0;
+      const skirtFlare = 0.80 + 0.24 * Math.pow(1.0 - tierWave, 0.65);
+      const depthFrac = Math.min(0.95, (0.12 + 0.84 * Math.sqrt(Math.random())) * skirtFlare);
+      const r = coneR * depthFrac;
+      const yDroop = -depthFrac * 0.14 * (1.0 - p * 0.45) + (Math.random() - 0.5) * 0.10;
       const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
       const tx = cx + Math.cos(ang) * r;
       const tz = cz + Math.sin(ang) * r;
 
-      const isWarmBokeh = (Math.random() < 0.22) && (depthFrac < 0.42 || depthFrac > 0.72);
+      const isWarmBokeh = (Math.random() < 0.28) && (depthFrac < 0.48 || tierWave < 0.25);
       const col = isWarmBokeh
-        ? [0.86 + Math.random() * 0.08, 0.72 + Math.random() * 0.08, 0.38 + Math.random() * 0.08]
-        : [0.08 + Math.random() * 0.08, 0.52 + Math.random() * 0.16, 0.34 + Math.random() * 0.12];
-      const sz = 5.8 + Math.random() * 3.6;
-      const eScale = 0.16 + Math.random() * 0.10;
-      pushP(ground, [tx, y, tz], col, sz, 1, p, [isWarmBokeh ? 0.48 : 0.14, eScale, 1.0]);
+        ? [0.68 + Math.random() * 0.16, 0.78 + Math.random() * 0.08, 0.36 + Math.random() * 0.10]
+        : [0.10 + Math.random() * 0.08, 0.62 + Math.random() * 0.14, 0.40 + Math.random() * 0.12];
+      const sz = (7.8 + Math.random() * 4.4) * (1.0 - p * 0.42);
+      const eScale = (0.44 + Math.random() * 0.14) * (1.0 - p * 0.22);
+      pushP(ground, [tx, y, tz], col, sz, 1, p, [isWarmBokeh ? 0.50 : 0.16, eScale, 1.0]);
     }
 
-    // ROLE 1c: Secondary Shimmer Garland + Twinkling Interior Pine Stars (3,650)
-    const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_CANOPY_MIST;
-    for (let i = 0; i < N_VOL_TREE; i++) {
+    // ROLE 1d: Cone-Volume Interior Pine Stars & Warm Inner Fairy Lights (3,400)
+    const N_PINE_STARS = N_SPIRAL - N_PRIMARY_SPIRAL - N_SECOND_GARLAND - N_PINE_GLOW;
+    for (let i = 0; i < N_PINE_STARS; i++) {
       const ground = randomGroundDebrisPos();
-      const strand = (i % 4) + 1;
-      const isSecondGarland = (strand === 2);
-
-      const uRaw = i / N_VOL_TREE;
-      const p = 1.0 - Math.pow(1.0 - uRaw, 1.24);
-      const baseAngle = (strand / 4) * Math.PI * 2 + 0.62;
-      const theta = p * Math.PI * 2 * SPIRAL_TURNS + baseAngle;
+      const p = 0.01 + (1.0 - Math.pow(Math.random(), 0.48)) * 0.94;
+      const ang = Math.random() * Math.PI * 2;
       const coneR = getSpiralRadius(p);
       const [cx, cz] = getTrunkCenter(p);
-
-      let depthFrac, angOffset, yDroop, col, sz, isMain = 0.0, eScale = 0.66;
-      if (isSecondGarland) {
-        depthFrac = 0.92 + Math.random() * 0.08;
-        angOffset = (Math.random() - 0.5) * 0.12;
-        yDroop = (Math.random() - 0.5) * 0.06;
-        col = Math.random() > 0.35 ? [0.98, 0.86, 0.54] : [0.78, 0.94, 1.0];
-        sz = 2.15 + Math.random() * 0.95;
-        isMain = 0.55;
-        eScale = 0.92;
-      } else {
-        depthFrac = 0.18 + 0.80 * Math.pow(Math.random(), 0.72);
-        angOffset = (Math.random() - 0.5) * (0.36 + (1.0 - depthFrac) * 0.44);
-        yDroop = -depthFrac * 0.11 + (Math.random() - 0.5) * 0.10;
-        const rnd = Math.random();
-        if (depthFrac < 0.50) {
-          col = [0.16 + Math.random() * 0.12, 0.60 + Math.random() * 0.16, 0.38 + Math.random() * 0.12];
-          sz = 1.72 + Math.random() * 0.84;
-          eScale = 0.58;
-        } else if (rnd < 0.68) {
-          col = [0.12 + Math.random() * 0.14, 0.74 + Math.random() * 0.20, 0.48 + Math.random() * 0.16];
-          sz = 1.88 + Math.random() * 0.90;
-          eScale = 0.66;
-        } else if (rnd < 0.84) {
-          col = [0.80, 0.94, 1.0];
-          sz = 2.08 + Math.random() * 0.92;
-          eScale = 0.74;
-        } else {
-          col = [1.0, 0.86, 0.50];
-          sz = 2.28 + Math.random() * 0.95;
-          eScale = 0.76;
-        }
-      }
-
+      const tierWave = (p * 8.5) % 1.0;
+      const skirtFlare = 0.80 + 0.24 * Math.pow(1.0 - tierWave, 0.65);
+      const depthFrac = Math.min(0.96, (0.10 + 0.86 * Math.sqrt(Math.random())) * skirtFlare);
       const r = coneR * depthFrac;
+      const yDroop = -depthFrac * 0.13 * (1.0 - p * 0.45) + (Math.random() - 0.5) * 0.09;
       const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
-      const tx = cx + Math.cos(theta + angOffset) * r;
-      const tz = cz + Math.sin(theta + angOffset) * r;
+      const tx = cx + Math.cos(ang) * r;
+      const tz = cz + Math.sin(ang) * r;
+
+      const rnd = Math.random();
+      let col, sz, isMain = 0.0, eScale;
+      if (rnd < 0.58) {
+        // Bright luminous emerald/mint pine stars
+        col = [0.18 + Math.random() * 0.10, 0.84 + Math.random() * 0.12, 0.56 + Math.random() * 0.14];
+        sz = 2.1 + Math.random() * 1.1;
+        eScale = 0.78 + Math.random() * 0.12;
+      } else if (rnd < 0.82) {
+        // Warm golden inner fairy lights
+        col = [1.0, 0.88 + Math.random() * 0.08, 0.48 + Math.random() * 0.14];
+        sz = 2.3 + Math.random() * 1.0;
+        isMain = 0.60;
+        eScale = 0.88 + Math.random() * 0.08;
+      } else if (rnd < 0.94) {
+        // Ice-diamond sparkles
+        col = [0.78, 0.95, 1.0];
+        sz = 2.2 + Math.random() * 1.0;
+        isMain = 0.45;
+        eScale = 0.86 + Math.random() * 0.10;
+      } else {
+        // Festive ruby berries
+        col = [1.0, 0.32, 0.44];
+        sz = 2.4 + Math.random() * 0.9;
+        isMain = 0.35;
+        eScale = 0.90;
+      }
       pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0]);
     }
 
