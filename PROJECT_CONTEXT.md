@@ -1,7 +1,7 @@
 # 星河圣诞夜 · 电子贺卡 AI 副业项目全景档案（PROJECT_CONTEXT）
 
-> **更新时间**：2026-12-22（对应线上版本 `v13` + `/christmas/` 子路径版，Git 提交 `34d835e`）  
-> **文档用途**：本文件汇总了当前已敲定的全部商业方案、线上部署信息、v1–v13 定版视觉/音频/交互规范（含严禁回退红线）、代码结构索引与后续路线图。**开启新对话继续开发时，请先通读本文件。**  
+> **更新时间**：2026-12-22 21:46（对应线上版本 `v20` + `/christmas/` 子路径版，Git 提交 `8464d48`）  
+> **文档用途**：本文件汇总了当前已敲定的全部商业方案、线上部署信息、已定版视觉/音频/交互规范（含严禁回退红线）、分发防白嫖调研结论、代码结构索引与后续路线图。**开启新对话或在 Gemini 网页客户端继续开发时，请先通读本文件。**  
 > **安全说明**：本文件位于仓库根目录，而 `esa.jsonc` 仅托管 `./public` 与 `./src/index.js`，因此本文件**不会被暴露到公网**。
 
 ---
@@ -25,7 +25,7 @@
 - **阶段一（当前 · 高客单代做防白嫖）**：
   - 闲鱼截流首单 + 小红书 / 抖音 / 视频号 15 秒竖屏录屏种草。
   - 参考定价：轻享版 ¥9.9–¥19.9 / 照片语音珍藏版 ¥29.9–¥39.9（先低开拿前 3–5 单好评再阶梯涨价）。
-  - 交付闭环：买家下单发来文案 / 照片 / 语音 → 卖家在正式版定制台完成编辑并点击「一键封缄」 → 交付 **专属只读短链 + 黑金扫码海报 + 可选 15 秒高清录屏 MP4**（不把未加密配置器发给低价买家）。
+  - 交付闭环：买家下单发来文案 / 照片 / 语音 → 卖家在定制台完成编辑并点击「一键封缄」 → 交付 **专属只读短链 + 黑金扫码海报 + 可选 15 秒高清录屏 MP4**（不把未加密配置器发给低价买家）。
 - **阶段二（自动化放量）**：
   - 接入 **「一单一口令 / 卡密解锁封缄」**，支持闲鱼/小红书自动发卡密后买家自助制作生成短链，告别人工改字。
   - 叠加高毛利 AI 增值包：**Suno 定制专属祝福歌**（+¥39）、**即梦/可灵照片动图**（+¥29）、**B 端门店/花店/蛋糕店/企业带 Logo 与优惠券贺卡**（¥199–¥999）。
@@ -37,7 +37,6 @@
 ### 2.1 生产环境：阿里云 ESA「函数和 Pages」免费版（0 元/月，免备案）
 - **GitHub 私有仓库**：https://github.com/Entropless/xmas-star-card
   - 分支：`main`（推送代码后阿里云 ESA Pages 自动构建上线，约 30–60 秒生效）
-  - 已挂载至当前 Antigravity 项目资源
 - **ESA 站点**：`entropless.com`
   - 套餐：ESA **免费版**（0 元/月，建议保持 `1年` + `自动续费`）
   - 接入方式：**CNAME 接入**（不改 NS，对主域名原有解析零侵入）
@@ -45,10 +44,10 @@
   - **未来平滑提速路线**：使用深圳服务器提交主域名 `entropless.com` ICP 备案（备案按主域名走，备完后 `www.` 与 `card.` 自动合规）→ 备案通过后在 ESA 控制台 **一键切换加速区域为「中国内地」**，域名不变、代码不改、所有历史短链无缝提速不断链。
 - **自定义域名与 HTTPS**：`card.entropless.com`
   - 云解析 DNS 已配置 `card` 的 CNAME 指向 ESA 地址
-  - 证书：`Let's Encrypt` **单域名免费证书**（CNAME 模式下走 HTTP 自动校验，**90 天永久自动续签**；原泛域名 `*.entropless.com` 申请若仍在列表可删除以释放名额至 1/5）
+  - 证书：`Let's Encrypt` **单域名免费证书**（CNAME 模式下走 HTTP 自动校验，**90 天永久自动续签**）
 - **函数和 Pages 免费版配额**：
   - 0 元/月，每月赠送 `100 Credits`，**用尽即停、绝不自动转按量扣费**
-  - EdgeKV 免费存储空间：`xmas_gifts`（`1024 MB / 1 GB`，最多 1 个 Namespace）
+  - EdgeKV 免费存储空间：`xmas_gifts`（`1024 MB / 1 GB`，最多 1 个 Namespace；按平均 300–500 KB/份含照片语音估算，约可存 **2,000–3,400 份**）
   - 单条 Value 上限：官方硬件上限 `1.8 MB`；后端安全限制 `1,720,000` 字节；前端预警限制 `1,680,000` 字节；首次写入全球节点同步通常约 `2–10` 秒（最迟 300 秒）
 - **线上正式 URL 与 API**：
   - 圣诞贺卡正式入口：https://card.entropless.com/christmas/
@@ -60,126 +59,134 @@
 
 ### 2.2 开发预览环境：Google Cloud Run（仅内部真机测试）
 - GCP 项目：`infra-theory-swpgt` | 区域：`us-east1` | 服务：`mobile-web-preview`
-- 预览导航页：https://mobile-web-preview-ppxdkcprfa-ue.a.run.app
-- 圣诞贺卡测试页：https://mobile-web-preview-ppxdkcprfa-ue.a.run.app/xmas_3d_star_card.html
-- **定位限制**：美国机房 + `/tmp` 非持久化存储（休眠或重部署会丢失 `?g=` 测试短链）+ 无代理时国内网络可能超时，**严禁发给付费买家**。
+- **定位限制**：美国机房 + `/tmp` 非持久化存储 + 国内网络可能超时，**严禁发给付费买家**。
 
 ---
 
-## 三、已定版产品设计与「严禁回退」红线（v1–v13 定稿）
+## 三、已定版产品设计与「严禁回退」红线（最新至 `8464d48`）
 
 > 下面每一项均经过多轮真机反馈与打磨确认，后续修改新功能时**必须保持以下体验不变**。
 
-### 3.1 封面与开启动画（v12 定版）
-- **彻底无扉页**：打开封面后直接进入 3D 星空圣诞树；送礼人的主寄语直接挂在 3D 树上的金漆信封 **「圣诞星愿寄语」** 上。
-- **极简高定封面红线**：
-  - **严禁出现开启提示文案**（已删除 `#coverHintBtn`、`.env-top-note`、火漆内「轻触拆启」等文字）。
-  - **严禁在封面出现 `From xxx` / `To xxx` 标签**。
-  - 封面仅保留：顶部英文小标 `#coverEyebrow` + 主标题 `#coverTitle` + 飘雪微光 `canvas#cover-fx` + 绯红丝绒/香槟金缎带蝴蝶结（SVG）+ 无字八芒星鎏金浮雕火漆徽章 `#waxSealBtn`。
-- **3D 对开双扉开启动画（`openingStyle: "gatefold-ribbon-doors"`）**：
-  - 左右两扇 3D 门（`.gate-door.left` / `.gate-door.right`，背面带烫金内衬）在启动时由单份隐藏 `<img id="coverImg">`（Base64 WebP）动态填充，**零图片重复体积**。
-  - 轻触徽章/封面或上滑：同步解锁 iOS 音频 → 播放竖琴星光解封音效 `playSfx("unseal")` + **从 `0:00` 启动 BGM** → 迸发 32 颗金星火花 → 丝带解开并溢出中缝金光（`.phase-untie`）→ 左右双扉 3D 敞开（`.phase-open` + `.opening-backdrop`）的同时，背后 3D 星河龙卷风已同步卷起生长 → `1380ms` 后平滑切换至 `currentStage = "tree"`。
+### 3.1 封面动画与 3D 上下翻折星空贺卡（已彻底重构）
+- **已废弃**：旧版双扉对开封面、167 KB Base64 WebP 封面图、纯白棉纸封面及蜡封 `#waxSealBtn`。
+- **冬夜星空雪景画布 `canvas#cover-fx`**：纯原生绘制星空、月亮、雪丘、松林、飘雪与双滑撬星尘尾迹，切换舞台时通过 `startCoverFxLoop()` / `stopCoverFxLoop()` 严格启停，防止后台耗电。
+- **正面迎面飞来的关节联动圣诞老人雪橇（`#santaSleigh`, `viewBox="0 0 360 280"`）**：
+  - 视角：前景左右双驯鹿奔向屏幕（右侧领头鲁道夫脉冲红鼻）+ 对称红金雕花雪橇与双股透视金缰绳 + 后层圣诞老人正脸微笑/金边眼镜/卷须/礼物袋与拐杖糖。
+  - **轨迹与动作逐帧耦合**（非僵硬贴纸）：
+    - `0–2.75s`：沿 S 型贝塞尔曲线由远及近迎面俯冲，随水平速度自动压坡度倾斜（`roll`）、微转向（`yaw`）与末端抬头减速（`pitch`）；双滑撬持续拖出**双股金色星尘尾迹**。
+    - 关节联动：双驯鹿反相奔跑起伏、前腿（`#deerLeftLegs` / `#deerRightLegs`）蹬踏伸缩、船头铜灯笼（`#sleighLantern`）随转弯惯性摆动、帽尾毛球（`#santaHatTail`）随风飘动。
+    - 抛卡与离场（`2.75–4.65s`）：圣诞老人右手（`#santaThrowArm`）先抬起蓄力 → 向前挥臂甩出贺卡（同时 `.santa-held-card` 隐藏）→ 挥手告别；雪橇随后仰头加速**从镜头上方飞越离场**；贺卡带 3D 翻飞（`perspective rotateX/rotateZ`）回平落位。
+- **横版黄金比例上下翻折星空贺卡（`1 : 0.618`）**：
+  - 尺寸：`width: min(316px, 84vw)`、`aspect-ratio: 1 / 0.618;`（约 `316 × 195px`）。
+  - 视觉（`viewBox="0 0 320 198"`）：深蓝午夜星空封面 + 双线香槟金边框 + 四角小星点。
+    - **左侧（`cx = 92`）**：弯月星空 + 立体螺旋星空圣诞树 SVG（与内部 3D 树视觉一致：200 颗翠绿/薄荷/暖金/冰蓝/宝石红彩星、暖琥珀星粒树干、雪地星光圆盘、4.6 圈金色螺旋光带、彗星亮点与八芒钻石顶星）。
+    - **右侧（`cx = 230`）**：烫金 `MERRY CHRISTMAS` + 星芒分隔线 + `星河圣诞夜`，下方居中嵌入无边框手写收件人 `请 <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span> 签收`（`MuyaoPleased` 字体 + 金色虚线下划线，带 `min-width: 0; overflow: hidden; text-overflow: ellipsis;` 防溢出）。
+  - **极简开启与上下翻折动画**：无错位蜡封，直接**轻点或上滑整张贺卡**触发（右下角内嵌轻盈上浮双箭头 `.gcard-flip-cue`）：
+    - `0ms`：调用 `tryEnterImmersiveFullscreen()` + 同步解锁并**从 `0:00` 启动 BGM** + 底边中央迸发 28 颗金星火花 + 贺卡微抬（`phase-unseal`）；
+    - `220ms`：前封面绕顶部书脊 `rotateX(160deg)` **向上翻折**，整本贺卡平滑下移 `26%` 居中呈现上下两张奶油羊皮纸内页（动态同步 `#cardInnerEyebrow` 与 `#cardInnerTitle`），同时背后启动 3D 星空龙卷风；
+    - `1260ms`：纯 GPU `opacity/transform` 光门绽放（`phase-bloom`），`2040ms` 完成交接进入圣诞树舞台。
+- **沉浸式全屏支持**：已添加 `100dvh`、`viewport-fit=cover`、`apple-mobile-web-app-capable`、`mobile-web-app-capable`、`apple-mobile-web-app-status-bar-style="black-translucent"`、`theme-color="#02050e"`、`:fullscreen` 样式及点击手势 `requestFullscreen({ navigationUI: "hide" })`。（注：浏览器安全限制禁止打开链接未点击前静默全屏；iOS Safari 需「添加到主屏幕」，微信内置浏览器始终保留微信顶栏。）
 
-### 3.2 3D 星空圣诞树与清爽配乐（v8 定版，锁定勿改）
-- **零外链原生 WebGL 粒子引擎（总计 6,950 颗粒子）**：
-  - `N_TRUNK = 800`（与螺旋自然衔接的非规则树干）
-  - `N_SPIRAL = 4100`（饱满多层螺旋圣诞树）
-  - `N_COMET_HEAD = 24`、`N_COMET_SPINE = 220`、`N_COMET_PLUME = 220`、`N_COMET_SPARKS = 180`（前粗后细明亮拖尾彗星，沿螺旋轨道攀升）
-  - `N_CROWN_SWIRL = 150`（自然衔接树顶的双层闪烁星，**严禁改回规则正五角星或灯泡感**）
-  - `N_TOP_STAR = 2`
-  - `N_BURST = 540`（到达树顶爆发散落星雨并循环）
-  - `N_GROUND_RING = 260`
-  - `N_BGSTARS = 454`（深空背景繁星）
-- **龙卷风生长节奏**：`TORNADO_DURATION_MS = 5400`（5.4 秒，自地面起旋形成锥形气旋攀升汇聚成树，封面开启同步启动）。
-- **配乐**：单份 Base64 MP3 嵌入的轻快清爽版 *We Wish You a Merry Christmas*（钢片琴 / 钟琴 / 八音盒 / 尤克里里 / 雪橇铃；非厚重钢琴版或交响乐团版）。
+### 3.2 3D 星空圣诞树 WebGL 引擎与 5 首圣诞歌单
+- **零外链原生 WebGL 粒子引擎（总计严格 `11,400` 颗粒子）**：
+  - `N_TRUNK = 950`（Role 0：350 颗柔光内核 + 600 颗清晰琥珀金树皮星点）
+  - `N_SPIRAL = 8400`（Role 1：`1750` 外层黄金主螺旋 `N_PRIMARY_SPIRAL` + `850` 香槟冰蓝次螺旋 `N_SECOND_GARLAND` + **`2600` 三股错位宽厚内螺旋清晰星粒 `N_INNER_SPIRAL`**（非硬线、非模糊雾团）+ `3200` 8.5 层裙摆起伏圆锥体积内部松针彩星 `N_PINE_STARS`）
+  - `N_COMET_HEAD = 24`、`N_COMET_SPINE = 220`、`N_COMET_PLUME = 220`、`N_COMET_SPARKS = 180`（前粗后细拖尾彗星）
+  - `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒闪烁星，**`vMode > 2.5` 锁定勿改**）
+  - `N_BURST = 540`、`N_GROUND_RING = 260`、`N_BGSTARS = 454`
+- **清晰星星粒子着色器优化**：
+  - `vMode > 2.5`（树顶星）100% 保持原版；
+  - `vMode == 0.0 / 1.0 / 2.0` 及彗星拖尾（`2b/2c/2d`）改为**紧凑高锐度亮核 + 细腻十字星芒 + 收敛外晕**，解决低 DPR 设备粒子发虚；`gl_PointSize` 最小下限提高至 `2.2`。
+  - 所有 **14 处** GLSL `pow(base, exp)` 均已用 `max(0.0001, base)` 保护，杜绝桌面 GPU 驱动产生 NaN 导致黑屏。
+- **桌面端白屏/黑屏修复锁定**：`acquireWebGLContext()` 降级回退、着色器编译链接校验、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、DPR 上限 `2`、封面阶段暂停隐藏 WebGL 渲染、`canvas#tree-gl { z-index: 1; transform: translateZ(0); }`。
+- **龙卷风生长节奏**：`TORNADO_DURATION_MS = 5400`（5.4 秒），首帧 `rAF` 记录 `tornadoStartMs` 并做 `Math.max(0, ...)`。
+- **5 首圣诞歌单（`CHRISTMAS_SONGS`）**：
+  - 默认曲目 `0`：内嵌单份 Base64 MP3 轻快清爽版 *We Wish You a Merry Christmas*（**`data:audio/mpeg;base64,` 计数必须严格为 `1`，严禁重写破坏**）。
+  - 曲目 `1–4`：零外链原生 Web Audio 复调合成器 `ChristmasSynthPlayer`（*Jingle Bells*、*Silent Night*、*O Tannenbaum*、*Deck the Halls*）。
+  - 右上角 `#musicToggleBtn`：**轻点自动切歌/恢复播放**，**长按 `>= 520ms` 静音关闭**。
+  - **严格互斥**：录音/播放语音时调用 `suspendBgmForVoice()`，结束后 `resumeBgmAfterVoice()`。
 
-### 3.3 音频协同与统一权限管理（v10 定版）
-- 打开封面直入 3D 树时，BGM 严格从 `0:00` 开始播放（非半截续播）。
-- **录音 / 播放语音与 BGM 互斥**：开始录音或播放语音时调用 `suspendBgmForVoice()` 关闭 BGM；停止录音或语音播完后调用 `resumeBgmAfterVoice()` 自动恢复。
-- **统一前置友好权限提示 `PermissionManager`**：摇一摇感应（Motion）、麦克风（Mic）、相册/相机（Photo/Camera）全部先弹出温和中文说明弹窗，用户确认后才触发系统权限申请；例如打开袜子签筒时摇晃不直接申请，点「摇签」才触发。
+### 3.3 极简 HUD、6 大挂件与 3-Tab 定制台
+- **极简 HUD 红线**：
+  - 圣诞树页**已删除**左上角「致：最特别的你」文案和大号浮动定制按钮。
+  - 左上角仅保留紧凑 **`36×36` 定制图标按钮 `#openEditorBtn`（`.buyer-only`）**。
+  - 右上角功能图标组：`#motionAuthBtn`（iOS 动作授权）、`#musicToggleBtn`、`#replayExperienceBtn`、`#backToCoverBtn`。
+  - **所有挂件弹窗已删除右上角 `From xxxx`**，点击遮罩外部直接关闭。
+- **6 大挂件最新规范**：
+  1. `letter`（寄语信封）：信纸框 `.letter-stationery-box` + ZeoSeven 开源免费可商用手写字体 **`MuyaoPleased`（沐瑶随心手写体）**（本项目唯一允许的外链：`https://fontsapi.zeoseven.com/121/main/result.css`），同样应用于拍立得图注。
+  2. `photo`（拍立得照片）：自动 `canvas` 压缩为 `maxW=640` JPEG；**挂件图标直接显示实时缩略图**（`.charm-photo-card` / `.charm-photo-thumb`），点击直接放大显示（已移除霜花擦拭与操作提示）。
+  3. `voice`（黑金唱片语音）：标题改为 **「听听我的圣诞祝福」**，纯动效黑胶唱片与声波引导播放（**零文字提示**）；**定制台已移除文件上传，仅保留网页直接 `MediaRecorder` 录音**。
+  4. `gift`（盲盒礼物）：**仅保留盲盒模式**（`giftMode: "blindbox"`，`boxes: [{ kind: "redpacket" | "physical", code, text, photo }]`，默认 1 个、最多 6 个；旧版数据在 `normalizeState()` 自动迁移）；去掉操作提示，改为晃动暗示，**长按 `500ms` 多段弹性蓄力爆开**（`#giftSvgLid` 掀盖 + 28 颗火花 + 冲击波），未爆开前松手平滑复原。
+  5. `fortune`（幸运签筒）：极简直接打开摇签筒（无前置提示），靠晃动与光环动效引导，底部仅留圆形 `↻` 重抽图标。
+  6. **趣味互动彩蛋（默认全开，不再提供编辑开关）**：魔法雪花球单击直接循环切换 4 套主题（`aurora → rose → champagne → classic`）、24 音《铃儿响叮当》双铃铛、摇一摇下雪与全拆无限烟花；`normalizeState()` 强制 `enableFortune / enableMagic / enableBells = true`。
+- **3-Tab 移动端定制台**：已移除原「互动彩蛋」Tab，精简为 `1. 封面标题`、`2. 树上惊喜`、`3. 打包送人`。
+- **草稿自动保存 & 模拟收礼人视角无损返回**：
+  - 非只读模式下每次同步视图防抖 `250ms` 自动将 `state` 存入 `localStorage`（`DRAFT_STORAGE_KEY = "xmas_star_card_draft_v1"`），刷新页面自动恢复。
+  - 点击「立即以收礼人视角体验」进入模拟只读态（`body.simulating-readonly`），左上角显示极简**纯图标 `36×36` 返回按钮 `#exitPreviewBtn`**（无文字不遮挡），点击无缝切回编辑抽屉且数据不丢失；真正只读短链与导出离线 `.html` 均不含此按钮。
 
-### 3.4 极简交互与 6 大挂件互动体系（v10–v11 定版）
-- **极简交互红线**：
-  - 树上挂件全部使用**图标形态**（不在树枝上叠放文字标签）。
-  - **无已拆进度计数器**（不显示「已拆 x/y」）、**无「上一个/下一个」按钮**、**无底部多余操作提示条**。
-  - 所有弹窗支持**点击外部遮罩直接关闭**。
-  - 右上角仅保留极简刷新重开图标 `#replayExperienceBtn`（重置整棵圣诞树与体验）。
-- **树上挂件与互动玩具**：
-  1. `letter`（寄语信封）：金色/绯红信封，支持普通阅读与暗号解锁（`secretMode`）。默认 #0 挂件为「圣诞星愿寄语」。
-  2. `photo`（拍立得照片）：自动 `canvas` 压缩为 `maxW=640` JPEG（quality `0.78`），支持 `frost` 霜花擦拭显影交互。
-  3. `gift`（惊喜礼物，4 种模式）：免单特权券 `voucher`、金箔刮刮卡口令 `code`、三选一盲盒 `blindbox`、实体线索图 `physical`。
-  4. `voice`（黑金唱片语音）：唱片 SVG 图标（避免与信封混淆），内置手机网页 `MediaRecorder` 录音与播放。
-  5. `fortune`（幸运签筒）：内置 **20 支** 圣诞抽签签文（上上签/诗词/宜忌），支持点击或摇晃抽签。
-  6. **趣味互动彩蛋**：
-     - `magic`（魔法雪花球）：**单击直接循环切换** 4 套主题（`aurora → rose → champagne → classic`），**严禁改回弹窗选择**。
-     - `bell-gold` / `bell-ruby`（2 枚圣诞音符铃铛）：按 24 音《铃儿响叮当》弹奏清脆钢片琴音符 + 飘飞音符粒子（v12 已修复 `playBellNote()` 调用 `getSfxCtx()` 的无声 Bug）。
-     - 摇晃手机下雪（`triggerTreeShakeSnow()`）+ 3D 圣诞树阻尼摇颤（iOS 端提供顶部前置授权按钮 `#motionAuthBtn`）。
-- **全拆终局彩蛋**：全部惊喜拆开后自动触发**无限循环烟花**，并在底部展示**不遮挡圣诞树与烟花的轻盈横幅** `#finaleBanner`（无「再放一次烟花」冗余按钮）。
-
-### 3.5 定制台与打包送人系统（v13 定版）
-- **4-Tab 移动端定制台**：`1. 封面标题`、`2. 树上惊喜`、`3. 魔法与彩蛋`、`4. 打包送人`。
-- **Tab 4 云端封缄闭环**：
-  - 实时内容体检条：展示惊喜总数、实拍照片数、语音段数及 UTF-8 字节体积（超过 `1.68 MB` 红色预警）。
-  - 一键调用 `POST /api/gift` 上传全部文字 + 压缩照片 + 录音 → 秒出 `https://card.entropless.com/christmas/?g=xxxxxxxx` 超短只读链接（已修复 `/index.html` 结尾正则 `cleanPath` 避免双斜杠）。
-  - **内置零依赖 ISO/IEC 18004 二维码编码器（ECC-M, v1–v10）**：前端直接绘制 `640×860` 黑金星空圣诞扫码海报 PNG，iPhone / 微信长按即可保存发送或打印贴礼物盒。
-  - 一键复制「微信送礼话术 + 短链」/「仅复制短链」/「模拟收礼人只读视角」。
-  - 底部折叠离线兜底：原生 `CompressionStream("gzip")` 生成 `#gz=` 纯文字紧凑链接 + 电脑端离线 `.html` 存档导出（导出时自动清除 `#coverImgLeft`/`#coverImgRight` 的 `src` 防止 Base64 重复翻倍）。
-- **收礼人只读启封**：打开 `?g=` 先显示鎏金加载幕布 `#giftLoadingVeil`，拉取成功后注入 `body.readonly-gift` 彻底隐藏全部 `.buyer-only` 编辑入口；遇刚写入的 KV 同步延迟提供友好「重新加载」按钮。
+### 3.4 分发机制与防白嫖调研结论
+- **本项目数据流**：编辑态在浏览器内存 + `localStorage` 草稿；点击「一键云端封缄」→ `POST /api/gift` → 写入阿里云 ESA EdgeKV（`xmas_gifts`，Key 为 `g_<8位随机短码>`）→ 二维码仅编码短链 `?g=xxxxxxxx` → 收礼人扫码通过 `GET /api/gift?id=xxxxxxxx` 还原文字、照片、语音与盲盒。
+- **竞品调研参考（小红书 `tree.wxmini.club`）**：采用纯静态无后端 + URL `#` 明文传参（仅限 ≤ 48 字纯文字，**不支持照片/语音**）+ 36 位随机隐藏文件名制作页与根路径纯只读收礼页物理隔离。
+- **当前上架商城前的两个缺口（P0 待办）**：
+  1. 公开入口 `/christmas/` 目前默认可见编辑按钮；
+  2. `POST /api/gift` 目前无卡密/管理员鉴权（收礼人删掉 `?g=` 可白嫖或刷满 1 GB EdgeKV）。
 
 ---
 
-## 四、仓库结构与核心代码索引
+## 四、仓库结构与关键校验清单
 
 ```text
-Entropless/xmas-star-card/   （本地对应 /home/antigravity/aliyun-esa-xmas-card/）
-├── esa.jsonc                # 阿里云 ESA 配置：assets=./public (SPA)，edgeFunctionFirst=["/api/*", "/christmas"]
+Entropless/xmas-star-card/
+├── esa.jsonc                # 阿里云 ESA 配置：assets=./public，edgeFunctionFirst=["/api/*", "/christmas"]
 ├── src/
-│   └── index.js             # 边缘函数：/christmas -> /christmas/ 301、/api/health、POST/GET /api/gift（EdgeKV: xmas_gifts）
+│   └── index.js             # 边缘函数（167 行）：/christmas 301、/api/health、POST/GET /api/gift
 ├── public/
-│   ├── index.html           # 轻量暗夜星空根路径跳转页（~1.2 KB，保留 ?g= / #gz= / #gift= 跳 /christmas/）
+│   ├── index.html           # 轻量根路径跳转页（保留 ?g= / #gz= / #gift= 跳 /christmas/）
 │   └── christmas/
-│       └── index.html       # 星河圣诞夜 v13 完整单文件主程序（~844 KB，单份 WebP + 单份 MP3 + WebGL + 定制台 + QR）
-├── README.md                # 阿里云 ESA 5 分钟部署指引
-└── PROJECT_CONTEXT.md       # 本项目全景档案（仓库根目录，不会被托管至公网）
+│       └── index.html       # 星河圣诞夜主程序（8,197 行 / ~774 KB，单份内嵌 MP3 + WebGL + 定制台 + QR）
+├── README.md                # 阿里云 ESA 部署指引
+└── PROJECT_CONTEXT.md       # 本项目全景档案（仓库根目录，不暴露至公网）
 ```
 
-### `public/christmas/index.html` 核心 JS 分区索引
-- **Section 1**：`DEFAULT_DATA`、旧版迁移 `normalizeState()`、只读态判定（`__SEALED_GIFT_DATA__` / `?g=` / `#gz=` / `#gift=`）、`encodeGzipPayload()` / `decodeGzipPayload()` / `copyTextSmart()`
-- **Section 2**：封面飘雪微光 `initCoverFx()` / `tickCoverFx()`
-- **Section 2b**：`PermissionManager` 统一前置授权弹窗（Motion / Mic / Photo）
-- **Section 3**：3D 双扉丝带启幕 `openGreetingCardToTree()` 与重置 `resetToCover()`
-- **Section 4（WebGL 引擎）**：粒子初始化与渲染循环 `renderGL()`、4 套主题色 `TREE_THEMES`、阻尼摇颤与龙卷风曲线
-- **Section 5 / 5a-2 / 5b**：BGM 播放与 `suspendBgmForVoice()` / `resumeBgmAfterVoice()`、24 音铃铛 `playBellNote()`、2D 极光雪雾 & 无限烟花引擎
-- **Section 6**：极简挂件弹窗（信封 / 拍立得霜花擦拭 / 礼物 4 模式 / 黑金唱片 / 20 支签筒）
-- **Section 7 / 7B**：4-Tab 手机定制台、网页录音 `MediaRecorder`、零依赖 QR 编码器 `createQRMatrix()` & 海报渲染 `renderQrGiftPoster()`、云端封缄 `#sealToCloudBtn`、离线 HTML 导出 `#downloadGiftHtmlBtn`
-- **Section 8**：Bootstrap、单份封面图双门填充、云端 `?g=` 异步启封 `loadCloudGiftById()` 与 `#gz=` 还原
+### 最近关键提交历史（`main`）
+- `8464d48` — `style: flip cover greeting card to landscape 1:0.618 golden ratio`（当前 `HEAD`）
+- `d297a7a` — `feat: midnight starry spiral tree card cover, clean flip-to-open gesture & icon-only back button`
+- `fdbb9cb` — `feat: illustrated ivory Christmas card cover, shattering wax seal & non-destructive preview exit with draft autosave`
+- `4bded34` — `feat: head-on articulated Santa sleigh, top-fold 3D greeting card & immersive fullscreen`
+- `d035c32` — `feat: refined Santa sleigh model, 3D bi-fold greeting card opening & crisp star/comet particles`
+- `0281a88` — `feat: replace blurry pine glow with crisp starry inner-spiral fill`
+- `446ff0b` — `feat: dreamy soft-focus canopy mist & MuyaoPleased Chinese handwriting font`
+- `375add0` — `feat: bolder soft branches, minimal fortune, 500ms elastic gift pop, 3-tab editor, record-only voice, handwritten letters & blindbox gifts`
+- `e0afff1` — `feat: soft-focus branching tree, cleaner ornament modals, hold-to-pop gift, live photo charm & 5-song Christmas playlist`
+- `d8fc511` — `feat: Santa sleigh cover delivery, 3D envelope unfold, compact HUD, denser tree & WebGL fixes`
 
 ### 改版后必跑的静态校验清单
 1. `node --check src/index.js` 通过；
 2. 提取 `public/christmas/index.html` 内 `<script id="app-logic">` 执行 `node --check` 通过；
-3. 静态 HTML 无重复 `id`，且所有 `getElementById("...")` 均有对应目标；
-4. `data:image/webp;base64,` 计数严格为 `1`，`data:audio/mpeg;base64,` 计数严格为 `1`，`public/christmas/index.html` 中无外部 HTTP 资源链接；
-5. 确认未重新引入已移除的旧标识（`prefaceStage`、`edPreface`、`coverHintBtn`、`coverTo`、`coverFrom`、`ensureAudioCtx`、`copyGiftLinkBtn`）；
-6. 用模拟 `EdgeKV` 跑一遍 `/christmas` 301、`/api/health`、`POST/GET /api/gift` 单测后再 `git push origin main`。
+3. 静态 HTML/SVG 无重复 `id`（当前 `89` 个唯一），且全部 `getElementById()`（当前 `95` 处）均可解析；
+4. `data:image/webp;base64,` 计数为 `0`，**`data:audio/mpeg;base64,` 计数严格为 `1`**（约 431 KB 单行，严禁损坏）；
+5. 外部 URL 仅限 `https://fontsapi.zeoseven.com`（与 SVG 命名空间 `http://www.w3.org/2000/svg`）；
+6. 两个 GLSL 着色器共 `14` 处 `pow()` 均被 `max(...)` 保护；总粒子数严格为 `11,400`；
+7. 提交时仅 `git add public/christmas/index.html`（或相关源码），**切勿提交 `.DS_Store` / `public/.DS_Store`**。
 
 ---
 
 ## 五、后续迭代规划（Backlog）
 
-- **P0（近期 · 圣诞冲刺 / 商业化防白嫖）**：
-  - 按真机测试反馈微调圣诞贺卡细节（如开合节奏、树上挂件排布、文案模板等）。
-  - 可选新增 **「一单一码」卡密 / 兑换码解锁封缄**（在 `EdgeKV` 中核销兑换码，彻底防止自助链接被免费白嫖）。
-  - 录制 15 秒竖屏演示视频（封面启幕 → 龙卷风星树 → 拆信/刮卡/唱片/铃铛/摇雪 → 烟花彩蛋）上架闲鱼 + 小红书 + 视频号。
+- **P0（上架商城必做 · 防白嫖与区分买家）**：
+  - 选择以下方案之一落地：
+    - **方案 A（极简代做）**：公开入口 `/christmas/` 默认彻底隐藏编辑图标，仅带隐藏口令参数（如 `?admin=暗号`）显示，并给 `POST /api/gift` 加管理密钥校验。
+    - **方案 B（自动发卡密放量）**：在 `EdgeKV` 实现一单一码兑换码核销，每张卡密绑定 1 个固定 `giftId`（支持买家反复覆盖修改保存，关联订单方便查单售后，可选到期自动清理）。
 - **P1（元旦 & 2027 丁未羊年春节矩阵）**：
-  - 新增 `public/newyear/index.html`（2027 跨年烟花贺卡，复用 `POST/GET /api/gift` 与 `xmas_gifts` KV）。
-  - 新增 `public/spring/index.html`（2027 丁未羊年春节拜年抽签贺卡，支持全家福 + B 端门店 Logo 与优惠券）。
-  - 将根页 `public/index.html` 升级为 **多节日贺卡合集橱窗**（务必保留旧链接含 `?g=` / `#gz=` / `#gift=` 时自动跳 `/christmas/` 的兼容逻辑）。
-- **P2（基础设施终局升级）**：
-  - 使用深圳服务器提交 `entropless.com` ICP 备案；通过后在阿里云 ESA 控制台将站点加速区域一键切至 **「中国内地」** 实现全国毫秒级直连。
+  - 新增 `public/newyear/index.html`、`public/spring/index.html`（复用 `POST/GET /api/gift`）。
+  - 根页 `public/index.html` 升级为多节日贺卡合集橱窗（保留旧 `?g=` / `#gz=` / `#gift=` 跳转兼容）。
+- **P2（基础设施提速）**：
+  - 用深圳服务器完成 `entropless.com` ICP 备案后，将 ESA 站点加速区域切至「中国内地」。
 
 ---
 
-## 六、新对话快速接力提示
+## 六、跨平台 / 新对话接力提示词
 
-在新对话中继续开发时，直接发送类似下面的一句话即可：
-> 「请先阅读项目资源中的 `PROJECT_CONTEXT.md`（并查看仓库 `Entropless/xmas-star-card` 的最新代码），保持已定版规范不回退，下面我们继续做：____」
+在 Antigravity 新对话或 Gemini 网页客户端（配合已导入的 GitHub 仓库或上传的 `PROJECT_CONTEXT.md`）中直接发送：
+
+> 「请先阅读 `PROJECT_CONTEXT.md` 并基于仓库 `Entropless/xmas-star-card` 最新提交 `8464d48` 工作。注意严格遵守文档第 3、4 节的已定版规范与红线（尤其是：不要破坏 `public/christmas/index.html` 中单行内嵌的 Base64 MP3 音频，不要擅自改写未提及的 WebGL 着色器/粒子数量 `11,400`/树顶星/歌单）。因为 `index.html` 体积较大，请只输出精确的局部代码替换块或安全的 Python 补丁脚本，不要整文件重写。接下来我们要做：____」
