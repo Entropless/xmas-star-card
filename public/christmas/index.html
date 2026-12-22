@@ -821,6 +821,20 @@
     white-space: pre-wrap;
     margin-bottom: 4px;
   }
+  .letter-stationery-box {
+    border-radius: 14px;
+    padding: 16px 15px;
+    background: linear-gradient(160deg, rgba(255, 248, 230, 0.08) 0%, rgba(214, 174, 102, 0.04) 100%);
+    border: 1px solid rgba(246, 213, 138, 0.26);
+    box-shadow: inset 0 0 24px rgba(246, 206, 114, 0.06);
+  }
+  .wish-dialog-body.letter-handwriting {
+    font-family: "HanziPen SC", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "DFKai-SB", "FangSong", "Apple Chancery", "Bradley Hand", "Segoe Script", "Songti SC", "Noto Serif SC", cursive, serif;
+    font-size: 16.5px;
+    line-height: 2.02;
+    letter-spacing: 0.06em;
+    color: #fff7e2;
+  }
 
   .editor-drawer-mask {
     position: absolute;
@@ -1297,26 +1311,6 @@
     flex-direction: column;
     gap: 8px;
   }
-  .fortune-perm-card {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(248, 216, 138, 0.10);
-    border: 1px solid rgba(248, 216, 138, 0.36);
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .fortune-perm-card p { font-size: 11.5px; line-height: 1.55; color: #ffefc8; margin: 0; }
-  .fortune-perm-status {
-    font-size: 11px;
-    color: #9ff0cc;
-    background: rgba(28, 126, 88, 0.24);
-    border: 1px solid rgba(114, 232, 182, 0.38);
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
 
   /* Musical Bell Ring & Floating Note Particles (v11 Phase 2) */
   .wish-charm.bell-ringing .charm-body {
@@ -1475,38 +1469,73 @@
   }
   .heart-hold-tip { font-size: 11px; color: #fce3a8; letter-spacing: 0.06em; }
 
-  /* 3. Gift Hold-to-Inflate & Pop Reveal (Zero Hints, Idle Wiggle Prompt) */
+  /* 3. Refined 500ms Hold-to-Inflate & Pop Gift + Blindbox / RedPacket Cards */
   .gift-unbox-stage {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 176px;
-    padding: 20px 8px;
+    min-height: 196px;
+    padding: 24px 8px;
     overflow: visible;
   }
   .gift-charge-aura {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 112px;
-    height: 112px;
-    margin-left: -56px;
-    margin-top: -56px;
+    width: 124px;
+    height: 124px;
+    margin-left: -62px;
+    margin-top: -62px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 224, 128, 0.52) 0%, rgba(255, 118, 92, 0.22) 52%, transparent 74%);
-    border: 2px solid rgba(255, 224, 138, 0.45);
+    background: radial-gradient(circle, rgba(255, 236, 152, 0.65) 0%, rgba(255, 132, 86, 0.28) 52%, transparent 74%);
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.72);
     pointer-events: none;
     z-index: 0;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gift-charge-ring-svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 152px;
+    height: 152px;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .gift-shockwave {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 236, 168, 0.92);
+    box-shadow: 0 0 24px rgba(255, 214, 110, 0.8);
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .gift-shockwave.pop {
+    animation: shockwaveExpand 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes shockwaveExpand {
+    0% { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(4.1); opacity: 0; }
   }
   .gift-box-btn {
     position: relative;
-    z-index: 2;
-    width: 116px;
-    height: 112px;
+    z-index: 3;
+    width: 120px;
+    height: 120px;
     border: none;
     background: transparent;
     cursor: pointer;
@@ -1516,28 +1545,51 @@
     -webkit-user-select: none;
     -webkit-touch-callout: none;
     will-change: transform, filter;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 14px rgba(255, 212, 110, 0.28));
-    animation: giftIdleWiggle 2.35s ease-in-out infinite;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 14px rgba(255, 212, 110, 0.32));
+    animation: giftIdleWiggle 2.2s ease-in-out infinite;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, filter 0.24s ease;
   }
-  .gift-box-btn.holding {
+  .gift-box-btn svg { overflow: visible; display: block; width: 100%; height: 100%; }
+  .gift-box-btn #giftSvgBase,
+  .gift-box-btn #giftSvgLid,
+  .gift-box-btn #giftLightBeams {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+  }
+  .gift-box-btn.holding,
+  .gift-box-btn.holding #giftSvgBase,
+  .gift-box-btn.holding #giftSvgLid,
+  .gift-box-btn.holding #giftLightBeams {
     animation: none;
     transition: none;
   }
   .gift-box-btn.bursting {
     animation: none;
-    transform: scale(1.92) !important;
-    opacity: 0;
-    transition: transform 0.22s ease-out, opacity 0.2s ease-out;
     pointer-events: none;
   }
+  .gift-box-btn.bursting #giftSvgLid {
+    transform: translateY(-90px) rotate(26deg) scale(0.92) !important;
+    opacity: 0 !important;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease !important;
+  }
+  .gift-box-btn.bursting #giftSvgBase {
+    transform: scale(1.28, 0.78) !important;
+    opacity: 0 !important;
+    transition: transform 0.24s ease-out, opacity 0.24s ease-out !important;
+  }
+  .gift-box-btn.bursting #giftLightBeams {
+    transform: scale(2.4) !important;
+    opacity: 0 !important;
+    transition: transform 0.28s ease-out, opacity 0.28s ease-out !important;
+  }
   @keyframes giftIdleWiggle {
-    0%, 54%, 100% { transform: rotate(0deg) scale(1); }
-    62% { transform: rotate(-7deg) scale(1.04) translateY(-3px); }
-    70% { transform: rotate(7deg) scale(1.06) translateY(-5px); }
-    78% { transform: rotate(-5deg) scale(1.03) translateY(-2px); }
-    86% { transform: rotate(4deg) scale(1.01); }
-    92% { transform: rotate(-2deg) scale(1); }
+    0%, 50%, 100% { transform: rotate(0deg) scale(1); }
+    58% { transform: rotate(-7deg) scale(1.04) translateY(-3px); }
+    66% { transform: rotate(7deg) scale(1.06) translateY(-5px); }
+    74% { transform: rotate(-5deg) scale(1.03) translateY(-2px); }
+    82% { transform: rotate(4deg) scale(1.01); }
+    90% { transform: rotate(-2deg) scale(1); }
   }
   .gift-pop-spark {
     position: absolute;
@@ -1548,8 +1600,84 @@
     border-radius: 50%;
     pointer-events: none;
     z-index: 6;
-    box-shadow: 0 0 10px currentColor;
-    transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.58s ease;
+    box-shadow: 0 0 12px currentColor;
+    transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.62s ease;
+  }
+  .redpacket-reveal-card {
+    position: relative;
+    border-radius: 16px;
+    padding: 18px 15px 16px;
+    background: linear-gradient(160deg, #b81f31 0%, #861221 55%, #5b0914 100%);
+    border: 1.5px solid #f5cf78;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), inset 0 0 0 4px rgba(245, 207, 120, 0.14);
+    text-align: center;
+    animation: slipPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .redpacket-seal {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3c2, #e0a534);
+    color: #70121e;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 214, 118, 0.38);
+  }
+  .redpacket-code-box {
+    margin: 10px 0 8px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(36, 4, 10, 0.46);
+    border: 1px dashed rgba(248, 216, 138, 0.65);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #ffeba8;
+    user-select: text;
+    word-break: break-all;
+  }
+  .redpacket-note {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255, 242, 216, 0.92);
+    white-space: pre-wrap;
+  }
+  .blindbox-sub-card {
+    background: rgba(10, 16, 30, 0.55);
+    border: 1px solid rgba(246, 213, 138, 0.28);
+    border-radius: 11px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .blindbox-sub-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #ffe8ad;
+    font-weight: 700;
+  }
+  .blindbox-rest-pills {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .blindbox-rest-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(246, 213, 138, 0.24);
+    font-size: 11px;
+    color: rgba(255, 240, 206, 0.66);
   }
   .gift-voucher-card {
     position: relative;
@@ -1779,26 +1907,73 @@
   .voice-wave-bars span:nth-child(4n) { animation-delay: 0.45s; }
   @keyframes eqIdleBreath { 0% { height: 4px; opacity: 0.45; } 100% { height: 10px; opacity: 0.85; } }
   @keyframes eqBounce { 0% { height: 5px; } 100% { height: 24px; } }
-  /* 5. Fortune Stick Tube & Slip */
+  /* 5. Fortune Stick Tube & Slip (Ultra-Minimal Motion-Driven) */
   .fortune-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
+    min-height: 170px;
+    padding: 12px 4px 6px;
   }
+  .fortune-tube-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    display: grid;
+    place-items: center;
+  }
+  .fortune-halo-ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(250, 218, 138, 0.56);
+    animation: vinylSonar 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  .fortune-halo-ring.r2 { animation-delay: 1.1s; }
   .fortune-tube-box {
-    width: 84px;
-    height: 98px;
+    position: relative;
+    z-index: 2;
+    width: 88px;
+    height: 102px;
+    border: none;
+    background: transparent;
+    padding: 0;
     display: grid;
     place-items: center;
     cursor: pointer;
+    transform-origin: 50% 82%;
+    animation: fortuneIdleRattle 2.3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(255, 212, 118, 0.3));
   }
-  .fortune-tube-box.shaking { animation: tubeShake 0.16s linear infinite; }
+  .fortune-tube-box.shaking { animation: tubeShake 0.14s linear infinite; }
+  @keyframes fortuneIdleRattle {
+    0%, 52%, 100% { transform: rotate(0deg) translateY(0); }
+    60% { transform: rotate(-9deg) translateY(-2px); }
+    68% { transform: rotate(9deg) translateY(-4px); }
+    76% { transform: rotate(-6deg) translateY(-1px); }
+    84% { transform: rotate(5deg) translateY(0); }
+  }
   @keyframes tubeShake {
-    0% { transform: rotate(-11deg) translateY(0); }
-    50% { transform: rotate(11deg) translateY(-5px); }
-    100% { transform: rotate(-11deg) translateY(0); }
+    0% { transform: rotate(-12deg) translateY(0); }
+    50% { transform: rotate(12deg) translateY(-6px); }
+    100% { transform: rotate(-12deg) translateY(0); }
   }
+  .fortune-redraw-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(246, 213, 138, 0.52);
+    background: rgba(246, 213, 138, 0.12);
+    color: #ffe8ad;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .fortune-redraw-icon:active { transform: rotate(-35deg) scale(0.92); background: rgba(246, 213, 138, 0.22); }
   .fortune-slip-card {
     width: 100%;
     border-radius: 14px;
@@ -1833,8 +2008,8 @@
     color: #ffd98a;
   }
 
-  /* 6. Upgraded 4-Tab Editor & Recorder UI */
-  .sheet-tabs { grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 10px 14px 0; }
+  /* 6. Streamlined 3-Tab Editor & Recorder UI */
+  .sheet-tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 14px 0; }
   .sheet-tab { padding: 7px 4px; font-size: 11px; }
   .add-type-bar {
     display: grid;
@@ -2207,8 +2382,7 @@
         <div class="sheet-tabs">
           <button class="sheet-tab active" data-stab="cover" type="button">1. 封面标题</button>
           <button class="sheet-tab" data-stab="wishes" type="button">2. 树上惊喜</button>
-          <button class="sheet-tab" data-stab="extras" type="button">3. 互动彩蛋</button>
-          <button class="sheet-tab" data-stab="pack" type="button">4. 打包送人</button>
+          <button class="sheet-tab" data-stab="pack" type="button">3. 打包送人</button>
         </div>
 
         <div class="sheet-body">
@@ -2249,38 +2423,6 @@
               <button class="add-type-btn" data-add-type="voice" type="button">+ 🎙️ 语音</button>
             </div>
             <div id="wishEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </div>
-
-          <div class="sheet-pane" data-spane="extras">
-            <div class="toggle-row">
-              <span>🎋 挂上「圣诞幸运签」圣诞袜（20 支签文 + 摇一摇）</span>
-              <input type="checkbox" id="edEnableFortune" checked />
-            </div>
-            <div class="toggle-row">
-              <span>❄️ 挂上「魔法雪花球」（轻点树上雪球一键循环切换 4 套皮肤与极光飘雪）</span>
-              <input type="checkbox" id="edEnableMagic" checked />
-            </div>
-            <div class="toggle-row">
-              <span>🔔 挂上「圣诞音符铃铛」（轻点树上铃铛直接弹奏清脆《铃儿响叮当》）</span>
-              <input type="checkbox" id="edEnableBells" checked />
-            </div>
-            <div class="f-group">
-              <label>圣诞树默认灯光皮肤</label>
-              <select class="f-select" id="edDefaultTheme">
-                <option value="classic">🎄 经典圣诞（暖金翡翠 · 默认）</option>
-                <option value="aurora">❄️ 冰雪奇缘（极光冰蓝）</option>
-                <option value="rose">🌸 梦幻甜心（玫瑰粉金）</option>
-                <option value="champagne">✨ 流金黑夜（香槟奢金）</option>
-              </select>
-            </div>
-            <div class="f-group">
-              <label>全部心意拆完后的「持续烟花彩蛋」标题</label>
-              <input class="f-input" id="edFinaleTitle" type="text" maxlength="24" />
-            </div>
-            <div class="f-group">
-              <label>终极全拆彩蛋寄语（集齐全部惊喜后，持续燃放烟花并在底部无遮挡轻盈呈现）</label>
-              <textarea class="f-textarea" id="edFinaleMsg" maxlength="160"></textarea>
-            </div>
           </div>
 
           <div class="sheet-pane" data-spane="pack">
@@ -2442,21 +2584,19 @@
       },
       {
         type: "gift",
-        label: "冬日火锅免单特权券",
-        giftMode: "voucher",
-        voucherTitle: "任意大餐 / 暖冬火锅免单券",
-        text: "凭此券随时随地召唤我买单！\n不限时间、不限预算，这个冬天一定要一起吃顿热气腾腾的好吃的。"
-      },
-      {
-        type: "gift",
-        label: "圣诞神秘刮刮卡",
-        giftMode: "code",
-        code: "XMAS-2026-LUCKY",
-        text: "刮开金箔领取我的圣诞专属口令（卖家/买家可自由改为微信支付宝口令红包或京东/星巴克礼品卡密）！"
+        label: "圣诞神秘盲盒",
+        giftMode: "blindbox",
+        boxes: [
+          {
+            kind: "redpacket",
+            code: "XMAS-2026-LUCKY",
+            text: "一份专属圣诞红包，复制上方口令去领取吧！"
+          }
+        ]
       },
       {
         type: "voice",
-        label: "听听我的圣诞语音",
+        label: "听听我的圣诞祝福",
         text: "",
         audio: "",
         duration: 4
@@ -2467,6 +2607,9 @@
   function normalizeState(raw) {
     const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), raw || {});
     merged.extras = Object.assign({}, DEFAULT_DATA.extras, (raw && raw.extras) || {});
+    merged.extras.enableFortune = true;
+    merged.extras.enableMagic = true;
+    merged.extras.enableBells = true;
     if (Array.isArray(raw && raw.items) && raw.items.length > 0) {
       merged.items = raw.items.map((it) => Object.assign({}, it));
     } else if (Array.isArray(raw && raw.wishes) && raw.wishes.length > 0) {
@@ -2475,8 +2618,7 @@
         label: w.label || "冬日照片",
         photo: w.photo,
         caption: w.text || "",
-        date: "2026.12.25",
-        revealMode: "frost"
+        date: "2026.12.25"
       }) : ({
         type: "letter",
         label: w.label || "圣诞寄语",
@@ -2485,6 +2627,28 @@
         text: w.text || ""
       }));
     }
+    // Normalize all gift items to blindbox-only with boxes: [{ kind: "redpacket" | "physical", code, text, photo }]
+    merged.items = merged.items.map((it) => {
+      if (it.type !== "gift") return it;
+      let boxes = [];
+      if (Array.isArray(it.boxes) && it.boxes.length > 0) {
+        boxes = it.boxes.map((b) => ({
+          kind: b && b.kind === "redpacket" ? "redpacket" : "physical",
+          code: (b && b.code) || "",
+          text: (b && b.text) || "",
+          photo: (b && b.photo) || ""
+        }));
+      } else if (it.giftMode === "code") {
+        boxes = [{ kind: "redpacket", code: it.code || "", text: it.text || "" }];
+      } else if (it.giftMode === "blindbox" && Array.isArray(it.choices) && it.choices.length > 0) {
+        boxes = it.choices.map((c) => ({ kind: "physical", code: "", text: String(c || ""), photo: "" }));
+      } else if (it.giftMode === "voucher") {
+        boxes = [{ kind: "physical", code: "", text: [it.voucherTitle, it.text].filter(Boolean).join("\n"), photo: "" }];
+      } else {
+        boxes = [{ kind: "physical", code: "", text: it.text || "", photo: it.photo || "" }];
+      }
+      return { type: "gift", label: it.label || "圣诞神秘盲盒", giftMode: "blindbox", boxes };
+    });
     return merged;
   }
 
@@ -2989,7 +3153,7 @@
         showPermPrompt({
           icon: "🎙️",
           title: "当前浏览器暂不支持网页录音",
-          desc: "你可以先用手机自带「语音备忘录」录好圣诞祝福，再点击「📂 上传 m4a/mp3」导入，效果同样清晰。",
+          desc: "请使用支持麦克风录音的现代浏览器（如 Safari / Chrome / 微信内置浏览器）直接录制你的圣诞祝福。",
           confirmText: "我知道了",
           hideCancel: true
         });
@@ -3043,7 +3207,7 @@
         showPermPrompt({
           icon: "🔒",
           title: "麦克风权限尚未开启",
-          desc: "系统已拦截麦克风访问，无法直接网页录音。\n\n• iPhone Safari：点地址栏左侧图标 → 网站设置 → 麦克风 → 允许\n• 也可以直接点击右侧「📂 上传 m4a/mp3」导入手机录音文件。",
+          desc: "系统已拦截麦克风访问，无法直接网页录音。\n\n• iPhone Safari：点地址栏左侧图标 → 网站设置 → 麦克风 → 允许\n• 开启后返回页面重新点击录制即可。",
           confirmText: "我知道了",
           hideCancel: true
         });
@@ -3372,8 +3536,8 @@
   }
   const gl = acquireWebGLContext();
 
-  const N_TRUNK        = 550;   // Role 0: Slightly more visible glowing curved trunk + root flare
-  const N_SPIRAL       = 6850;  // Role 1: Golden spiral garland + soft-focus branching skeleton + lush interior
+  const N_TRUNK        = 1200;  // Role 0: Clear warm-amber glowing curved trunk + root flare
+  const N_SPIRAL       = 9600;  // Role 1: Outer golden spiral + bold soft-focus branching boughs + lush starry pine
   const N_COMET_HEAD   = 24;    // Role 2 (aux.x < 0.5): Blazing comet core + tight coma + thick bright head/neck
   const N_COMET_SPINE  = 220;   // Role 2 (0.5..1.5): Cohesive unbroken thick-to-thin glowing comet core stream
   const N_COMET_PLUME  = 220;   // Role 2 (1.5..2.5): Tapered volumetric outer comet body (thick front -> thin tail)
@@ -3983,35 +4147,35 @@
       cursor++;
     }
 
-    // ROLE 0: Slightly More Visible Soft-Glowing Trunk + Root Flare (550)
+    // ROLE 0: Clear Warm-Amber Glowing Curved Trunk + Root Flare (1,200)
     for (let i = 0; i < N_TRUNK; i++) {
       const ground = randomGroundDebrisPos();
-      const hFrac = Math.pow(i / N_TRUNK, 0.88);
-      const y = -2.30 + hFrac * 4.06; // extends seamlessly up to y = +1.76
+      const hFrac = Math.pow(i / N_TRUNK, 0.86);
+      const y = -2.30 + hFrac * 4.12; // extends seamlessly up to y = +1.82
       const [cx, cz] = getTrunkCenter(hFrac);
-      const rootFlare = Math.exp(-hFrac * 9.8) * 0.28;
-      const baseR = 0.205 * Math.pow(1.0 - hFrac * 0.84, 1.05) + rootFlare;
-      const ang = i * 2.39996 + Math.sin(hFrac * 9.0) * 0.35;
-      const isSoftCore = (i % 3 !== 0);
-      const noiseR = baseR * (isSoftCore ? (0.18 + 0.58 * Math.sqrt(Math.random())) : (0.58 + 0.44 * Math.random()))
-        * (0.88 + 0.18 * Math.sin(ang * 3.0 + hFrac * 5.5));
+      const rootFlare = Math.exp(-hFrac * 9.0) * 0.34;
+      const baseR = 0.22 * (1.0 - hFrac * 0.80) + rootFlare;
+      const ang = i * 2.39996 + Math.sin(hFrac * 8.5) * 0.32;
+      const isSoftCore = (i < 750);
+      const noiseR = baseR * (isSoftCore ? (0.14 + 0.56 * Math.sqrt(Math.random())) : (0.52 + 0.48 * Math.random()))
+        * (0.90 + 0.16 * Math.sin(ang * 3.0 + hFrac * 5.0));
       const tx = cx + Math.cos(ang) * noiseR;
       const tz = cz + Math.sin(ang) * noiseR;
-      const blendTop = Math.max(0, (hFrac - 0.28) / 0.72);
+      const blendTop = Math.max(0, (hFrac - 0.30) / 0.70);
       const col = [
-        (0.94 - 0.28 * blendTop) + Math.random() * 0.06,
-        (0.60 + 0.18 * blendTop) + Math.random() * 0.08,
-        (0.26 + 0.14 * blendTop) + Math.random() * 0.06
+        (0.98 - 0.12 * blendTop) + Math.random() * 0.04,
+        (0.66 + 0.06 * blendTop) + Math.random() * 0.06,
+        (0.28 + 0.14 * blendTop) + Math.random() * 0.05
       ];
       if (isSoftCore) {
-        pushP(ground, [tx, y, tz], col, 3.2 + Math.random() * 1.4, 0, hFrac * 0.88, [0, 0.78, 1.0]);
+        pushP(ground, [tx, y, tz], col, 3.8 + Math.random() * 1.6, 0, hFrac * 0.88, [0, 1.05, 1.0]);
       } else {
-        pushP(ground, [tx, y, tz], col, 2.0 + Math.random() * 0.9, 0, hFrac * 0.88, [0, 0.92, 0.0]);
+        pushP(ground, [tx, y, tz], col, 2.3 + Math.random() * 1.1, 0, hFrac * 0.88, [0, 1.15, 0.0]);
       }
     }
 
-    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,550)
-    const N_PRIMARY_SPIRAL = 1550;
+    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,750)
+    const N_PRIMARY_SPIRAL = 1750;
     for (let i = 0; i < N_PRIMARY_SPIRAL; i++) {
       const ground = randomGroundDebrisPos();
       const uRaw = i / N_PRIMARY_SPIRAL;
@@ -4043,119 +4207,131 @@
       pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0]);
     }
 
-    // ROLE 1b: Soft-Focus Branching Skeleton (2,400) — primary conifer boughs + V-shaped forking twigs
-    // Connects the glowing trunk continuously to the outer spiral with dreamy soft-glow depth
-    const N_BRANCH_SKELETON = 2400;
-    const BRANCH_TIERS = 10;
+    // ROLE 1b: Bold Soft-Focus Branching Skeleton (4,200) — 8 tiers × 5 primary arched boughs + V-forked twigs
+    const N_BRANCH_SKELETON = 4200;
+    const BRANCH_TIERS = 8;
+    const BOUGHS_PER_TIER = 5;
     const branchSpecs = [];
     for (let t = 0; t < BRANCH_TIERS; t++) {
       const tf = t / (BRANCH_TIERS - 1);
-      const pTier = 0.04 + tf * 0.84;
-      const count = (t < 6) ? 6 : 5;
-      const rotOff = t * 0.68;
-      for (let b = 0; b < count; b++) {
-        const ang = (b / count) * Math.PI * 2 + rotOff + (Math.random() - 0.5) * 0.14;
-        branchSpecs.push({ p: pTier, ang, isMain: true, startS: 0.0, endS: 1.0, yawDelta: 0 });
+      const pTier = 0.06 + tf * 0.80;
+      const rotOff = t * 0.62;
+      for (let b = 0; b < BOUGHS_PER_TIER; b++) {
+        const ang = (b / BOUGHS_PER_TIER) * Math.PI * 2 + rotOff + (Math.random() - 0.5) * 0.10;
+        branchSpecs.push({ p: pTier, ang });
       }
     }
-    const perBough = Math.floor(N_BRANCH_SKELETON / branchSpecs.length);
+    const perBough = Math.floor(N_BRANCH_SKELETON / branchSpecs.length); // ~105 per assembly
     let bPlaced = 0;
     for (let bi = 0; bi < branchSpecs.length && bPlaced < N_BRANCH_SKELETON; bi++) {
       const spec = branchSpecs[bi];
       const budget = (bi === branchSpecs.length - 1) ? (N_BRANCH_SKELETON - bPlaced) : perBough;
       const p = spec.p;
       const coneR = getSpiralRadius(p);
-      const trunkR = 0.205 * Math.pow(Math.max(0.05, 1.0 - p * 0.84), 1.05);
+      const trunkR = 0.22 * (1.0 - p * 0.80);
       const [cx, cz] = getTrunkCenter(p);
-      const mainBudget = Math.round(budget * 0.58);
-      const twigBudget = budget - mainBudget;
+      const mainBudget = Math.round(budget * 0.62); // ~65
+      const twigBudget = budget - mainBudget;       // ~40
 
-      // Helper: sample a point along the gently drooping primary bough arch
       const boughPoint = (s) => {
-        const r = (trunkR * 0.6) + (coneR * 0.98 - trunkR * 0.6) * s;
-        const arch = Math.sin(s * Math.PI * 0.85) * 0.07 - Math.pow(s, 1.7) * 0.24 * (1.0 - p * 0.55);
+        const r = (trunkR * 0.4) + (coneR * 1.0 - trunkR * 0.4) * s;
+        const arch = Math.sin(s * Math.PI * 0.86) * 0.075 - Math.pow(s, 1.65) * 0.25 * (1.0 - p * 0.55);
         const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + arch;
         const x = cx + Math.cos(spec.ang) * r;
         const z = cz + Math.sin(spec.ang) * r;
-        return [x, y, z, r];
+        return [x, y, z];
       };
 
-      // Primary continuous bough from trunk to outer spiral
+      // Primary continuous bough spine (trunk -> outer spiral)
       for (let k = 0; k < mainBudget && bPlaced < N_BRANCH_SKELETON; k++) {
         const ground = randomGroundDebrisPos();
-        const s = (k + Math.random() * 0.9) / Math.max(1, mainBudget);
-        const [bx, by, bz] = boughPoint(Math.min(1, s));
-        const tubeR = (0.048 * (1.0 - s * 0.52)) * (1.0 - p * 0.42);
+        const s = (k + Math.random() * 0.85) / Math.max(1, mainBudget);
+        const sc = Math.min(1, s);
+        const [bx, by, bz] = boughPoint(sc);
+        const tubeR = (0.038 * (1.0 - sc * 0.42)) * (1.0 - p * 0.40);
         const jitA = Math.random() * Math.PI * 2;
         const jitM = Math.sqrt(Math.random()) * tubeR;
         const tx = bx + Math.cos(jitA) * jitM;
-        const ty = by + (Math.random() - 0.5) * tubeR * 1.1;
+        const ty = by + (Math.random() - 0.5) * tubeR * 1.05;
         const tz = bz + Math.sin(jitA) * jitM;
 
-        // Warm amber-wood near trunk -> soft luminous pine-gold toward spiral edge
-        const warmMix = Math.max(0, 1.0 - s * 1.35);
-        const col = [
-          0.22 + 0.68 * warmMix + Math.random() * 0.08,
-          0.62 - 0.04 * warmMix + 0.14 * s + Math.random() * 0.08,
-          0.42 - 0.18 * warmMix + 0.12 * s + Math.random() * 0.08
-        ];
-        const sz = (3.4 + (1.0 - s * 0.35) * 1.1) + Math.random() * 0.6;
-        const eScale = 0.44 + 0.12 * warmMix + 0.04 * s;
-        pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.18 + 0.32 * s, eScale, 1.0]);
+        // Warm golden-amber wood near trunk -> luminous emerald-sage -> champagne-gold spiral tips
+        let col;
+        if (sc < 0.34) {
+          const m = sc / 0.34;
+          col = [
+            0.95 * (1 - m) + 0.62 * m + Math.random() * 0.04,
+            0.68 * (1 - m) + 0.78 * m + Math.random() * 0.05,
+            0.32 * (1 - m) + 0.46 * m + Math.random() * 0.05
+          ];
+        } else if (sc < 0.80) {
+          col = [
+            0.44 + Math.random() * 0.09,
+            0.84 + Math.random() * 0.10,
+            0.56 + Math.random() * 0.09
+          ];
+        } else {
+          col = [
+            1.0,
+            0.90 + Math.random() * 0.07,
+            0.58 + Math.random() * 0.12
+          ];
+        }
+
+        const isStarCore = (k % 5 === 0);
+        const sz = isStarCore ? (2.0 + Math.random() * 0.9) : (3.8 + Math.random() * 1.8);
+        const eScale = isStarCore ? 0.85 : (0.72 + 0.20 * (1.0 - sc * 0.5));
+        pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.22 + 0.36 * sc, eScale, isStarCore ? 0.0 : 1.0]);
         bPlaced++;
       }
 
-      // Two V-shaped secondary forking twigs per bough (at s ≈ 0.42 & s ≈ 0.68)
+      // Two V-shaped secondary forking twigs per bough (s = 0.42 & s = 0.68)
       const forks = [
-        { s0: 0.42, dir: -1, spread: 0.48 + (bi % 2) * 0.12 },
-        { s0: 0.68, dir:  1, spread: 0.44 + ((bi + 1) % 2) * 0.14 }
+        { s0: 0.42, dir: -1, spread: 0.50 + (bi % 2) * 0.10 },
+        { s0: 0.68, dir:  1, spread: 0.46 + ((bi + 1) % 2) * 0.12 }
       ];
       for (let fi = 0; fi < forks.length; fi++) {
         const fk = forks[fi];
-        const [fx0, fy0, fz0, fr0] = boughPoint(fk.s0);
+        const [fx0, fy0, fz0] = boughPoint(fk.s0);
         const forkAng = spec.ang + fk.dir * fk.spread;
-        const fCount = (fi === 0) ? Math.floor(twigBudget * 0.55) : (twigBudget - Math.floor(twigBudget * 0.55));
-        const endR = coneR * 0.96;
+        const fCount = (fi === 0) ? Math.floor(twigBudget * 0.5) : (twigBudget - Math.floor(twigBudget * 0.5));
+        const endR = coneR * 0.97;
         const ex = cx + Math.cos(forkAng) * endR;
         const ez = cz + Math.sin(forkAng) * endR;
-        const ey = fy0 - 0.11 * (1.0 - p * 0.5);
+        const ey = fy0 - 0.12 * (1.0 - p * 0.5);
 
         for (let k = 0; k < fCount && bPlaced < N_BRANCH_SKELETON; k++) {
           const ground = randomGroundDebrisPos();
-          const u = (k + Math.random() * 0.9) / Math.max(1, fCount);
-          const tubeR = (0.036 * (1.0 - u * 0.5)) * (1.0 - p * 0.42);
-          const tx = fx0 + (ex - fx0) * u + (Math.random() - 0.5) * tubeR * 2.0;
-          const ty = fy0 + (ey - fy0) * u + Math.sin(u * Math.PI) * 0.025 + (Math.random() - 0.5) * tubeR * 1.4;
-          const tz = fz0 + (ez - fz0) * u + (Math.random() - 0.5) * tubeR * 2.0;
-          const tipGlow = u > 0.78 ? 1.0 : 0.0;
-          const col = tipGlow
-            ? [0.96, 0.88 + Math.random() * 0.08, 0.56 + Math.random() * 0.14]
-            : [
-                0.18 + 0.14 * (1.0 - u) + Math.random() * 0.07,
-                0.62 + 0.16 * u + Math.random() * 0.09,
-                0.42 + 0.10 * u + Math.random() * 0.08
-              ];
-          const sz = tipGlow ? (3.0 + Math.random() * 0.9) : (3.1 + Math.random() * 1.0);
-          const eScale = tipGlow ? 0.56 : 0.46;
-          pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.24 + 0.30 * u, eScale, 1.0]);
+          const u = (k + Math.random() * 0.85) / Math.max(1, fCount);
+          const tubeR = (0.032 * (1.0 - u * 0.45)) * (1.0 - p * 0.40);
+          const tx = fx0 + (ex - fx0) * u + (Math.random() - 0.5) * tubeR * 1.9;
+          const ty = fy0 + (ey - fy0) * u + Math.sin(u * Math.PI) * 0.025 + (Math.random() - 0.5) * tubeR * 1.3;
+          const tz = fz0 + (ez - fz0) * u + (Math.random() - 0.5) * tubeR * 1.9;
+
+          const col = u > 0.72
+            ? [1.0, 0.90 + Math.random() * 0.07, 0.58 + Math.random() * 0.12]
+            : [0.44 + Math.random() * 0.10, 0.84 + Math.random() * 0.09, 0.56 + Math.random() * 0.09];
+          const isStarCore = (k % 5 === 0);
+          const sz = isStarCore ? (2.0 + Math.random() * 0.8) : (3.6 + Math.random() * 1.6);
+          const eScale = isStarCore ? 0.85 : (0.72 + 0.16 * u);
+          pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.28 + 0.34 * u, eScale, isStarCore ? 0.0 : 1.0]);
           bPlaced++;
         }
       }
     }
-    // Fill any rounding remainder smoothly along lower soft branches
     while (bPlaced < N_BRANCH_SKELETON) {
       const ground = randomGroundDebrisPos();
-      const p = 0.06 + Math.random() * 0.76;
-      const s = 0.15 + Math.random() * 0.80;
+      const p = 0.08 + Math.random() * 0.74;
+      const s = 0.12 + Math.random() * 0.84;
       const ang = Math.random() * Math.PI * 2;
       const r = getSpiralRadius(p) * s;
       const [cx, cz] = getTrunkCenter(p);
-      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT - Math.pow(s, 1.6) * 0.20;
-      pushP(ground, [cx + Math.cos(ang) * r, y, cz + Math.sin(ang) * r], [0.22, 0.66, 0.44], 3.4, 1, p, [0.22, 0.44, 1.0]);
+      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT - Math.pow(s, 1.6) * 0.22;
+      pushP(ground, [cx + Math.cos(ang) * r, y, cz + Math.sin(ang) * r], [0.48, 0.84, 0.56], 4.0, 1, p, [0.26, 0.72, 1.0]);
       bPlaced++;
     }
 
-    // ROLE 1c: Secondary Shimmer Garland + Sparkling Pine Interior (2,900)
+    // ROLE 1c: Secondary Shimmer Garland + Lush Starry Pine Interior (3,650)
     const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_BRANCH_SKELETON;
     for (let i = 0; i < N_VOL_TREE; i++) {
       const ground = randomGroundDebrisPos();
@@ -4169,36 +4345,36 @@
       const coneR = getSpiralRadius(p);
       const [cx, cz] = getTrunkCenter(p);
 
-      let depthFrac, angOffset, yDroop, col, sz, isMain = 0.0, eScale = 0.76;
+      let depthFrac, angOffset, yDroop, col, sz, isMain = 0.0, eScale = 0.62;
       if (isSecondGarland) {
         depthFrac = 0.92 + Math.random() * 0.08;
         angOffset = (Math.random() - 0.5) * 0.12;
         yDroop = (Math.random() - 0.5) * 0.06;
         col = Math.random() > 0.35 ? [0.98, 0.86, 0.54] : [0.78, 0.94, 1.0];
-        sz = 2.10 + Math.random() * 0.95;
+        sz = 2.15 + Math.random() * 0.95;
         isMain = 0.55;
-        eScale = 0.94;
+        eScale = 0.92;
       } else {
-        depthFrac = 0.14 + 0.84 * Math.pow(Math.random(), 0.70);
+        depthFrac = 0.20 + 0.78 * Math.pow(Math.random(), 0.68);
         angOffset = (Math.random() - 0.5) * (0.34 + (1.0 - depthFrac) * 0.42);
         yDroop = -depthFrac * 0.11 + (Math.random() - 0.5) * 0.10;
         const rnd = Math.random();
-        if (depthFrac < 0.48) {
-          col = [0.16 + Math.random() * 0.14, 0.58 + Math.random() * 0.18, 0.38 + Math.random() * 0.14];
-          sz = 1.72 + Math.random() * 0.85;
-          eScale = 0.66;
-        } else if (rnd < 0.70) {
-          col = [0.12 + Math.random() * 0.14, 0.76 + Math.random() * 0.20, 0.48 + Math.random() * 0.18];
-          sz = 1.88 + Math.random() * 0.92;
-          eScale = 0.72;
-        } else if (rnd < 0.85) {
+        if (depthFrac < 0.52) {
+          col = [0.14 + Math.random() * 0.12, 0.56 + Math.random() * 0.16, 0.36 + Math.random() * 0.12];
+          sz = 1.68 + Math.random() * 0.82;
+          eScale = 0.52;
+        } else if (rnd < 0.68) {
+          col = [0.12 + Math.random() * 0.14, 0.74 + Math.random() * 0.20, 0.48 + Math.random() * 0.16];
+          sz = 1.85 + Math.random() * 0.90;
+          eScale = 0.60;
+        } else if (rnd < 0.84) {
           col = [0.80, 0.94, 1.0];
-          sz = 2.05 + Math.random() * 0.90;
-          eScale = 0.82;
+          sz = 2.05 + Math.random() * 0.92;
+          eScale = 0.68;
         } else {
-          col = [1.0, 0.85, 0.50];
-          sz = 2.25 + Math.random() * 0.92;
-          eScale = 0.84;
+          col = [1.0, 0.86, 0.50];
+          sz = 2.25 + Math.random() * 0.95;
+          eScale = 0.70;
         }
       }
 
@@ -4526,7 +4702,7 @@
         if (spec.kind === "item") {
           openItemModal(spec.itemIdx);
         } else if (spec.kind === "fortune") {
-          PermissionManager.ensureMotionBeforeFortune(() => openFortuneModal());
+          openFortuneModal();
         } else if (spec.kind === "magic") {
           cycleSnowGlobeMagic();
         } else if (spec.kind === "bell") {
@@ -5706,19 +5882,19 @@
     `;
   }
 
-  // --- 6B: LETTER ORNAMENT (Plain or 1.2s Heart Hold Secret Unlock) ---
+  // --- 6B: LETTER ORNAMENT (Handwritten System Font + Plain or 1.2s Heart Hold) ---
   function renderLetterStage(item, idx) {
     const isLocked = !!item.secretMode && !unlockedSecretSet.has(idx);
     if (!isLocked) {
-      modalStageArea.innerHTML = `<div class="wish-dialog-body">${escapeHtml(item.text || "")}</div>`;
+      modalStageArea.innerHTML = `<div class="letter-stationery-box"><div class="wish-dialog-body letter-handwriting">${escapeHtml(item.text || "")}</div></div>`;
       return;
     }
 
     const r = 34;
     const circ = (2 * Math.PI * r).toFixed(2);
     modalStageArea.innerHTML = `
-      <div class="secret-letter-box locked" id="secretLetterBox">
-        <div class="wish-dialog-body">${escapeHtml(item.text || "")}</div>
+      <div class="secret-letter-box letter-stationery-box locked" id="secretLetterBox">
+        <div class="wish-dialog-body letter-handwriting">${escapeHtml(item.text || "")}</div>
         <div class="secret-veil" id="secretVeil">
           <button type="button" class="heart-hold-btn" id="heartHoldBtn" aria-label="长按解锁悄悄话">
             ❤️
@@ -5781,147 +5957,84 @@
     activeModalCleanups.push(() => cancelAnimationFrame(holdRaf));
   }
 
-  // --- 6C: GIFT ORNAMENT (3-Tap Shake Ceremony -> 4 Commercial Templates) ---
-  function renderGiftRevealed(item, idx) {
-    const mode = item.giftMode || "voucher";
-    if (mode === "voucher") {
-      const isStamped = claimedVoucherSet.has(idx);
-      modalStageArea.innerHTML = `
-        <div class="gift-voucher-card">
-          <div class="voucher-eyebrow">CHRISTMAS VIP PRIVILEGE VOUCHER</div>
-          <div class="voucher-name">${escapeHtml(item.voucherTitle || item.label || "圣诞专属特权券")}</div>
-          <div class="voucher-desc">${escapeHtml(item.text || "随时随地出示此券找我兑现！")}</div>
-          <div class="voucher-stamp ${isStamped ? "stamped" : ""}" id="voucherStamp"><span>已生效</span><span>随时兑现</span></div>
-          <button type="button" class="voucher-claim-btn" id="voucherClaimBtn">${isStamped ? "✓ 已盖章收下 · 截图留存兑现" : "🔖 盖章收下这份圣诞特权"}</button>
-        </div>
-      `;
-      const btn = document.getElementById("voucherClaimBtn");
-      const stamp = document.getElementById("voucherStamp");
-      btn.addEventListener("click", () => {
-        claimedVoucherSet.add(idx);
-        stamp.classList.add("stamped");
-        btn.textContent = "✓ 已盖章收下 · 截图留存兑现";
-        playSfx("stamp");
-        showToast("🔖 特权券已盖章生效！");
-      });
-    } else if (mode === "code") {
-      const secretCode = item.code || "XMAS-2026-LUCKY";
-      modalStageArea.innerHTML = `
-        <div class="scratch-card-wrap">
-          <div class="scratch-secret-code" id="scratchSecretText">${escapeHtml(secretCode)}</div>
-          <div class="scratch-sub">${escapeHtml(item.text || "复制上方口令 / 卡密即可兑换圣诞惊喜")}</div>
-          <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
-        </div>
-        <button type="button" class="gold-block-btn" id="copyCodeBtn" style="margin-top:10px;padding:10px;font-size:12px;">📋 一键复制圣诞口令 / 卡密</button>
-      `;
-      const canvas = document.getElementById("scratchCanvas");
-      const ctx = canvas.getContext("2d");
-      const initFoil = () => {
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(220, Math.round(rect.width || 280));
-        const h = Math.max(100, Math.round(rect.height || 112));
-        canvas.width = w; canvas.height = h;
-        const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, "#d9a742");
-        g.addColorStop(0.5, "#f8de96");
-        g.addColorStop(1, "#b87e22");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(86, 44, 6, 0.78)";
-        ctx.font = "bold 14px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("🪙 手指刮开金箔 · 揭晓圣诞口令", w / 2, h / 2);
-      };
-      requestAnimationFrame(initFoil);
-
-      let scratching = false, revealed = false;
-      const cols = 10, rows = 4, cells = new Uint8Array(cols * rows);
-      let hit = 0;
-      function scratchAt(cx, cy) {
-        if (revealed) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = ((cx - rect.left) / rect.width) * canvas.width;
-        const y = ((cy - rect.top) / rect.height) * canvas.height;
-        ctx.save();
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-        const gx = Math.floor((x / canvas.width) * cols);
-        const gy = Math.floor((y / canvas.height) * rows);
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            const nx = gx + dx, ny = gy + dy;
-            if (nx >= 0 && nx < cols && ny >= 0 && ny < rows) {
-              const k = ny * cols + nx;
-              if (!cells[k]) { cells[k] = 1; hit++; }
-            }
-          }
-        }
-        if (hit / (cols * rows) >= 0.42) {
-          revealed = true;
-          canvas.style.opacity = "0";
-          canvas.style.pointerEvents = "none";
-          playSfx("chime");
-        }
-      }
-      canvas.addEventListener("pointerdown", (e) => {
-        e.preventDefault(); scratching = true;
-        canvas.setPointerCapture(e.pointerId);
-        scratchAt(e.clientX, e.clientY);
-      });
-      canvas.addEventListener("pointermove", (e) => { if (scratching) { e.preventDefault(); scratchAt(e.clientX, e.clientY); } });
-      canvas.addEventListener("pointerup", () => { scratching = false; });
-      canvas.addEventListener("pointercancel", () => { scratching = false; });
-
-      document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(secretCode);
-          showToast("📋 圣诞口令已复制！");
-        } catch {
-          prompt("请复制圣诞口令：", secretCode);
-        }
-      });
-    } else if (mode === "blindbox") {
-      const choices = (Array.isArray(item.choices) && item.choices.length === 3)
-        ? item.choices
-        : ["☕ 承包一周热拿铁", "🎬 私人定制电影之夜", "🎁 拆一份实体神秘包裹"];
-      const picked = pickedBlindboxMap.has(idx) ? pickedBlindboxMap.get(idx) : -1;
-      modalStageArea.innerHTML = `
-        <div style="font-size:12px;color:rgba(255,238,200,0.85);margin-bottom:8px;">${escapeHtml(item.text || "三个圣诞盲盒里各藏着一份礼物，点击挑选你的专属好运！")}</div>
-        <div class="blindbox-grid" id="blindboxGrid">
-          ${choices.map((c, i) => `
-            <button type="button" class="blind-card ${picked === i ? "picked" : (picked >= 0 ? "dimmed" : "")}" data-bidx="${i}">
-              <span style="font-size:20px;margin-bottom:4px;">${picked === i ? "🎉" : (picked >= 0 ? "✨" : "🎁")}</span>
-              <span>${picked >= 0 ? escapeHtml(c) : `神秘盲盒 #${i + 1}`}</span>
-            </button>
-          `).join("")}
-        </div>
-        ${picked >= 0 ? `<div style="margin-top:9px;text-align:center;font-size:12px;color:#ffe6a0;">✨ 已锁定你的选择：<strong>${escapeHtml(choices[picked])}</strong></div>` : ""}
-      `;
-      document.getElementById("blindboxGrid").addEventListener("click", (e) => {
-        const card = e.target.closest(".blind-card");
-        if (!card || pickedBlindboxMap.has(idx)) return;
-        const bi = Number(card.dataset.bidx);
-        pickedBlindboxMap.set(idx, bi);
-        playSfx("unbox");
-        renderGiftRevealed(item, idx);
-        showToast(`🎉 你抽中了：${choices[bi]}`);
-      });
-    } else {
-      // physical: 实体礼物预告卡
-      modalStageArea.innerHTML = `
-        <div class="polaroid-frame" style="background:linear-gradient(155deg,#241118,#3f1822);color:#fff2d6;border:1px solid rgba(246,213,138,0.45);">
-          ${item.photo
-            ? `<div class="polaroid-img-wrap"><img src="${escapeHtml(item.photo)}" alt="实体礼物预告"/></div>`
-            : `<div style="height:124px;border-radius:8px;background:radial-gradient(circle at 50% 45%,rgba(248,214,130,0.28),rgba(18,12,24,0.85));display:grid;place-items:center;font-size:48px;">🎁</div>`
-          }
-          <div style="margin-top:10px;font-size:13px;line-height:1.7;color:rgba(255,244,218,0.92);white-space:pre-wrap;">${escapeHtml(item.text || "一份实体圣诞包裹已在路上，见面亲手交给你！")}</div>
+  // --- 6C: GIFT ORNAMENT (500ms Elastic Hold-to-Pop -> Blindbox-Only RedPacket / Physical) ---
+  function renderSingleBoxContent(box) {
+    if (box.kind === "redpacket") {
+      const code = (box.code || "").trim();
+      return `
+        <div class="redpacket-reveal-card">
+          <div class="redpacket-seal">福</div>
+          ${code ? `
+            <div class="redpacket-code-box" id="rpCodeText">${escapeHtml(code)}</div>
+            <button type="button" class="gold-block-btn" id="copyRpCodeBtn" style="padding:9px;font-size:12.5px;">📋 复制红包口令</button>
+          ` : ""}
+          ${box.text ? `<div class="redpacket-note">${escapeHtml(box.text)}</div>` : ""}
         </div>
       `;
     }
+    return `
+      <div class="polaroid-frame zoom-reveal" style="background:linear-gradient(155deg,#241118,#3f1822);color:#fff2d6;border:1px solid rgba(246,213,138,0.48);">
+        ${box.photo
+          ? `<div class="polaroid-img-wrap"><img src="${escapeHtml(box.photo)}" alt="实物礼物"/></div>`
+          : `<div style="height:124px;border-radius:8px;background:radial-gradient(circle at 50% 45%,rgba(248,214,130,0.28),rgba(18,12,24,0.85));display:grid;place-items:center;font-size:48px;">🎁</div>`
+        }
+        ${box.text ? `<div style="margin-top:10px;font-size:13.5px;line-height:1.72;color:rgba(255,244,218,0.94);white-space:pre-wrap;text-align:center;">${escapeHtml(box.text)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function bindRedpacketCopy(code) {
+    const btn = document.getElementById("copyRpCodeBtn");
+    if (!btn || !code) return;
+    btn.addEventListener("click", async () => {
+      const ok = await copyTextSmart(code);
+      if (ok) showToast("🧧 红包口令已复制！");
+      else prompt("请复制红包口令：", code);
+    });
+  }
+
+  function renderGiftRevealed(item, idx) {
+    const boxes = (Array.isArray(item.boxes) && item.boxes.length > 0)
+      ? item.boxes
+      : [{ kind: "physical", text: item.text || "一份神秘圣诞礼物已备好！", photo: item.photo || "" }];
+
+    if (boxes.length === 1) {
+      modalStageArea.innerHTML = renderSingleBoxContent(boxes[0]);
+      if (boxes[0].kind === "redpacket") bindRedpacketCopy((boxes[0].code || "").trim());
+      return;
+    }
+
+    const picked = pickedBlindboxMap.has(idx) ? pickedBlindboxMap.get(idx) : -1;
+    if (picked >= 0 && picked < boxes.length) {
+      const chosen = boxes[picked];
+      const others = boxes.map((b, i) => i === picked ? "" : `<span class="blindbox-rest-pill">#${i + 1} ${b.kind === "redpacket" ? "🧧 红包" : "📦 实物"}</span>`).filter(Boolean).join("");
+      modalStageArea.innerHTML = `
+        ${renderSingleBoxContent(chosen)}
+        ${others ? `<div class="blindbox-rest-pills">${others}</div>` : ""}
+      `;
+      if (chosen.kind === "redpacket") bindRedpacketCopy((chosen.code || "").trim());
+      return;
+    }
+
+    const cols = boxes.length === 2 ? 2 : 3;
+    modalStageArea.innerHTML = `
+      <div class="blindbox-grid" id="blindboxGrid" style="grid-template-columns:repeat(${cols},1fr);">
+        ${boxes.map((b, i) => `
+          <button type="button" class="blind-card" data-bidx="${i}">
+            <span style="font-size:24px;margin-bottom:5px;">🎁</span>
+            <span>#${i + 1}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    document.getElementById("blindboxGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".blind-card");
+      if (!card || pickedBlindboxMap.has(idx)) return;
+      const bi = Number(card.dataset.bidx);
+      pickedBlindboxMap.set(idx, bi);
+      playSfx("unbox");
+      renderGiftRevealed(item, idx);
+    });
   }
 
   function renderGiftStage(item, idx) {
@@ -5929,24 +6042,49 @@
       renderGiftRevealed(item, idx);
       return;
     }
+    const r = 68;
+    const circ = (2 * Math.PI * r).toFixed(2);
     modalStageArea.innerHTML = `
       <div class="gift-unbox-stage" id="giftUnboxStage">
         <div class="gift-charge-aura" id="giftChargeAura"></div>
-        <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="长按拆开圣诞礼盒">
-          <svg width="116" height="112" viewBox="0 0 110 106" fill="none">
-            <rect x="14" y="38" width="82" height="58" rx="10" fill="#a81d2f" stroke="#ffe8a8" stroke-width="3"/>
-            <rect x="8" y="25" width="94" height="18" rx="6" fill="#ca263b" stroke="#ffe8a8" stroke-width="3"/>
-            <rect x="48" y="25" width="14" height="71" fill="#f7d47c"/>
-            <rect x="14" y="60" width="82" height="11" fill="#f7d47c"/>
-            <path d="M55 25 C40 4 22 14 36 25 M55 25 C70 4 88 14 74 25" stroke="#ffe8a8" stroke-width="5.5" stroke-linecap="round"/>
+        <svg class="gift-charge-ring-svg" id="giftChargeRingSvg" viewBox="0 0 152 152" aria-hidden="true">
+          <circle cx="76" cy="76" r="${r}" fill="none" stroke="rgba(255,228,152,0.16)" stroke-width="3.5"/>
+          <circle id="giftChargeRing" cx="76" cy="76" r="${r}" fill="none" stroke="#ffe492" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
+        </svg>
+        <div class="gift-shockwave" id="giftShockwave"></div>
+        <button type="button" class="gift-box-btn" id="giftBoxBtn" aria-label="按住打开圣诞礼盒">
+          <svg viewBox="0 0 120 120" fill="none">
+            <g id="giftLightBeams" opacity="0">
+              <polygon points="60,46 18,4 42,4" fill="rgba(255,244,186,0.72)"/>
+              <polygon points="60,46 50,0 70,0" fill="rgba(255,250,214,0.88)"/>
+              <polygon points="60,46 78,4 102,4" fill="rgba(255,244,186,0.72)"/>
+              <ellipse cx="60" cy="48" rx="34" ry="11" fill="rgba(255,232,144,0.92)"/>
+            </g>
+            <g id="giftSvgBase">
+              <rect x="20" y="48" width="80" height="58" rx="10" fill="#a81d2f" stroke="#ffe8a8" stroke-width="2.8"/>
+              <rect x="53" y="48" width="14" height="58" fill="#f7d47c"/>
+              <rect x="20" y="71" width="80" height="11" fill="#f7d47c"/>
+            </g>
+            <g id="giftSvgLid">
+              <rect x="13" y="34" width="94" height="18" rx="6" fill="#cc273d" stroke="#ffe8a8" stroke-width="2.8"/>
+              <rect x="53" y="34" width="14" height="18" fill="#f7d47c"/>
+              <path d="M60 34 C44 12 24 22 40 34 M60 34 C76 12 96 22 80 34" stroke="#ffe8a8" stroke-width="5.2" stroke-linecap="round"/>
+              <circle cx="60" cy="34" r="4.5" fill="#fff3c6" stroke="#c88b28" stroke-width="1.4"/>
+            </g>
           </svg>
         </button>
       </div>
     `;
     const stage = document.getElementById("giftUnboxStage");
     const boxBtn = document.getElementById("giftBoxBtn");
+    const baseGrp = document.getElementById("giftSvgBase");
+    const lidGrp = document.getElementById("giftSvgLid");
+    const beamsGrp = document.getElementById("giftLightBeams");
     const aura = document.getElementById("giftChargeAura");
-    const HOLD_MS = 1000;
+    const ringSvg = document.getElementById("giftChargeRingSvg");
+    const ring = document.getElementById("giftChargeRing");
+    const shockwave = document.getElementById("giftShockwave");
+    const HOLD_MS = 500;
     let holdStart = 0;
     let holdRaf = 0;
     let burstTimer = 0;
@@ -5954,10 +6092,10 @@
 
     function spawnGiftBurst() {
       const colors = ["#ffe89c", "#ff5c72", "#fff6d8", "#f6c14c", "#8be8ff"];
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 28; i++) {
         const sp = document.createElement("span");
         sp.className = "gift-pop-spark";
-        const sz = 5 + Math.random() * 5.5;
+        const sz = 5 + Math.random() * 6;
         sp.style.width = `${sz.toFixed(1)}px`;
         sp.style.height = `${sz.toFixed(1)}px`;
         sp.style.color = colors[i % colors.length];
@@ -5965,62 +6103,82 @@
         sp.style.transform = "translate(-50%, -50%) scale(1)";
         sp.style.opacity = "1";
         stage.appendChild(sp);
-        const ang = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
-        const dist = 62 + Math.random() * 78;
+        const ang = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.24;
+        const dist = 68 + Math.random() * 90;
         requestAnimationFrame(() => {
-          sp.style.transform = `translate(calc(-50% + ${(Math.cos(ang) * dist).toFixed(1)}px), calc(-50% + ${(Math.sin(ang) * dist).toFixed(1)}px)) scale(0.15)`;
+          sp.style.transform = `translate(calc(-50% + ${(Math.cos(ang) * dist).toFixed(1)}px), calc(-50% + ${(Math.sin(ang) * dist).toFixed(1)}px)) scale(0.12)`;
           sp.style.opacity = "0";
         });
       }
     }
 
+    function resetGiftVisuals() {
+      boxBtn.classList.remove("holding");
+      boxBtn.style.transform = "";
+      boxBtn.style.filter = "";
+      if (baseGrp) baseGrp.style.transform = "";
+      if (lidGrp) lidGrp.style.transform = "";
+      if (beamsGrp) { beamsGrp.style.opacity = "0"; beamsGrp.style.transform = ""; }
+      if (aura) { aura.style.opacity = "0"; aura.style.transform = "scale(0.72)"; }
+      if (ringSvg) ringSvg.style.opacity = "0";
+      if (ring) ring.style.strokeDashoffset = circ;
+    }
+
     function tickInflate(now) {
       if (!holdStart || exploded) return;
       const f = Math.min(1, (now - holdStart) / HOLD_MS);
-      const scale = 1 + f * 0.44;
-      const jitter = f * 7.5;
-      const rot = Math.sin(now * 0.048) * jitter;
-      const tx = Math.cos(now * 0.064) * (f * 3.5);
-      const ty = Math.sin(now * 0.056) * (f * 2.5);
-      boxBtn.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-      boxBtn.style.filter = `drop-shadow(0 8px 18px rgba(0,0,0,0.52)) drop-shadow(0 0 ${(14 + f * 30).toFixed(0)}px rgba(255,218,120,${(0.32 + f * 0.65).toFixed(2)}))`;
-      if (aura) {
-        aura.style.opacity = (0.2 + f * 0.8).toFixed(2);
-        aura.style.transform = `scale(${(0.75 + f * 1.15).toFixed(2)})`;
+      const sx = 1 + f * 0.34;
+      const sy = 1 + f * 0.22;
+      const jitter = f * 8.5;
+      const rot = Math.sin(now * 0.072) * jitter;
+      const tx = Math.cos(now * 0.095) * (f * 3.8);
+      const ty = Math.sin(now * 0.088) * (f * 2.2);
+
+      boxBtn.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+      boxBtn.style.filter = `drop-shadow(0 10px 20px rgba(0,0,0,0.56)) drop-shadow(0 0 ${(14 + f * 34).toFixed(0)}px rgba(255,218,120,${(0.32 + f * 0.68).toFixed(2)}))`;
+      if (baseGrp) baseGrp.style.transform = `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      if (lidGrp) lidGrp.style.transform = `translateY(${(-f * 18).toFixed(1)}px) rotate(${(Math.sin(now * 0.09) * f * 10).toFixed(1)}deg) scale(${(1 + f * 0.14).toFixed(3)})`;
+      if (beamsGrp) {
+        beamsGrp.style.opacity = Math.min(1, f * 1.15).toFixed(2);
+        beamsGrp.style.transform = `scale(${(0.7 + f * 0.72).toFixed(2)})`;
       }
+      if (aura) {
+        aura.style.opacity = (0.25 + f * 0.75).toFixed(2);
+        aura.style.transform = `scale(${(0.75 + f * 1.18).toFixed(2)})`;
+      }
+      if (ringSvg) ringSvg.style.opacity = "1";
+      if (ring) ring.style.strokeDashoffset = (Number(circ) * (1 - f)).toFixed(2);
+
       if (f >= 1) {
         exploded = true;
         holdStart = 0;
+        window.removeEventListener("pointerup", cancelInflate);
         boxBtn.classList.remove("holding");
         boxBtn.classList.add("bursting");
-        if (aura) {
-          aura.style.transition = "transform 0.28s ease-out, opacity 0.28s ease-out";
-          aura.style.transform = "scale(2.4)";
-          aura.style.opacity = "0";
-        }
+        if (shockwave) shockwave.classList.add("pop");
+        if (ringSvg) ringSvg.style.opacity = "0";
+        if (aura) { aura.style.transform = "scale(2.5)"; aura.style.opacity = "0"; }
         spawnGiftBurst();
-        if (navigator.vibrate) try { navigator.vibrate([18, 25, 32]); } catch (err) {}
+        if (navigator.vibrate) try { navigator.vibrate([18, 25, 34]); } catch (err) {}
         playSfx("unbox");
         unboxedGiftSet.add(idx);
         burstTimer = setTimeout(() => {
           renderGiftRevealed(item, idx);
-        }, 220);
+        }, 260);
       } else {
         holdRaf = requestAnimationFrame(tickInflate);
       }
     }
 
     function cancelInflate() {
-      if (exploded) return;
+      if (exploded || !holdStart) {
+        if (!exploded) resetGiftVisuals();
+        return;
+      }
       holdStart = 0;
       cancelAnimationFrame(holdRaf);
-      boxBtn.classList.remove("holding");
-      boxBtn.style.transform = "";
-      boxBtn.style.filter = "";
-      if (aura) {
-        aura.style.opacity = "0";
-        aura.style.transform = "scale(0.7)";
-      }
+      window.removeEventListener("pointerup", cancelInflate);
+      resetGiftVisuals();
     }
 
     boxBtn.addEventListener("pointerdown", (e) => {
@@ -6030,14 +6188,16 @@
       try { boxBtn.setPointerCapture(e.pointerId); } catch (err) {}
       boxBtn.classList.add("holding");
       holdStart = performance.now();
+      window.addEventListener("pointerup", cancelInflate, { once: true });
       holdRaf = requestAnimationFrame(tickInflate);
     });
     boxBtn.addEventListener("pointerup", cancelInflate);
-    boxBtn.addEventListener("pointerleave", cancelInflate);
     boxBtn.addEventListener("pointercancel", cancelInflate);
+    boxBtn.addEventListener("lostpointercapture", cancelInflate);
     activeModalCleanups.push(() => {
       cancelAnimationFrame(holdRaf);
       clearTimeout(burstTimer);
+      window.removeEventListener("pointerup", cancelInflate);
     });
   }
 
@@ -6145,7 +6305,7 @@
     }
 
     const item = list[currentItemIdx];
-    const typeLabels = { photo: "📸 冬日拍立得", letter: "✉️ 圣诞寄语", gift: "🎁 圣诞礼盒", voice: "🎙️ 圣诞语音" };
+    const typeLabels = { photo: "📸 冬日拍立得", letter: "✉️ 圣诞寄语", gift: "🎁 圣诞盲盒", voice: "🎙️ 圣诞祝福" };
     modalIndexTag.textContent = typeLabels[item.type] || "✨ 圣诞惊喜";
     modalTitle.textContent = item.label || "圣诞惊喜";
 
@@ -6187,76 +6347,37 @@
   function openFortuneModal() {
     cleanupActiveModal();
     modalIndexTag.textContent = "🎋 圣诞幸运签";
-    modalTitle.textContent = "摇一摇 · 抽一支圣诞好运签";
+    modalTitle.textContent = "圣诞幸运签";
 
     let drawing = false;
     let drawTimer = null;
 
-    function getMotionBannerHtml() {
-      if (PermissionManager.motionState === "granted") {
-        return `<div class="fortune-perm-status">📱 摇一摇感应已就绪 · 晃动手机即可抽签</div>`;
-      }
-      if (PermissionManager.motionState === "unknown") {
-        return `
-          <div class="fortune-perm-card">
-            <p>📱 如需晃动手机抽签，可点下方开启系统「动作与方向」感应：</p>
-            <button type="button" class="outline-block-btn" id="enableShakeInlineBtn" style="padding:7px;font-size:11.5px;">✨ 开启摇一摇感应</button>
-          </div>
-        `;
-      }
-      if (PermissionManager.motionState === "denied") {
-        return `
-          <div class="fortune-perm-card">
-            <p>🔒 系统暂未开启摇一摇权限，可直接点击下方签筒抽签。</p>
-            <button type="button" class="outline-block-btn" id="shakeHelpInlineBtn" style="padding:6px;font-size:11px;">查看开启方法</button>
-          </div>
-        `;
-      }
-      return "";
-    }
-
     function renderTube() {
       modalStageArea.innerHTML = `
         <div class="fortune-stage">
-          ${getMotionBannerHtml()}
-          <div class="fortune-tube-box" id="fortuneTubeBox">
-            <svg width="82" height="96" viewBox="0 0 82 96" fill="none">
-              <line x1="28" y1="10" x2="34" y2="38" stroke="#f7d882" stroke-width="4.5" stroke-linecap="round"/>
-              <line x1="41" y1="5" x2="41" y2="38" stroke="#fff0b8" stroke-width="5" stroke-linecap="round"/>
-              <line x1="54" y1="12" x2="48" y2="38" stroke="#f2c464" stroke-width="4.5" stroke-linecap="round"/>
-              <rect x="20" y="34" width="42" height="54" rx="8" fill="#9c1828" stroke="#f7d682" stroke-width="2.5"/>
-              <rect x="17" y="31" width="48" height="10" rx="4" fill="#c72638" stroke="#ffe7a6" stroke-width="2"/>
-              <circle cx="41" cy="61" r="13" fill="#f7d47c"/>
-              <text x="41" y="66" text-anchor="middle" fill="#6e111c" font-size="14" font-weight="900">福</text>
-            </svg>
+          <div class="fortune-tube-wrap">
+            <span class="fortune-halo-ring"></span>
+            <span class="fortune-halo-ring r2"></span>
+            <button type="button" class="fortune-tube-box" id="fortuneTubeBox" aria-label="抽取圣诞幸运签">
+              <svg width="86" height="100" viewBox="0 0 82 96" fill="none">
+                <line x1="28" y1="10" x2="34" y2="38" stroke="#f7d882" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="41" y1="5" x2="41" y2="38" stroke="#fff0b8" stroke-width="5" stroke-linecap="round"/>
+                <line x1="54" y1="12" x2="48" y2="38" stroke="#f2c464" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="20" y="34" width="42" height="54" rx="8" fill="#9c1828" stroke="#f7d682" stroke-width="2.5"/>
+                <rect x="17" y="31" width="48" height="10" rx="4" fill="#c72638" stroke="#ffe7a6" stroke-width="2"/>
+                <circle cx="41" cy="61" r="13" fill="#f7d47c"/>
+                <text x="41" y="66" text-anchor="middle" fill="#6e111c" font-size="14" font-weight="900">福</text>
+              </svg>
+            </button>
           </div>
-          <button type="button" class="gold-block-btn" id="drawFortuneBtn">🎋 轻点摇签</button>
-          <div style="font-size:11px;color:rgba(249,223,160,0.72);">内置 20 支圣诞好运签 + 5% 隐藏彩蛋签</div>
         </div>
       `;
 
-      const enableInline = document.getElementById("enableShakeInlineBtn");
-      if (enableInline) {
-        enableInline.addEventListener("click", () => {
-          PermissionManager.requestMotionDirect((st) => {
-            if (st === "granted") showToast("📱 摇一摇已就绪，晃动手机试试吧！");
-            else PermissionManager.showDeniedGuide("motion");
-            renderTube();
-          });
-        });
-      }
-      const helpInline = document.getElementById("shakeHelpInlineBtn");
-      if (helpInline) {
-        helpInline.addEventListener("click", () => PermissionManager.showDeniedGuide("motion"));
-      }
-
-      const btn = document.getElementById("drawFortuneBtn");
       const tube = document.getElementById("fortuneTubeBox");
       const triggerDraw = () => {
         if (drawing) return;
         drawing = true;
         tube.classList.add("shaking");
-        btn.textContent = "🎋 签筒正在晃动…";
         playSfx("rattle");
         drawTimer = setTimeout(() => {
           drawing = false;
@@ -6270,20 +6391,23 @@
                 <div class="fortune-poem">${escapeHtml(slip.poem)}</div>
                 <div class="fortune-yi">${escapeHtml(slip.yi)}</div>
               </div>
-              <button type="button" class="outline-block-btn" id="redrawFortuneBtn" style="padding:9px;font-size:12px;">🔄 再摇一支圣诞签</button>
+              <button type="button" class="fortune-redraw-icon" id="redrawFortuneBtn" aria-label="再抽一支" title="再抽一支">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                  <polyline points="21 3 21 9 15 9"/>
+                </svg>
+              </button>
             </div>
           `;
           document.getElementById("redrawFortuneBtn").addEventListener("click", renderTube);
-        }, 860);
+        }, 760);
       };
-      btn.addEventListener("click", triggerDraw);
       tube.addEventListener("click", triggerDraw);
       renderTube._trigger = triggerDraw;
     }
 
     renderTube();
 
-    // Immediate shake-to-draw listener (already authorized proactively on stocking tap!)
     let lastShakeMs = 0;
     const onMotion = (e) => {
       if (PermissionManager.motionState !== "granted") return;
@@ -6342,12 +6466,6 @@
     const edTo = document.getElementById("edTo");
     const edFrom = document.getElementById("edFrom");
     const edHeadline = document.getElementById("edHeadline");
-    const edEnableFortune = document.getElementById("edEnableFortune");
-    const edEnableMagic = document.getElementById("edEnableMagic");
-    const edEnableBells = document.getElementById("edEnableBells");
-    const edDefaultTheme = document.getElementById("edDefaultTheme");
-    const edFinaleTitle = document.getElementById("edFinaleTitle");
-    const edFinaleMsg = document.getElementById("edFinaleMsg");
     const wishEditorList = document.getElementById("wishEditorList");
 
     let activeRecorder = null;
@@ -6367,12 +6485,6 @@
       edTo.value = state.to || "";
       edFrom.value = state.from || "";
       edHeadline.value = state.headline || "";
-      edEnableFortune.checked = !state.extras || state.extras.enableFortune !== false;
-      edEnableMagic.checked = !state.extras || state.extras.enableMagic !== false;
-      edEnableBells.checked = !state.extras || state.extras.enableBells !== false;
-      edDefaultTheme.value = (state.extras && state.extras.defaultTheme) || "classic";
-      edFinaleTitle.value = (state.extras && state.extras.finaleTitle) || DEFAULT_DATA.extras.finaleTitle;
-      edFinaleMsg.value = (state.extras && state.extras.finaleMsg) || DEFAULT_DATA.extras.finaleMsg;
       renderWishEditorItems();
     }
 
@@ -6393,15 +6505,6 @@
           im.src = ev.target.result;
         };
         reader.readAsDataURL(file);
-      });
-    }
-
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
       });
     }
 
@@ -6516,84 +6619,117 @@
           card.appendChild(inpText);
 
         } else if (it.type === "gift") {
-          const gSel = document.createElement("select");
-          gSel.className = "f-select"; gSel.style.fontSize = "12px";
-          [
-            ["voucher",  "🎟️ 专属特权兑换券（可盖章生效）"],
-            ["code",     "🪙 口令红包 / 礼品卡密（金箔刮刮乐）"],
-            ["blindbox", "🎲 惊喜三选一盲盒（互动抽选）"],
-            ["physical", "📦 实体礼物预告卡（配图/线索）"]
-          ].forEach(([v, txt]) => {
-            const o = document.createElement("option");
-            o.value = v; o.textContent = txt;
-            if ((it.giftMode || "voucher") === v) o.selected = true;
-            gSel.appendChild(o);
-          });
-          gSel.onchange = () => {
-            it.giftMode = gSel.value;
-            if (it.giftMode === "blindbox" && (!Array.isArray(it.choices) || it.choices.length !== 3)) {
-              it.choices = ["☕ 承包一周热拿铁", "🎬 私人定制电影之夜", "🎁 拆一份实体神秘包裹"];
+          if (!Array.isArray(it.boxes) || it.boxes.length === 0) {
+            it.boxes = [{ kind: "redpacket", code: "", text: "", photo: "" }];
+          }
+          it.giftMode = "blindbox";
+
+          const boxListWrap = document.createElement("div");
+          boxListWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+
+          it.boxes.forEach((box, bi) => {
+            const sub = document.createElement("div");
+            sub.className = "blindbox-sub-card";
+
+            const subHead = document.createElement("div");
+            subHead.className = "blindbox-sub-head";
+            subHead.innerHTML = `<span>🎲 盲盒 #${bi + 1}</span>`;
+
+            if (it.boxes.length > 1) {
+              const rmBoxBtn = document.createElement("button");
+              rmBoxBtn.type = "button";
+              rmBoxBtn.className = "mini-del-btn";
+              rmBoxBtn.textContent = "移除";
+              rmBoxBtn.onclick = () => {
+                it.boxes.splice(bi, 1);
+                pickedBlindboxMap.delete(idx);
+                unboxedGiftSet.delete(idx);
+                renderWishEditorItems();
+              };
+              subHead.appendChild(rmBoxBtn);
             }
+            sub.appendChild(subHead);
+
+            const kindSel = document.createElement("select");
+            kindSel.className = "f-select";
+            kindSel.style.fontSize = "12px";
+            [["redpacket", "🧧 红包（口令 / 金额说明）"], ["physical", "📦 实物礼物（图片 / 描述）"]].forEach(([v, txt]) => {
+              const o = document.createElement("option");
+              o.value = v; o.textContent = txt;
+              if ((box.kind || "physical") === v) o.selected = true;
+              kindSel.appendChild(o);
+            });
+            kindSel.onchange = () => {
+              box.kind = kindSel.value;
+              pickedBlindboxMap.delete(idx);
+              unboxedGiftSet.delete(idx);
+              renderWishEditorItems();
+            };
+            sub.appendChild(kindSel);
+
+            if (box.kind === "redpacket") {
+              const inpCode = document.createElement("input");
+              inpCode.className = "f-input";
+              inpCode.type = "text";
+              inpCode.maxLength = 48;
+              inpCode.placeholder = "红包口令（如微信/支付宝口令红包或金额）";
+              inpCode.value = box.code || "";
+              inpCode.oninput = () => { box.code = inpCode.value; };
+              sub.appendChild(inpCode);
+            } else {
+              const row = document.createElement("div");
+              row.className = "photo-mini-row";
+              const fInp = document.createElement("input");
+              fInp.type = "file"; fInp.accept = "image/*"; fInp.hidden = true;
+              const pBtn = document.createElement("button");
+              pBtn.type = "button";
+              pBtn.className = "photo-upload-lbl";
+              pBtn.textContent = box.photo ? "🖼️ 已附实物图（更换）" : "📷 附实物图 / 线索图（可选）";
+              pBtn.onclick = () => PermissionManager.ensurePhotoPicker(() => fInp.click());
+              fInp.onchange = async (e) => {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                box.photo = await compressPhoto(f);
+                renderWishEditorItems();
+                showToast("🎁 实物礼物图片已添加");
+              };
+              row.appendChild(pBtn);
+              row.appendChild(fInp);
+              if (box.photo) {
+                const clrImg = document.createElement("button");
+                clrImg.type = "button"; clrImg.className = "mini-del-btn"; clrImg.textContent = "删图";
+                clrImg.onclick = () => { box.photo = ""; renderWishEditorItems(); };
+                row.appendChild(clrImg);
+              }
+              sub.appendChild(row);
+            }
+
+            const inpBoxText = document.createElement("textarea");
+            inpBoxText.className = "f-textarea";
+            inpBoxText.style.minHeight = "56px";
+            inpBoxText.maxLength = 160;
+            inpBoxText.placeholder = box.kind === "redpacket" ? "红包附言（可选）…" : "实物礼物说明 / 领取线索…";
+            inpBoxText.value = box.text || "";
+            inpBoxText.oninput = () => { box.text = inpBoxText.value; };
+            sub.appendChild(inpBoxText);
+
+            boxListWrap.appendChild(sub);
+          });
+          card.appendChild(boxListWrap);
+
+          const addBoxBtn = document.createElement("button");
+          addBoxBtn.type = "button";
+          addBoxBtn.className = "outline-block-btn";
+          addBoxBtn.style.cssText = "padding:7px 10px;font-size:12px;border-style:dashed;";
+          addBoxBtn.textContent = "+ 添加一个盲盒";
+          addBoxBtn.onclick = () => {
+            if (it.boxes.length >= 6) { showToast("单个礼盒最多支持 6 个盲盒"); return; }
+            it.boxes.push({ kind: "physical", code: "", text: "", photo: "" });
+            pickedBlindboxMap.delete(idx);
             unboxedGiftSet.delete(idx);
             renderWishEditorItems();
           };
-          card.appendChild(gSel);
-
-          const gm = it.giftMode || "voucher";
-          if (gm === "voucher") {
-            const inpV = document.createElement("input");
-            inpV.className = "f-input"; inpV.type = "text"; inpV.maxLength = 28;
-            inpV.placeholder = "特权券大标题（如：冬日火锅免单券）";
-            inpV.value = it.voucherTitle || "";
-            inpV.oninput = () => { it.voucherTitle = inpV.value; };
-            card.appendChild(inpV);
-          } else if (gm === "code") {
-            const inpC = document.createElement("input");
-            inpC.className = "f-input"; inpC.type = "text"; inpC.maxLength = 42;
-            inpC.placeholder = "藏在金箔下的口令红包 / 礼品卡密";
-            inpC.value = it.code || "";
-            inpC.oninput = () => { it.code = inpC.value; };
-            card.appendChild(inpC);
-          } else if (gm === "blindbox") {
-            if (!Array.isArray(it.choices) || it.choices.length !== 3) {
-              it.choices = ["☕ 承包一周热拿铁", "🎬 私人定制电影之夜", "🎁 拆一份实体神秘包裹"];
-            }
-            for (let b = 0; b < 3; b++) {
-              const inpB = document.createElement("input");
-              inpB.className = "f-input"; inpB.type = "text"; inpB.maxLength = 22;
-              inpB.placeholder = `盲盒选项 #${b + 1}`;
-              inpB.value = it.choices[b] || "";
-              inpB.oninput = () => { it.choices[b] = inpB.value; pickedBlindboxMap.delete(idx); };
-              card.appendChild(inpB);
-            }
-          } else if (gm === "physical") {
-            const row = document.createElement("div");
-            row.className = "photo-mini-row";
-            const fInp = document.createElement("input");
-            fInp.type = "file"; fInp.accept = "image/*"; fInp.hidden = true;
-            const pBtn = document.createElement("button");
-            pBtn.type = "button";
-            pBtn.className = "photo-upload-lbl";
-            pBtn.textContent = it.photo ? "🖼️ 已附礼物预告图（更换/重拍）" : "📷 附一张礼物线索图（选图/拍照）";
-            pBtn.onclick = () => PermissionManager.ensurePhotoPicker(() => fInp.click());
-            fInp.onchange = async (e) => {
-              const f = e.target.files && e.target.files[0];
-              if (!f) return;
-              it.photo = await compressPhoto(f);
-              renderWishEditorItems();
-              showToast("🎁 礼物预告图已更新");
-            };
-            row.appendChild(pBtn);
-            row.appendChild(fInp);
-            card.appendChild(row);
-          }
-
-          const inpDesc = document.createElement("textarea");
-          inpDesc.className = "f-textarea"; inpDesc.maxLength = 180;
-          inpDesc.placeholder = "补充说明 / 兑现规则…";
-          inpDesc.value = it.text || "";
-          inpDesc.oninput = () => { it.text = inpDesc.value; };
-          card.appendChild(inpDesc);
+          card.appendChild(addBoxBtn);
 
         } else if (it.type === "voice") {
           const row = document.createElement("div");
@@ -6656,22 +6792,6 @@
           };
           row.appendChild(recBtn);
 
-          const upInp = document.createElement("input");
-          upInp.type = "file"; upInp.accept = "audio/*"; upInp.hidden = true;
-          const upLbl = document.createElement("label");
-          upLbl.className = "photo-upload-lbl";
-          upLbl.textContent = "📂 上传 m4a/mp3";
-          upLbl.appendChild(upInp);
-          upInp.onchange = async (e) => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            if (f.size > 2.5 * 1024 * 1024) { showToast("音频请控制在 2.5MB 以内，方便手机秒开"); return; }
-            it.audio = await fileToDataUrl(f);
-            renderWishEditorItems();
-            showToast("🎵 本地语音已封入圣诞黑胶唱片！");
-          };
-          row.appendChild(upLbl);
-
           if (it.audio) {
             const clr = document.createElement("button");
             clr.type = "button"; clr.className = "mini-del-btn"; clr.textContent = "清除语音";
@@ -6708,11 +6828,11 @@
         if (state.items.length >= 10) { showToast("树上最多建议挂 10 份个人惊喜，视觉最精致"); return; }
         const t = btn.dataset.addType;
         if (t === "photo") {
-          state.items.push({ type: "photo", label: "冬日专属瞬间", photo: DEFAULT_PHOTO_SVG, caption: "把这份冬日回忆挂在圣诞树上送给你", date: "2026.12.25", revealMode: "frost" });
+          state.items.push({ type: "photo", label: "冬日专属瞬间", photo: DEFAULT_PHOTO_SVG, caption: "把这份冬日回忆挂在圣诞树上送给你", date: "2026.12.25" });
         } else if (t === "gift") {
-          state.items.push({ type: "gift", label: "圣诞神秘礼盒", giftMode: "blindbox", choices: ["☕ 承包一周热拿铁", "🎬 私人定制电影之夜", "🎁 拆一份实体神秘包裹"], text: "三个圣诞盲盒里各藏着一份礼物，快挑一个拆开吧！" });
+          state.items.push({ type: "gift", label: "圣诞神秘盲盒", giftMode: "blindbox", boxes: [{ kind: "physical", code: "", text: "一份为你挑选的神秘实体礼物，见面亲手交给你！", photo: "" }] });
         } else if (t === "voice") {
-          state.items.push({ type: "voice", label: "给你的圣诞语音", text: "戴上耳机听听我的圣诞祝福吧 🎧", audio: "", duration: 4 });
+          state.items.push({ type: "voice", label: "听听我的圣诞祝福", text: "", audio: "", duration: 4 });
         } else {
           state.items.push({ type: "letter", label: `圣诞寄语 #${state.items.length + 1}`, icon: "envelope-gold", secretMode: false, text: "愿这个冬天的每一片雪花，都替我向你道一声 Merry Christmas。" });
         }
@@ -6731,12 +6851,6 @@
     bindField(edFrom, "from");
     bindField(edHeadline, "headline");
 
-    edEnableFortune.addEventListener("change", () => { state.extras.enableFortune = edEnableFortune.checked; rebuildOrnamentPins(); });
-    edEnableMagic.addEventListener("change", () => { state.extras.enableMagic = edEnableMagic.checked; rebuildOrnamentPins(); });
-    edEnableBells.addEventListener("change", () => { state.extras.enableBells = edEnableBells.checked; rebuildOrnamentPins(); });
-    edDefaultTheme.addEventListener("change", () => { state.extras.defaultTheme = edDefaultTheme.value; setTreeTheme(edDefaultTheme.value, false); });
-    edFinaleTitle.addEventListener("input", () => { state.extras.finaleTitle = edFinaleTitle.value; });
-    edFinaleMsg.addEventListener("input", () => { state.extras.finaleMsg = edFinaleMsg.value; });
 
     function closeEditorDrawer() {
       stopActiveRecorder();
@@ -7104,6 +7218,17 @@
         if (hasVoice) {
           if (includeMedia) voiceCount++;
           else { copy.audio = ""; strippedMedia = true; }
+        }
+        if (Array.isArray(copy.boxes)) {
+          copy.boxes = copy.boxes.map((b) => {
+            const bc = Object.assign({}, b);
+            const hasBoxPhoto = typeof bc.photo === "string" && bc.photo.startsWith("data:image/") && !bc.photo.startsWith("data:image/svg");
+            if (hasBoxPhoto) {
+              if (includeMedia) photoCount++;
+              else { bc.photo = ""; strippedMedia = true; }
+            }
+            return bc;
+          });
         }
         return copy;
       });
