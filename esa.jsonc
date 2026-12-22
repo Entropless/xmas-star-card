@@ -9,6 +9,6 @@
     "directory": "./public",
     "notFoundStrategy": "singlePageApplication"
   },
-  // 仅 /api/* 走边缘函数读写 KV；首页与静态资源直接由边缘节点缓存极速返回，省 Credits
-  "edgeFunctionFirst": ["/api/*"]
+  // /api/* 与不带尾斜杠的 /christmas 走边缘函数；静态页面直接由边缘节点缓存极速返回，省 Credits
+  "edgeFunctionFirst": ["/api/*", "/christmas"]
 }

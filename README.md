@@ -6,11 +6,13 @@
 
 ```text
 aliyun-esa-xmas-card/
-├── esa.jsonc          # 阿里云 ESA 构建与路由配置（/api/* 走边缘函数，静态页走边缘缓存）
+├── esa.jsonc          # 阿里云 ESA 构建与路由配置（/api/* 与 /christmas 走边缘函数，静态页走边缘缓存）
 ├── src/
-│   └── index.js       # 边缘函数：POST /api/gift（封缄存 EdgeKV）与 GET /api/gift?id=xxx（只读启封）
+│   └── index.js       # 边缘函数：/christmas -> /christmas/ 301 重定向、POST/GET /api/gift（读写 EdgeKV）
 ├── public/
-│   └── index.html     # 星河圣诞夜 v13 完整单文件前端（含 3D 星空树、配乐、双扉启幕、二维码海报）
+│   ├── index.html     # 根路径入口：保留参数自动跳转至 /christmas/（后续新增 /newyear/、/spring/ 可升级为合集首页）
+│   └── christmas/
+│       └── index.html # 星河圣诞夜 v13 完整单文件前端（含 3D 星空树、配乐、双扉启幕、二维码海报）
 └── README.md          # 本部署指引
 ```
 
@@ -41,9 +43,9 @@ aliyun-esa-xmas-card/
 
 ### 第 3 步：绑定你的二级子域名（不影响主站！）
 1. 进入刚部署好的 ESA Pages 项目详情页 → **域名配置 → 添加自定义域名**。
-2. 填入一个专门给贺卡用的子域名，例如：**`card.你的域名.com`**（或 `xmas.你的域名.com`）。
+2. 填入一个专门给贺卡用的子域名，例如：**`card.你的域名.com`**（后续元旦/春节贺卡可同仓库扩展 `/newyear/`、`/spring/` 共用同一域名与 KV）。
 3. 按页面提示去你的域名 DNS 解析控制台（如阿里云云解析 DNS）添加一条 `card` 的 **CNAME 记录** 指向 ESA 给出的目标地址，并在 ESA 开启免费自动签发 **SSL/HTTPS 证书**（iPhone 录音与摇一摇下雪必须 HTTPS）。
-4. 几分钟生效后，访问 `https://card.你的域名.com/api/health` 看到 `"ok": true`，打开 `https://card.你的域名.com/` 即可正式上线接单！
+4. 几分钟生效后，访问 `https://card.你的域名.com/api/health` 看到 `"ok": true`，打开 `https://card.你的域名.com/christmas/` 即可正式上线接单！
 
 ### 第 4 步（元旦/春节前无缝提速）
 - 圣诞卖单期间，你可以同步用你已有的深圳服务器在阿里云提交主域名 `你的域名.com` 的 **ICP 备案**（备案以主域名为单位，备完后 `www.`、`card.` 等所有子域名自动一起合规）。

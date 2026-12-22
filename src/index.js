@@ -59,6 +59,16 @@ export default {
       });
     }
 
+    if (pathname === "/christmas") {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: "/christmas/" + url.search,
+          "Cache-Control": "public, max-age=300"
+        }
+      });
+    }
+
     if (pathname === "/api/health") {
       return jsonResponse({
         ok: true,
