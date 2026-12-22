@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>星河圣诞夜 · 3D 星愿贺卡</title>
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin />
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/121/main/result.css" media="print" onload="this.media='all'" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -829,11 +831,11 @@
     box-shadow: inset 0 0 24px rgba(246, 206, 114, 0.06);
   }
   .wish-dialog-body.letter-handwriting {
-    font-family: "HanziPen SC", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "DFKai-SB", "FangSong", "Apple Chancery", "Bradley Hand", "Segoe Script", "Songti SC", "Noto Serif SC", cursive, serif;
-    font-size: 16.5px;
-    line-height: 2.02;
-    letter-spacing: 0.06em;
-    color: #fff7e2;
+    font-family: "MuyaoPleased", "HanziPen SC", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "Apple Chancery", "Bradley Hand", cursive, serif;
+    font-size: 19px;
+    line-height: 1.95;
+    letter-spacing: 0.05em;
+    color: #fff8e6;
   }
 
   .editor-drawer-mask {
@@ -1418,7 +1420,7 @@
     align-items: baseline;
     gap: 8px;
   }
-  .polaroid-caption { font-size: 13px; font-weight: 700; color: #4a2e14; line-height: 1.45; }
+  .polaroid-caption { font-family: "MuyaoPleased", "HanziPen SC", "Kaiti SC", "STKaiti", "KaiTi", cursive, serif; font-size: 15px; font-weight: 500; color: #4a2e14; line-height: 1.45; }
   .polaroid-date { font-size: 10px; color: #8c6c46; letter-spacing: 0.06em; flex-shrink: 0; }
 
   /* 2. Secret Letter Heart Hold */
@@ -3536,8 +3538,8 @@
   }
   const gl = acquireWebGLContext();
 
-  const N_TRUNK        = 1200;  // Role 0: Clear warm-amber glowing curved trunk + root flare
-  const N_SPIRAL       = 9600;  // Role 1: Outer golden spiral + bold soft-focus branching boughs + lush starry pine
+  const N_TRUNK        = 850;   // Role 0: Soft glowing curved trunk melting smoothly into canopy mist
+  const N_SPIRAL       = 8700;  // Role 1: Outer golden spiral + dreamy soft canopy mist + twinkling pine interior
   const N_COMET_HEAD   = 24;    // Role 2 (aux.x < 0.5): Blazing comet core + tight coma + thick bright head/neck
   const N_COMET_SPINE  = 220;   // Role 2 (0.5..1.5): Cohesive unbroken thick-to-thin glowing comet core stream
   const N_COMET_PLUME  = 220;   // Role 2 (1.5..2.5): Tapered volumetric outer comet body (thick front -> thin tail)
@@ -4008,7 +4010,7 @@
           float baseEnergy = ((aRole < 0.5) ? 0.64 : mix(0.62, 0.90, isMainSpiral)) * energyScale;
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
-          alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.14, 1.0);
+          alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.04, 1.0);
           vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 3.55 && settled > 0.5) ? 1.0 : 0.0);
         }
 
@@ -4147,35 +4149,35 @@
       cursor++;
     }
 
-    // ROLE 0: Clear Warm-Amber Glowing Curved Trunk + Root Flare (1,200)
+    // ROLE 0: Warm Soft-Glowing Organic Trunk Melting Into Canopy Mist (850)
     for (let i = 0; i < N_TRUNK; i++) {
       const ground = randomGroundDebrisPos();
-      const hFrac = Math.pow(i / N_TRUNK, 0.86);
-      const y = -2.30 + hFrac * 4.12; // extends seamlessly up to y = +1.82
+      const hFrac = Math.pow(i / N_TRUNK, 0.88);
+      const y = -2.30 + hFrac * 3.98; // extends softly up to y = +1.68
       const [cx, cz] = getTrunkCenter(hFrac);
-      const rootFlare = Math.exp(-hFrac * 9.0) * 0.34;
-      const baseR = 0.22 * (1.0 - hFrac * 0.80) + rootFlare;
-      const ang = i * 2.39996 + Math.sin(hFrac * 8.5) * 0.32;
-      const isSoftCore = (i < 750);
-      const noiseR = baseR * (isSoftCore ? (0.14 + 0.56 * Math.sqrt(Math.random())) : (0.52 + 0.48 * Math.random()))
-        * (0.90 + 0.16 * Math.sin(ang * 3.0 + hFrac * 5.0));
+      const rootFlare = Math.exp(-hFrac * 9.5) * 0.25;
+      const baseR = 0.175 * (1.0 - hFrac * 0.85) + rootFlare;
+      const ang = i * 2.39996 + Math.sin(hFrac * 8.0) * 0.35;
+      const isSoftCore = (i < Math.round(N_TRUNK * 0.70));
+      const noiseR = baseR * (isSoftCore ? (0.16 + 0.62 * Math.sqrt(Math.random())) : (0.48 + 0.52 * Math.random()))
+        * (0.88 + 0.18 * Math.sin(ang * 3.0 + hFrac * 5.0));
       const tx = cx + Math.cos(ang) * noiseR;
       const tz = cz + Math.sin(ang) * noiseR;
-      const blendTop = Math.max(0, (hFrac - 0.30) / 0.70);
+      const blendTop = Math.max(0, (hFrac - 0.26) / 0.74);
       const col = [
-        (0.98 - 0.12 * blendTop) + Math.random() * 0.04,
-        (0.66 + 0.06 * blendTop) + Math.random() * 0.06,
-        (0.28 + 0.14 * blendTop) + Math.random() * 0.05
+        (0.92 - 0.26 * blendTop) + Math.random() * 0.06,
+        (0.58 + 0.16 * blendTop) + Math.random() * 0.07,
+        (0.24 + 0.18 * blendTop) + Math.random() * 0.06
       ];
       if (isSoftCore) {
-        pushP(ground, [tx, y, tz], col, 3.8 + Math.random() * 1.6, 0, hFrac * 0.88, [0, 1.05, 1.0]);
+        pushP(ground, [tx, y, tz], col, 3.2 + Math.random() * 1.4, 0, hFrac * 0.88, [0, 0.72, 1.0]);
       } else {
-        pushP(ground, [tx, y, tz], col, 2.3 + Math.random() * 1.1, 0, hFrac * 0.88, [0, 1.15, 0.0]);
+        pushP(ground, [tx, y, tz], col, 1.9 + Math.random() * 0.7, 0, hFrac * 0.88, [0, 0.78, 0.0]);
       }
     }
 
-    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,750)
-    const N_PRIMARY_SPIRAL = 1750;
+    // ROLE 1a: Crystal-Clear Golden Outer Spiral Garland (1,650)
+    const N_PRIMARY_SPIRAL = 1650;
     for (let i = 0; i < N_PRIMARY_SPIRAL; i++) {
       const ground = randomGroundDebrisPos();
       const uRaw = i / N_PRIMARY_SPIRAL;
@@ -4207,132 +4209,35 @@
       pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0]);
     }
 
-    // ROLE 1b: Bold Soft-Focus Branching Skeleton (4,200) — 8 tiers × 5 primary arched boughs + V-forked twigs
-    const N_BRANCH_SKELETON = 4200;
-    const BRANCH_TIERS = 8;
-    const BOUGHS_PER_TIER = 5;
-    const branchSpecs = [];
-    for (let t = 0; t < BRANCH_TIERS; t++) {
-      const tf = t / (BRANCH_TIERS - 1);
-      const pTier = 0.06 + tf * 0.80;
-      const rotOff = t * 0.62;
-      for (let b = 0; b < BOUGHS_PER_TIER; b++) {
-        const ang = (b / BOUGHS_PER_TIER) * Math.PI * 2 + rotOff + (Math.random() - 0.5) * 0.10;
-        branchSpecs.push({ p: pTier, ang });
-      }
-    }
-    const perBough = Math.floor(N_BRANCH_SKELETON / branchSpecs.length); // ~105 per assembly
-    let bPlaced = 0;
-    for (let bi = 0; bi < branchSpecs.length && bPlaced < N_BRANCH_SKELETON; bi++) {
-      const spec = branchSpecs[bi];
-      const budget = (bi === branchSpecs.length - 1) ? (N_BRANCH_SKELETON - bPlaced) : perBough;
-      const p = spec.p;
-      const coneR = getSpiralRadius(p);
-      const trunkR = 0.22 * (1.0 - p * 0.80);
-      const [cx, cz] = getTrunkCenter(p);
-      const mainBudget = Math.round(budget * 0.62); // ~65
-      const twigBudget = budget - mainBudget;       // ~40
-
-      const boughPoint = (s) => {
-        const r = (trunkR * 0.4) + (coneR * 1.0 - trunkR * 0.4) * s;
-        const arch = Math.sin(s * Math.PI * 0.86) * 0.075 - Math.pow(s, 1.65) * 0.25 * (1.0 - p * 0.55);
-        const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + arch;
-        const x = cx + Math.cos(spec.ang) * r;
-        const z = cz + Math.sin(spec.ang) * r;
-        return [x, y, z];
-      };
-
-      // Primary continuous bough spine (trunk -> outer spiral)
-      for (let k = 0; k < mainBudget && bPlaced < N_BRANCH_SKELETON; k++) {
-        const ground = randomGroundDebrisPos();
-        const s = (k + Math.random() * 0.85) / Math.max(1, mainBudget);
-        const sc = Math.min(1, s);
-        const [bx, by, bz] = boughPoint(sc);
-        const tubeR = (0.038 * (1.0 - sc * 0.42)) * (1.0 - p * 0.40);
-        const jitA = Math.random() * Math.PI * 2;
-        const jitM = Math.sqrt(Math.random()) * tubeR;
-        const tx = bx + Math.cos(jitA) * jitM;
-        const ty = by + (Math.random() - 0.5) * tubeR * 1.05;
-        const tz = bz + Math.sin(jitA) * jitM;
-
-        // Warm golden-amber wood near trunk -> luminous emerald-sage -> champagne-gold spiral tips
-        let col;
-        if (sc < 0.34) {
-          const m = sc / 0.34;
-          col = [
-            0.95 * (1 - m) + 0.62 * m + Math.random() * 0.04,
-            0.68 * (1 - m) + 0.78 * m + Math.random() * 0.05,
-            0.32 * (1 - m) + 0.46 * m + Math.random() * 0.05
-          ];
-        } else if (sc < 0.80) {
-          col = [
-            0.44 + Math.random() * 0.09,
-            0.84 + Math.random() * 0.10,
-            0.56 + Math.random() * 0.09
-          ];
-        } else {
-          col = [
-            1.0,
-            0.90 + Math.random() * 0.07,
-            0.58 + Math.random() * 0.12
-          ];
-        }
-
-        const isStarCore = (k % 5 === 0);
-        const sz = isStarCore ? (2.0 + Math.random() * 0.9) : (3.8 + Math.random() * 1.8);
-        const eScale = isStarCore ? 0.85 : (0.72 + 0.20 * (1.0 - sc * 0.5));
-        pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.22 + 0.36 * sc, eScale, isStarCore ? 0.0 : 1.0]);
-        bPlaced++;
-      }
-
-      // Two V-shaped secondary forking twigs per bough (s = 0.42 & s = 0.68)
-      const forks = [
-        { s0: 0.42, dir: -1, spread: 0.50 + (bi % 2) * 0.10 },
-        { s0: 0.68, dir:  1, spread: 0.46 + ((bi + 1) % 2) * 0.12 }
-      ];
-      for (let fi = 0; fi < forks.length; fi++) {
-        const fk = forks[fi];
-        const [fx0, fy0, fz0] = boughPoint(fk.s0);
-        const forkAng = spec.ang + fk.dir * fk.spread;
-        const fCount = (fi === 0) ? Math.floor(twigBudget * 0.5) : (twigBudget - Math.floor(twigBudget * 0.5));
-        const endR = coneR * 0.97;
-        const ex = cx + Math.cos(forkAng) * endR;
-        const ez = cz + Math.sin(forkAng) * endR;
-        const ey = fy0 - 0.12 * (1.0 - p * 0.5);
-
-        for (let k = 0; k < fCount && bPlaced < N_BRANCH_SKELETON; k++) {
-          const ground = randomGroundDebrisPos();
-          const u = (k + Math.random() * 0.85) / Math.max(1, fCount);
-          const tubeR = (0.032 * (1.0 - u * 0.45)) * (1.0 - p * 0.40);
-          const tx = fx0 + (ex - fx0) * u + (Math.random() - 0.5) * tubeR * 1.9;
-          const ty = fy0 + (ey - fy0) * u + Math.sin(u * Math.PI) * 0.025 + (Math.random() - 0.5) * tubeR * 1.3;
-          const tz = fz0 + (ez - fz0) * u + (Math.random() - 0.5) * tubeR * 1.9;
-
-          const col = u > 0.72
-            ? [1.0, 0.90 + Math.random() * 0.07, 0.58 + Math.random() * 0.12]
-            : [0.44 + Math.random() * 0.10, 0.84 + Math.random() * 0.09, 0.56 + Math.random() * 0.09];
-          const isStarCore = (k % 5 === 0);
-          const sz = isStarCore ? (2.0 + Math.random() * 0.8) : (3.6 + Math.random() * 1.6);
-          const eScale = isStarCore ? 0.85 : (0.72 + 0.16 * u);
-          pushP(ground, [tx, ty, tz], col, sz, 1, p, [0.28 + 0.34 * u, eScale, isStarCore ? 0.0 : 1.0]);
-          bPlaced++;
-        }
-      }
-    }
-    while (bPlaced < N_BRANCH_SKELETON) {
+    // ROLE 1b: Dreamy Soft-Focus Pine Canopy Mist (3,400) — velvety translucent bokeh fill, zero thin lines
+    const N_CANOPY_MIST = 3400;
+    for (let i = 0; i < N_CANOPY_MIST; i++) {
       const ground = randomGroundDebrisPos();
-      const p = 0.08 + Math.random() * 0.74;
-      const s = 0.12 + Math.random() * 0.84;
+      const uRaw = Math.random();
+      const p = 0.01 + (1.0 - Math.pow(1.0 - uRaw, 1.28)) * 0.94;
       const ang = Math.random() * Math.PI * 2;
-      const r = getSpiralRadius(p) * s;
+      const coneR = getSpiralRadius(p);
       const [cx, cz] = getTrunkCenter(p);
-      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT - Math.pow(s, 1.6) * 0.22;
-      pushP(ground, [cx + Math.cos(ang) * r, y, cz + Math.sin(ang) * r], [0.48, 0.84, 0.56], 4.0, 1, p, [0.26, 0.72, 1.0]);
-      bPlaced++;
+      // Biased toward mid-interior so the formerly hollow core fills with soft glowing haze
+      const depthFrac = 0.08 + 0.86 * Math.pow(Math.random(), 0.78);
+      const lobe = 1.0 + 0.10 * Math.sin(ang * 5.0 + p * 5.5);
+      const r = coneR * depthFrac * lobe;
+      const yDroop = -depthFrac * 0.14 * (1.0 - p * 0.4) + (Math.random() - 0.5) * 0.14;
+      const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
+      const tx = cx + Math.cos(ang) * r;
+      const tz = cz + Math.sin(ang) * r;
+
+      const isWarmBokeh = (Math.random() < 0.22) && (depthFrac < 0.42 || depthFrac > 0.72);
+      const col = isWarmBokeh
+        ? [0.86 + Math.random() * 0.08, 0.72 + Math.random() * 0.08, 0.38 + Math.random() * 0.08]
+        : [0.08 + Math.random() * 0.08, 0.52 + Math.random() * 0.16, 0.34 + Math.random() * 0.12];
+      const sz = 5.8 + Math.random() * 3.6;
+      const eScale = 0.16 + Math.random() * 0.10;
+      pushP(ground, [tx, y, tz], col, sz, 1, p, [isWarmBokeh ? 0.48 : 0.14, eScale, 1.0]);
     }
 
-    // ROLE 1c: Secondary Shimmer Garland + Lush Starry Pine Interior (3,650)
-    const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_BRANCH_SKELETON;
+    // ROLE 1c: Secondary Shimmer Garland + Twinkling Interior Pine Stars (3,650)
+    const N_VOL_TREE = N_SPIRAL - N_PRIMARY_SPIRAL - N_CANOPY_MIST;
     for (let i = 0; i < N_VOL_TREE; i++) {
       const ground = randomGroundDebrisPos();
       const strand = (i % 4) + 1;
@@ -4345,7 +4250,7 @@
       const coneR = getSpiralRadius(p);
       const [cx, cz] = getTrunkCenter(p);
 
-      let depthFrac, angOffset, yDroop, col, sz, isMain = 0.0, eScale = 0.62;
+      let depthFrac, angOffset, yDroop, col, sz, isMain = 0.0, eScale = 0.66;
       if (isSecondGarland) {
         depthFrac = 0.92 + Math.random() * 0.08;
         angOffset = (Math.random() - 0.5) * 0.12;
@@ -4355,26 +4260,26 @@
         isMain = 0.55;
         eScale = 0.92;
       } else {
-        depthFrac = 0.20 + 0.78 * Math.pow(Math.random(), 0.68);
-        angOffset = (Math.random() - 0.5) * (0.34 + (1.0 - depthFrac) * 0.42);
+        depthFrac = 0.18 + 0.80 * Math.pow(Math.random(), 0.72);
+        angOffset = (Math.random() - 0.5) * (0.36 + (1.0 - depthFrac) * 0.44);
         yDroop = -depthFrac * 0.11 + (Math.random() - 0.5) * 0.10;
         const rnd = Math.random();
-        if (depthFrac < 0.52) {
-          col = [0.14 + Math.random() * 0.12, 0.56 + Math.random() * 0.16, 0.36 + Math.random() * 0.12];
-          sz = 1.68 + Math.random() * 0.82;
-          eScale = 0.52;
+        if (depthFrac < 0.50) {
+          col = [0.16 + Math.random() * 0.12, 0.60 + Math.random() * 0.16, 0.38 + Math.random() * 0.12];
+          sz = 1.72 + Math.random() * 0.84;
+          eScale = 0.58;
         } else if (rnd < 0.68) {
           col = [0.12 + Math.random() * 0.14, 0.74 + Math.random() * 0.20, 0.48 + Math.random() * 0.16];
-          sz = 1.85 + Math.random() * 0.90;
-          eScale = 0.60;
+          sz = 1.88 + Math.random() * 0.90;
+          eScale = 0.66;
         } else if (rnd < 0.84) {
           col = [0.80, 0.94, 1.0];
-          sz = 2.05 + Math.random() * 0.92;
-          eScale = 0.68;
+          sz = 2.08 + Math.random() * 0.92;
+          eScale = 0.74;
         } else {
           col = [1.0, 0.86, 0.50];
-          sz = 2.25 + Math.random() * 0.95;
-          eScale = 0.70;
+          sz = 2.28 + Math.random() * 0.95;
+          eScale = 0.76;
         }
       }
 
