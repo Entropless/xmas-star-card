@@ -445,13 +445,13 @@
     transform: scale(0.35);
   }
 
-  /* Delivered Luxury Top-Fold (上下翻折) 3D Christmas Greeting Card */
+  /* Delivered Luxury Top-Fold (上下翻折) Warm Illustrated Christmas Greeting Card */
   .delivery-envelope-wrap {
     position: absolute;
     left: 0;
     top: 0;
     z-index: 18;
-    width: min(296px, 80vw);
+    width: min(304px, 82vw);
     opacity: 0;
     pointer-events: none;
     will-change: transform, opacity;
@@ -473,7 +473,7 @@
   .delivery-envelope {
     position: relative;
     width: 100%;
-    aspect-ratio: 1.28 / 1;
+    aspect-ratio: 1.32 / 1;
     perspective: 1500px;
     cursor: pointer;
     user-select: none;
@@ -645,13 +645,12 @@
   .gcard-front-face {
     transform: translateZ(1.5px);
     background:
-      radial-gradient(ellipse 90% 65% at 50% 34%, rgba(196, 48, 66, 0.52) 0%, transparent 68%),
-      linear-gradient(155deg, #9d1828 0%, #6d0d19 52%, #440710 100%);
-    border: 1.5px solid rgba(248, 218, 146, 0.72);
+      radial-gradient(ellipse 88% 72% at 50% 38%, rgba(255, 253, 246, 0.98) 0%, rgba(248, 238, 218, 0.96) 62%, rgba(235, 218, 186, 0.98) 100%);
+    border: 1.5px solid #d7a84e;
     box-shadow:
-      inset 0 4px 12px rgba(24, 2, 6, 0.42),
-      inset 0 0 0 1px rgba(255, 232, 174, 0.25),
-      0 14px 36px rgba(0, 0, 0, 0.52);
+      inset 0 4px 12px rgba(124, 84, 34, 0.16),
+      inset 0 0 0 5px rgba(255, 253, 248, 0.72),
+      0 16px 40px rgba(0, 0, 0, 0.56);
   }
   .gcard-front-svg {
     position: absolute;
@@ -666,7 +665,7 @@
     left: -130%;
     width: 68%;
     height: 130%;
-    background: linear-gradient(108deg, transparent, rgba(255, 240, 198, 0.22), transparent);
+    background: linear-gradient(108deg, transparent, rgba(255, 246, 216, 0.34), transparent);
     transform: skewX(-12deg);
     animation: gcardSheen 4.4s ease-in-out infinite;
     pointer-events: none;
@@ -695,70 +694,76 @@
   .gcard-left-script {
     font-family: Georgia, "Times New Roman", serif;
     font-style: italic;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.5;
     color: #87541c;
     letter-spacing: 0.04em;
   }
 
-  /* Prominent Recipient Label Plate: "请 xxx 签收" */
-  .env-recipient-plate {
+  /* Embedded Handwritten Recipient Text inside Front Cover Paper (NO pill/button box!) */
+  .gcard-cover-recipient {
     position: absolute;
-    left: 50%;
+    left: 48%;
+    right: 6%;
     bottom: 28px;
-    transform: translateX(-50%);
     z-index: 8;
-    max-width: 82%;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: linear-gradient(160deg, rgba(255, 249, 232, 0.96) 0%, rgba(244, 224, 178, 0.95) 100%);
-    border: 1.5px solid #d49e3a;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    color: #5b141c;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    text-align: center;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     pointer-events: none;
   }
-  .env-recipient-plate .env-recipient-name {
-    color: #8f1623;
-    font-weight: 900;
+  .gcard-to-prefix,
+  .gcard-to-suffix {
+    font-size: 11.5px;
+    color: #7a4b24;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    vertical-align: baseline;
+  }
+  .gcard-to-name {
+    font-family: "MuyaoPleased", "STKaiti", "Kaiti SC", "PingFang SC", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #a61c2b;
+    padding: 0 5px 1px;
     margin: 0 2px;
-    text-shadow: 0 0 1px rgba(212, 158, 58, 0.35);
+    border-bottom: 1px dashed rgba(188, 134, 48, 0.78);
+    display: inline-block;
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: baseline;
+    white-space: nowrap;
   }
 
-  /* Vertical champagne-gold silk clasp ribbon at bottom opening edge */
+  /* Woven burgundy-crimson & gold-edged ribbon clasp tab at bottom opening edge */
   .gcard-clasp-ribbon {
     position: absolute;
     left: 50%;
-    bottom: -6px;
-    width: 24px;
+    bottom: -7px;
+    width: 28px;
     height: 42px;
     transform: translateX(-50%);
-    border-radius: 8px 8px 3px 3px;
-    background: linear-gradient(90deg, #b98225 0%, #fff1c2 48%, #b98225 100%);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(90deg, #7c101d 0%, #c82838 22%, #e8c36c 26%, #c82838 30%, #a41826 50%, #c82838 70%, #e8c36c 74%, #c82838 78%, #7c101d 100%);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 240, 200, 0.42);
     z-index: 8;
     pointer-events: none;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
   }
   .delivery-envelope.phase-unseal .gcard-clasp-ribbon {
-    transform: translate(-50%, 30px) scaleY(0.42);
+    transform: translate(-50%, 28px) scaleY(0.38);
     opacity: 0;
   }
 
-  /* Wax Seal Trigger centered on Bottom Edge Clasp */
+  /* Organic Melted-Wax Seal Trigger centered on Bottom Edge Clasp */
   .wax-seal-trigger {
     position: absolute;
     left: 50%;
-    bottom: -22px;
+    bottom: -25px;
     transform: translateX(-50%);
     z-index: 10;
-    width: 58px;
-    height: 58px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -766,55 +771,63 @@
     display: grid;
     place-items: center;
     padding: 0;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    transition: transform 0.14s ease-out, opacity 0.12s ease-out;
   }
   .wax-halo {
     position: absolute;
-    inset: -8px;
+    inset: -7px;
     border-radius: 50%;
     border: 1.4px solid rgba(252, 222, 146, 0.56);
     animation: waxRipple 2.4s ease-out infinite;
     pointer-events: none;
   }
   .wax-halo.h2 { animation-delay: 1.2s; }
-  @keyframes waxRipple { 0% { transform: scale(0.84); opacity: 0.85; } 100% { transform: scale(1.44); opacity: 0; } }
-  .wax-disc {
+  @keyframes waxRipple { 0% { transform: scale(0.84); opacity: 0.85; } 100% { transform: scale(1.42); opacity: 0; } }
+  .wax-stamp-svg {
     position: relative;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 28%, #e85058 0%, #aa1e2a 54%, #620c14 100%);
-    box-shadow:
-      0 8px 22px rgba(0, 0, 0, 0.65),
-      0 0 0 2.2px rgba(250, 220, 146, 0.86),
-      0 0 20px rgba(250, 210, 120, 0.38),
-      inset 0 3px 7px rgba(255, 224, 178, 0.48),
-      inset 0 -4px 8px rgba(42, 4, 8, 0.65);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
+    width: 60px;
+    height: 60px;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
   }
-  .wax-disc::after {
-    content: "";
-    position: absolute;
-    top: -10%; left: -120%;
-    width: 60%; height: 120%;
-    background: linear-gradient(110deg, transparent, rgba(255, 244, 210, 0.5), transparent);
-    animation: sheenSweep 2.6s ease-in-out infinite;
+  .wax-crack-lines {
+    opacity: 0;
+    transition: opacity 0.08s ease;
   }
-  @keyframes sheenSweep { 0% { left: -110%; } 55%, 100% { left: 135%; } }
-  .wax-inner-ring {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(252, 224, 152, 0.72);
-    display: grid;
-    place-items: center;
+  @keyframes waxCrackShake {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    20%  { transform: translate(-2.5px, 1px) rotate(-4deg) scale(1.06); }
+    45%  { transform: translate(2.5px, -1.5px) rotate(4deg) scale(1.06); }
+    70%  { transform: translate(-2px, 1.5px) rotate(-3deg) scale(1.05); }
+    100% { transform: translate(1px, -1px) rotate(2deg) scale(1.06); }
+  }
+  .delivery-envelope.phase-crack .wax-crack-lines {
+    opacity: 1;
+  }
+  .delivery-envelope.phase-crack .wax-stamp-svg {
+    animation: waxCrackShake 0.16s linear both;
+  }
+  .delivery-envelope.phase-crack .wax-halo,
+  .delivery-envelope.phase-unseal .wax-halo {
+    opacity: 0;
+    animation: none;
   }
   .delivery-envelope.phase-unseal .wax-seal-trigger {
-    transform: translate(-50%, 10px) scale(1.42) rotate(26deg);
+    transform: translate(-50%, 0) scale(1.22);
     opacity: 0;
     pointer-events: none;
+  }
+
+  /* Flying broken crimson wax fragments */
+  .wax-shard {
+    position: absolute;
+    z-index: 46;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 25%, #e2434f 0%, #a51826 58%, #5e0812 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 224, 185, 0.45);
+    will-change: transform, opacity;
+    transition: transform 0.68s cubic-bezier(0.18, 0.72, 0.25, 1), opacity 0.66s ease-in;
   }
 
   .seal-spark {
@@ -2120,6 +2133,30 @@
   .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #ecc572; cursor: pointer; }
 
   body.readonly-gift .buyer-only { display: none !important; }
+  .exit-preview-pill {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    z-index: 44;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 220, 146, 0.72);
+    background: rgba(14, 24, 46, 0.84);
+    backdrop-filter: blur(10px);
+    color: #ffefc2;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), 0 0 14px rgba(246, 206, 114, 0.22);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .exit-preview-pill:active { transform: scale(0.95); }
+  body.simulating-readonly .exit-preview-pill { display: inline-flex; }
 </style>
 </head>
 <body>
@@ -2445,55 +2482,157 @@
 
             <div class="gcard-portal-glow" aria-hidden="true"></div>
 
-            <!-- Hinged Front Cover Leaf (flips UPWARD around top fold revealing Upper Inside Page!) -->
+            <!-- Hinged Front Cover Leaf (Warm ivory cotton-paper illustrated Christmas card, flips UPWARD!) -->
             <div class="gcard-front-leaf">
               <div class="gcard-face gcard-front-face">
-                <svg class="gcard-front-svg" viewBox="0 0 296 231" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="gcard-front-svg" viewBox="0 0 304 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="gcardFoilGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#fff6cf"/>
-                      <stop offset="48%" stop-color="#f2c762"/>
-                      <stop offset="100%" stop-color="#ba8022"/>
+                      <stop offset="0%" stop-color="#f7df96"/>
+                      <stop offset="50%" stop-color="#cf9734"/>
+                      <stop offset="100%" stop-color="#9e6a1b"/>
                     </linearGradient>
+                    <linearGradient id="gcardWinSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0e2246"/>
+                      <stop offset="58%" stop-color="#1b3f6e"/>
+                      <stop offset="100%" stop-color="#2e5f8c"/>
+                    </linearGradient>
+                    <linearGradient id="gcardPineTree" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2a865b"/>
+                      <stop offset="60%" stop-color="#1a5c3f"/>
+                      <stop offset="100%" stop-color="#0f3e2a"/>
+                    </linearGradient>
+                    <clipPath id="gcardArchClip">
+                      <path d="M26 196 L26 92 C26 56 54 34 87 34 C120 34 148 56 148 92 L148 196 Z"/>
+                    </clipPath>
+                    <radialGradient id="gcardBulbGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff9cf" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#f8b84e" stop-opacity="0"/>
+                    </radialGradient>
                   </defs>
-                  <!-- Outer & inner embossed gold landscape frames -->
-                  <rect x="9" y="9" width="278" height="213" rx="8" stroke="url(#gcardFoilGrad)" stroke-width="1.4" opacity="0.82"/>
-                  <rect x="17" y="17" width="262" height="197" rx="5" stroke="url(#gcardFoilGrad)" stroke-width="0.9" opacity="0.56"/>
-                  <!-- Delicate corner filigree flourishes -->
-                  <path d="M17 31 Q27 31 27 21 M279 31 Q269 31 269 21 M17 200 Q27 200 27 210 M279 200 Q269 200 269 210" stroke="url(#gcardFoilGrad)" stroke-width="1.2" opacity="0.78"/>
-                  <!-- Holly & pine botanical crest at top-center -->
-                  <g transform="translate(148, 30)">
-                    <path d="M-26 3 Q-14 -7 0 0 Q-10 7 -26 3 Z" fill="#1e724e" stroke="url(#gcardFoilGrad)" stroke-width="0.85"/>
-                    <path d="M26 3 Q14 -7 0 0 Q10 7 26 3 Z" fill="#1e724e" stroke="url(#gcardFoilGrad)" stroke-width="0.85"/>
-                    <circle cx="-3.6" cy="1.8" r="2.6" fill="#e5394d" stroke="#ffd894" stroke-width="0.65"/>
-                    <circle cx="3.6" cy="1.8" r="2.6" fill="#d9293f" stroke="#ffd894" stroke-width="0.65"/>
-                    <circle cx="0" cy="-2" r="2.8" fill="#f04658" stroke="#ffe4ac" stroke-width="0.65"/>
+
+                  <!-- Double warm gold + vintage pine-green card borders -->
+                  <rect x="8" y="8" width="288" height="214" rx="8" stroke="url(#gcardFoilGrad)" stroke-width="1.35" opacity="0.88"/>
+                  <rect x="13" y="13" width="278" height="204" rx="5.5" stroke="#2c6b4b" stroke-width="0.9" opacity="0.58"/>
+
+                  <!-- Subtle corner holly leaves & red berry clusters -->
+                  <g transform="translate(22, 22)">
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#1b5438" transform="rotate(68)"/>
+                    <circle cx="3" cy="2" r="2.6" fill="#c92435"/>
+                    <circle cx="7" cy="0" r="2.2" fill="#e03a48"/>
                   </g>
-                  <!-- Foil-Stamped Starry Christmas Tree Medallion (left-center balanced with title) -->
-                  <g transform="translate(92, 108)">
-                    <circle cx="0" cy="0" r="46" stroke="url(#gcardFoilGrad)" stroke-width="1" stroke-dasharray="3 4" opacity="0.56"/>
-                    <circle cx="0" cy="0" r="39" stroke="url(#gcardFoilGrad)" stroke-width="0.8" opacity="0.44"/>
-                    <path d="M0 -34 L2 -27.4 L8.6 -25.4 L2 -23.4 L0 -16.8 L-2 -23.4 L-8.6 -25.4 L-2 -27.4 Z" fill="url(#gcardFoilGrad)"/>
-                    <path d="M0 -18 C8 -8 14 -4 17 -1 C9 -1 4.5 0 0 0 C-4.5 0 -9 -1 -17 -1 C-14 -4 -8 -8 0 -18 Z" fill="url(#gcardFoilGrad)" opacity="0.92"/>
-                    <path d="M0 -6 C11 5 18 11 24 16 C14 16 6 17 0 17 C-6 17 -14 16 -24 16 C-18 11 -11 5 0 -6 Z" fill="url(#gcardFoilGrad)" opacity="0.94"/>
-                    <path d="M0 8 C14 20 23 26 30 32 C18 32 8 33 0 33 C-8 33 -18 32 -30 32 C-23 26 -14 20 0 8 Z" fill="url(#gcardFoilGrad)" opacity="0.96"/>
-                    <rect x="-4.5" y="33" width="9" height="8" rx="1.2" fill="url(#gcardFoilGrad)" opacity="0.85"/>
-                    <circle cx="-8" cy="10" r="1.8" fill="#fffdf2"/>
-                    <circle cx="11" cy="23" r="1.9" fill="#fffdf2"/>
+                  <g transform="translate(282, 22) scale(-1, 1)">
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#1b5438" transform="rotate(68)"/>
+                    <circle cx="3" cy="2" r="2.6" fill="#c92435"/>
+                    <circle cx="7" cy="0" r="2.2" fill="#e03a48"/>
                   </g>
-                  <!-- Refined cover typography (right-center) -->
-                  <text x="206" y="88" text-anchor="middle" fill="#fce4a6" font-size="8.6" letter-spacing="2.8" font-family="Georgia, serif">MERRY</text>
-                  <text x="206" y="102" text-anchor="middle" fill="#fce4a6" font-size="8.6" letter-spacing="2.8" font-family="Georgia, serif">CHRISTMAS</text>
-                  <line x1="164" y1="112" x2="248" y2="112" stroke="url(#gcardFoilGrad)" stroke-width="0.8" opacity="0.72"/>
-                  <text x="206" y="132" text-anchor="middle" fill="#fff5df" font-size="15.5" font-weight="700" letter-spacing="3.5">星河圣诞夜</text>
-                  <!-- Tiny golden snow stars -->
-                  <circle cx="42" cy="60" r="1.3" fill="#ffe9ad" opacity="0.82"/>
-                  <circle cx="256" cy="54" r="1.4" fill="#ffe9ad" opacity="0.8"/>
-                  <circle cx="38" cy="160" r="1.1" fill="#fff6d4" opacity="0.75"/>
-                  <circle cx="258" cy="164" r="1.3" fill="#ffe9ad" opacity="0.82"/>
+                  <g transform="translate(22, 208) scale(1, -1)">
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
+                    <circle cx="3" cy="2" r="2.3" fill="#c92435"/>
+                  </g>
+                  <g transform="translate(282, 208) scale(-1, -1)">
+                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
+                    <circle cx="3" cy="2" r="2.3" fill="#c92435"/>
+                  </g>
+
+                  <!-- Top Hanging Fairy-Light Garland with warm glowing bulbs -->
+                  <path d="M26 17 Q96 34 156 18 Q216 33 278 17" stroke="#5b785f" stroke-width="1" fill="none" opacity="0.72"/>
+                  <g>
+                    <circle cx="62" cy="25" r="6" fill="url(#gcardBulbGlow)"/>
+                    <circle cx="62" cy="25" r="2.3" fill="#ffe17c"/>
+                    <circle cx="102" cy="26" r="5.5" fill="url(#gcardBulbGlow)"/>
+                    <circle cx="102" cy="26" r="2.1" fill="#e54858"/>
+                    <circle cx="144" cy="20" r="6" fill="url(#gcardBulbGlow)"/>
+                    <circle cx="144" cy="20" r="2.3" fill="#ffe9a3"/>
+                    <circle cx="192" cy="25" r="5.5" fill="url(#gcardBulbGlow)"/>
+                    <circle cx="192" cy="25" r="2.1" fill="#68cfa1"/>
+                    <circle cx="238" cy="24" r="6" fill="url(#gcardBulbGlow)"/>
+                    <circle cx="238" cy="24" r="2.3" fill="#ffe17c"/>
+                  </g>
+
+                  <!-- Left Arched Winter Window Illustration -->
+                  <g clip-path="url(#gcardArchClip)">
+                    <rect x="24" y="32" width="126" height="166" fill="url(#gcardWinSky)"/>
+                    <!-- Crescent Moon & Stars -->
+                    <circle cx="118" cy="64" r="11" fill="#fff3c4"/>
+                    <circle cx="123" cy="60" r="10" fill="#132e58"/>
+                    <circle cx="48" cy="66" r="1.4" fill="#fff7d8"/>
+                    <circle cx="66" cy="52" r="1.2" fill="#ffe79e"/>
+                    <circle cx="96" cy="48" r="1.5" fill="#fffdf2"/>
+                    <circle cx="134" cy="96" r="1.2" fill="#ffe9a8"/>
+                    <circle cx="42" cy="112" r="1.1" fill="#e6f2ff"/>
+                    <circle cx="128" cy="126" r="1.3" fill="#fffdf2"/>
+                    <circle cx="52" cy="138" r="1.2" fill="#e6f2ff"/>
+                    <!-- Snowy Pine Hills -->
+                    <path d="M24 166 Q66 146 114 164 Q136 172 152 162 L152 200 L24 200 Z" fill="#dbe9f7"/>
+                    <path d="M24 176 Q82 158 152 178 L152 200 L24 200 Z" fill="#f3f8ff"/>
+                    <!-- Tiny warm-lit cozy cottage silhouette -->
+                    <g transform="translate(114, 146)">
+                      <rect x="0" y="9" width="24" height="15" rx="1" fill="#6b4436"/>
+                      <path d="M-3 10 L12 -2 L27 10 Z" fill="#a82936"/>
+                      <path d="M-3 10 L12 -2 L27 10" stroke="#f5f9ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                      <rect x="6" y="13" width="6" height="6" rx="0.8" fill="#ffe07c"/>
+                      <rect x="15" y="13" width="5" height="6" rx="0.8" fill="#ffd264"/>
+                    </g>
+                    <!-- Lush Illustrated Emerald Christmas Tree inside arch -->
+                    <g transform="translate(74, 128)">
+                      <rect x="-5" y="34" width="10" height="14" rx="1.5" fill="#6e4124"/>
+                      <path d="M0 -42 L26 -10 L12 -10 L34 14 L18 14 L42 36 L-42 36 L-18 14 L-34 14 L-12 -10 L-26 -10 Z" fill="url(#gcardPineTree)"/>
+                      <!-- Golden Garland Swags -->
+                      <path d="M-16 -8 Q0 0 16 -8" stroke="#f6cf6e" stroke-width="1.6" fill="none"/>
+                      <path d="M-24 12 Q0 22 24 12" stroke="#f6cf6e" stroke-width="1.6" fill="none"/>
+                      <path d="M-34 31 Q0 40 34 31" stroke="#f6cf6e" stroke-width="1.7" fill="none"/>
+                      <!-- Ornaments (red & gold baubles) -->
+                      <circle cx="-8" cy="-12" r="2.6" fill="#e5394d"/>
+                      <circle cx="9" cy="-4" r="2.3" fill="#ffd86e"/>
+                      <circle cx="-16" cy="8" r="2.8" fill="#ffd86e"/>
+                      <circle cx="6" cy="18" r="2.8" fill="#e5394d"/>
+                      <circle cx="20" cy="24" r="2.5" fill="#ffd86e"/>
+                      <circle cx="-22" cy="26" r="2.6" fill="#e5394d"/>
+                      <circle cx="-4" cy="28" r="2.2" fill="#ffe9a6"/>
+                      <!-- Glowing Star Topper -->
+                      <path d="M0 -54 L2.4 -46.8 L9.6 -44.4 L2.4 -42 L0 -34.8 L-2.4 -42 L-9.6 -44.4 L-2.4 -46.8 Z" fill="#ffe484"/>
+                      <!-- Wrapped gifts at base of tree -->
+                      <rect x="-24" y="38" width="13" height="11" rx="1.5" fill="#c9293a"/>
+                      <path d="M-17.5 38 L-17.5 49 M-24 43.5 L-11 43.5" stroke="#ffe188" stroke-width="1.3"/>
+                      <rect x="10" y="40" width="12" height="9" rx="1.5" fill="#d9a134"/>
+                      <path d="M16 40 L16 49 M10 44.5 L22 44.5" stroke="#fff6d6" stroke-width="1.2"/>
+                    </g>
+                    <!-- Soft drifting foreground snow specks -->
+                    <circle cx="44" cy="88" r="1.8" fill="#ffffff" opacity="0.72"/>
+                    <circle cx="110" cy="108" r="1.6" fill="#ffffff" opacity="0.68"/>
+                    <circle cx="34" cy="152" r="2" fill="#ffffff" opacity="0.64"/>
+                    <circle cx="136" cy="140" r="1.5" fill="#ffffff" opacity="0.7"/>
+                  </g>
+                  <!-- Arched gold window frame outline -->
+                  <path d="M26 196 L26 92 C26 56 54 34 87 34 C120 34 148 56 148 92 L148 196 Z" stroke="url(#gcardFoilGrad)" stroke-width="2" fill="none"/>
+
+                  <!-- Right Festive Typography Zone -->
+                  <text x="220" y="76" text-anchor="middle" fill="#a81d2c" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" font-weight="700">Merry</text>
+                  <text x="220" y="100" text-anchor="middle" fill="#a81d2c" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700">Christmas</text>
+                  <!-- Tiny holly divider -->
+                  <g transform="translate(220, 114)">
+                    <line x1="-42" y1="0" x2="-10" y2="0" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
+                    <line x1="10" y1="0" x2="42" y2="0" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
+                    <path d="M-9 0 C-5 -4 -1 -2 0 0 C-1 2 -5 4 -9 0 Z" fill="#236a48"/>
+                    <path d="M9 0 C5 -4 1 -2 0 0 C1 2 5 4 9 0 Z" fill="#236a48"/>
+                    <circle cx="0" cy="0" r="2.2" fill="#c92435"/>
+                  </g>
+                  <text x="220" y="138" text-anchor="middle" fill="#5e1620" font-size="16" font-weight="800" letter-spacing="3">星河圣诞夜</text>
+                  <text x="220" y="156" text-anchor="middle" fill="#8f642c" font-size="9" letter-spacing="2.2" font-family="Georgia, serif">2026 · WINTER EDITION</text>
+                  <!-- Subtle star accents on cream paper -->
+                  <circle cx="172" cy="58" r="1.2" fill="#cf9734" opacity="0.68"/>
+                  <circle cx="270" cy="64" r="1.3" fill="#c92435" opacity="0.52"/>
+                  <circle cx="268" cy="148" r="1.1" fill="#236a48" opacity="0.55"/>
                 </svg>
                 <div class="gcard-fold-sheen" aria-hidden="true"></div>
-                <div class="env-recipient-plate">请 <span class="env-recipient-name" id="envelopeRecipientName">最特别的你</span> 签收</div>
+                <div class="gcard-cover-recipient">
+                  <span class="gcard-to-prefix">请</span>
+                  <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span>
+                  <span class="gcard-to-suffix">签收</span>
+                </div>
               </div>
 
               <!-- Upper Inside Page (revealed right-side up as front cover flips UPWARD!) -->
@@ -2504,39 +2643,60 @@
                   <circle cx="32" cy="32" r="5" fill="#f5d583" stroke="#b97d22" stroke-width="1.2"/>
                 </svg>
                 <div class="gcard-inner-divider"></div>
-                <div class="gcard-left-script">A Starry Wish Just For You</div>
+                <div class="gcard-left-script">Warmest Wishes for a<br>Magical Christmas</div>
               </div>
             </div>
 
-            <!-- Vertical Champagne Gold Silk Clasp Ribbon at Bottom Edge -->
+            <!-- Woven Burgundy & Gold-Edged Ribbon Clasp Tab at Bottom Edge -->
             <div class="gcard-clasp-ribbon" aria-hidden="true"></div>
 
-            <!-- Wax Seal Button on Bottom Edge Clasp -->
-            <button class="wax-seal-trigger" id="waxSealBtn" type="button" aria-label="翻开圣诞贺卡">
+            <!-- Organic Melted-Wax Seal Stamp Button (cracks & shatters before card unfolds!) -->
+            <button class="wax-seal-trigger" id="waxSealBtn" type="button" aria-label="点击震碎蜡封开启圣诞贺卡">
               <span class="wax-halo"></span>
               <span class="wax-halo h2"></span>
-              <span class="wax-disc">
-                <span class="wax-inner-ring">
-                  <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="gcardSealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fff8d8"/>
-                        <stop offset="50%" stop-color="#f5ce74"/>
-                        <stop offset="100%" stop-color="#c48a28"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M18 3 L20.4 13.8 L31 18 L20.4 22.2 L18 33 L15.6 22.2 L5 18 L15.6 13.8 Z" fill="url(#gcardSealGold)"/>
-                    <path d="M18 9 L19.6 15.6 L26 18 L19.6 20.4 L18 27 L16.4 20.4 L10 18 L16.4 15.6 Z" fill="#fffdf2" opacity="0.82"/>
-                    <path d="M11 11 L16.5 16.5 M25 11 L19.5 16.5 M11 25 L16.5 19.5 M25 25 L19.5 19.5" stroke="#ffe7a6" stroke-width="1.3" stroke-linecap="round"/>
-                    <circle cx="18" cy="18" r="2.2" fill="#ffffff"/>
-                  </svg>
-                </span>
-              </span>
+              <svg class="wax-stamp-svg" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="gcardWaxBody" cx="34%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#e34a56"/>
+                    <stop offset="48%" stop-color="#ad1d2b"/>
+                    <stop offset="100%" stop-color="#5d0a13"/>
+                  </radialGradient>
+                  <radialGradient id="gcardWaxRim" cx="30%" cy="24%" r="72%">
+                    <stop offset="0%" stop-color="#f2848c" stop-opacity="0.65"/>
+                    <stop offset="55%" stop-color="#8c111e" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#3c040a" stop-opacity="0.72"/>
+                  </radialGradient>
+                  <linearGradient id="gcardSealGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff8d8"/>
+                    <stop offset="50%" stop-color="#f2c468"/>
+                    <stop offset="100%" stop-color="#bd8424"/>
+                  </linearGradient>
+                </defs>
+                <!-- Organic irregular melted wax blob outer perimeter -->
+                <path d="M33 5 C40 4 46 8 51 11 C57 14 62 20 62 28 C62 35 64 42 59 49 C55 55 48 61 40 62 C33 63 26 63 19 59 C12 55 7 49 6 41 C5 33 4 25 9 18 C13 11 21 7 28 6 C30 5.5 31.5 5 33 5 Z" fill="url(#gcardWaxBody)"/>
+                <!-- Raised melted rim highlight -->
+                <path d="M33 5 C40 4 46 8 51 11 C57 14 62 20 62 28 C62 35 64 42 59 49 C55 55 48 61 40 62 C33 63 26 63 19 59 C12 55 7 49 6 41 C5 33 4 25 9 18 C13 11 21 7 28 6 C30 5.5 31.5 5 33 5 Z" fill="url(#gcardWaxRim)"/>
+                <!-- Recessed inner stamp ring -->
+                <circle cx="34" cy="34" r="20.5" fill="#9a1724" stroke="#700b15" stroke-width="1.6"/>
+                <circle cx="34" cy="34" r="18.2" stroke="url(#gcardSealGold)" stroke-width="1" stroke-dasharray="2.4 2" opacity="0.82"/>
+                <!-- Embossed golden-rose 8-point Christmas star -->
+                <path d="M34 19 L36.4 29.8 L47 34 L36.4 38.2 L34 49 L31.6 38.2 L21 34 L31.6 29.8 Z" fill="url(#gcardSealGold)"/>
+                <path d="M34 24.5 L35.6 31.6 L42.5 34 L35.6 36.4 L34 43.5 L32.4 36.4 L25.5 34 L32.4 31.6 Z" fill="#fffdf2" opacity="0.82"/>
+                <path d="M27.5 27.5 L32.5 32.5 M40.5 27.5 L35.5 32.5 M27.5 40.5 L32.5 35.5 M40.5 40.5 L35.5 35.5" stroke="#ffe7a6" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="34" cy="34" r="2" fill="#ffffff"/>
+                <!-- Glowing fracture crack lines shown during crack phase -->
+                <g class="wax-crack-lines" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M34 34 L28 24 L22 18 L14 14 M34 34 L42 25 L48 16 L54 11 M34 34 L45 38 L55 44 L61 48 M34 34 L31 46 L25 56 L21 61 M34 34 L22 36 L12 41 L6 43" stroke="#fff3c8" stroke-width="2.1"/>
+                  <path d="M34 34 L28 24 L22 18 L14 14 M34 34 L42 25 L48 16 L54 11 M34 34 L45 38 L55 44 L61 48 M34 34 L31 46 L25 56 L21 61 M34 34 L22 36 L12 41 L6 43" stroke="#3c050a" stroke-width="0.9"/>
+                </g>
+              </svg>
             </button>
           </div>
         </div>
       </div>
     </section>
+
+    <button class="exit-preview-pill" id="exitPreviewBtn" type="button" hidden>✏️ 返回编辑视角</button>
 
     <!-- ======================================================
          INTERACTIVE ORNAMENT MODAL (Tap Outside to Close)
@@ -2948,7 +3108,33 @@
     }
   } catch (e) { console.warn("Gift decode skipped:", e); }
 
-  if (isReadonlyGift) document.body.classList.add("readonly-gift");
+  const DRAFT_STORAGE_KEY = "xmas_star_card_draft_v1";
+  let isSimulatingReadonly = false;
+
+  if (isReadonlyGift) {
+    document.body.classList.add("readonly-gift");
+  } else {
+    try {
+      const savedDraftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (savedDraftRaw) {
+        const savedDraft = JSON.parse(savedDraftRaw);
+        if (savedDraft && typeof savedDraft === "object") {
+          state = normalizeState(savedDraft);
+        }
+      }
+    } catch (e) { console.warn("Draft load skipped:", e); }
+  }
+
+  let draftSaveTimer = null;
+  function saveEditorDraft() {
+    if (isReadonlyGift) return;
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }, 250);
+  }
 
   function showToast(msg) {
     const el = document.getElementById("toastMsg");
@@ -3446,7 +3632,7 @@
   let deliveryStartMs = 0;
   let tossTriggered = false;
   let landBurstTriggered = false;
-  let openTimer1 = null, openTimer2 = null, openTimer3 = null;
+  let openTimer0 = null, openTimer1 = null, openTimer2 = null, openTimer3 = null;
 
   function resetSantaRig() {
     santaSleigh.classList.remove("card-tossed");
@@ -3499,7 +3685,7 @@
     sleighTrail.length = 0;
 
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
     resetSantaRig();
     deliveryEnvelopeWrap.style.opacity = "0";
     santaSleigh.style.opacity = "0";
@@ -3664,6 +3850,47 @@
     }
   }
 
+  function spawnWaxShatterShards() {
+    const vp = document.getElementById("viewport");
+    const vpRect = vp.getBoundingClientRect();
+    const sealRect = waxSealBtn.getBoundingClientRect();
+    const cx = sealRect.left + sealRect.width * 0.5 - vpRect.left;
+    const cy = sealRect.top + sealRect.height * 0.5 - vpRect.top;
+    const shapes = [
+      "polygon(12% 0%, 92% 14%, 100% 78%, 45% 100%, 0% 62%)",
+      "polygon(0% 18%, 78% 0%, 100% 60%, 62% 100%, 14% 82%)",
+      "polygon(20% 0%, 100% 24%, 82% 96%, 10% 88%, 0% 42%)",
+      "polygon(8% 12%, 86% 0%, 98% 68%, 52% 100%, 0% 72%)",
+      "polygon(0% 28%, 68% 0%, 100% 48%, 74% 100%, 18% 92%)",
+      "polygon(16% 0%, 96% 18%, 88% 84%, 34% 100%, 0% 56%)",
+      "polygon(0% 10%, 82% 8%, 100% 74%, 48% 100%, 12% 76%)",
+      "polygon(24% 0%, 100% 16%, 92% 88%, 28% 96%, 0% 48%)"
+    ];
+    for (let i = 0; i < 8; i++) {
+      const shard = document.createElement("span");
+      shard.className = "wax-shard";
+      const w = 11 + Math.random() * 7;
+      const h = 10 + Math.random() * 7;
+      shard.style.width = `${w.toFixed(1)}px`;
+      shard.style.height = `${h.toFixed(1)}px`;
+      shard.style.left = `${(cx - w * 0.5).toFixed(1)}px`;
+      shard.style.top = `${(cy - h * 0.5).toFixed(1)}px`;
+      shard.style.clipPath = shapes[i % shapes.length];
+      vp.appendChild(shard);
+      const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.28;
+      const dist = 54 + Math.random() * 68;
+      const dx = Math.cos(ang) * dist;
+      const dy = Math.sin(ang) * dist + 48 + Math.random() * 40;
+      const rot = (Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 180);
+      requestAnimationFrame(() => {
+        shard.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot.toFixed(0)}deg) scale(0.55)`;
+        shard.style.opacity = "0";
+      });
+      setTimeout(() => shard.remove(), 740);
+    }
+    spawnSealSparks();
+  }
+
   function tryEnterImmersiveFullscreen() {
     try {
       const doc = document;
@@ -3686,21 +3913,28 @@
     if (deliveryPhase !== "ready") return;
     currentStage = "opening";
     deliveryPhase = "opening";
+    clearTimeout(openTimer0);
     clearTimeout(openTimer1);
     clearTimeout(openTimer2);
     clearTimeout(openTimer3);
 
-    // Phase 1 (0ms): Request immersive fullscreen (on supported browsers) + unlock BGM from 0:00 (iOS Safari safe)
-    // + break wax seal clasp + ribbon slides away + card lifts gently
+    // Phase 0 (0ms): Immersive fullscreen + unlock BGM from 0:00 + crack fractures appear & shake wax seal!
     tryEnterImmersiveFullscreen();
-    playSfx("unseal");
     startMerryChristmasAudio(true);
-    spawnSealSparks();
-    if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+    playSfx("waxcrack");
+    if (navigator.vibrate) try { navigator.vibrate([12, 35, 18]); } catch (e) {}
     deliveryEnvelopeWrap.classList.add("opening");
-    deliveryEnvelope.classList.add("phase-unseal");
+    deliveryEnvelope.classList.add("phase-crack");
 
-    // Phase 2 (240ms): Front cover hinges UPWARD 3D (rotateX 160deg) revealing both parchment inner pages
+    // Phase 1 (160ms): Wax seal shatters into 8 flying shards + stardust burst + ribbon detaches!
+    openTimer0 = setTimeout(() => {
+      if (currentStage !== "opening") return;
+      playSfx("unseal");
+      spawnWaxShatterShards();
+      deliveryEnvelope.classList.add("phase-unseal");
+    }, 160);
+
+    // Phase 2 (460ms): Front cover hinges UPWARD 3D (rotateX 160deg) revealing both parchment inner pages
     // + golden starlight portal rises while 3D starry cyclone starts behind!
     openTimer1 = setTimeout(() => {
       if (currentStage !== "opening") return;
@@ -3710,26 +3944,27 @@
       setTreeTheme((state.extras && state.extras.defaultTheme) || "classic", true);
       startGLRenderLoop();
       triggerTornadoChoreography();
-    }, 240);
+    }, 460);
 
-    // Phase 3 (1280ms): Plunge smoothly through the glowing open card pages into the starry night sky
+    // Phase 3 (1480ms): Plunge smoothly through the glowing open card pages into the starry night sky
     openTimer2 = setTimeout(() => {
       if (currentStage !== "opening") return;
       envelopeStage.classList.add("opening-backdrop");
       deliveryEnvelope.classList.add("phase-bloom");
-    }, 1280);
+    }, 1480);
 
-    // Phase 4 (2060ms): Complete handoff — fully immersed in the 3D starry Christmas tree
+    // Phase 4 (2260ms): Complete handoff — fully immersed in the 3D starry Christmas tree
     openTimer3 = setTimeout(() => {
       if (currentStage !== "opening") return;
       currentStage = "tree";
       envelopeStage.classList.add("hidden-stage");
       coverActive = false;
       stopCoverFxLoop();
-    }, 2060);
+    }, 2260);
   }
 
   function resetToCover() {
+    clearTimeout(openTimer0);
     clearTimeout(openTimer1);
     clearTimeout(openTimer2);
     clearTimeout(openTimer3);
@@ -3745,12 +3980,13 @@
     hideFinaleBanner();
     stopMagicFx();
     stopBgmAndRewind(false);
+    document.querySelectorAll(".wax-shard").forEach(n => n.remove());
     starWorld.classList.remove("active");
     document.getElementById("ornamentPins").classList.remove("ready");
     document.getElementById("cinemaCaption").classList.remove("visible");
     envelopeStage.classList.remove("hidden-stage", "opening-backdrop");
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
     resetSantaRig();
     initCoverFx();
     startCoverFxLoop();
@@ -5649,6 +5885,37 @@
         ng.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
         src.connect(hp).connect(ng).connect(ctx.destination);
         src.start(now);
+      } else if (kind === "waxcrack") {
+        // Brittle physical wax-seal snap: 3 staggered highpass crack impulses + subtle low thud
+        const offsets = [0, 0.032, 0.068];
+        offsets.forEach((off, idx) => {
+          const t = now + off;
+          const len = Math.floor(ctx.sampleRate * (idx === 1 ? 0.042 : 0.026));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.008));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const flt = ctx.createBiquadFilter();
+          flt.type = idx === 1 ? "bandpass" : "highpass";
+          flt.frequency.value = idx === 0 ? 2200 : (idx === 1 ? 1600 : 2800);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(idx === 1 ? 0.24 : 0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          src.connect(flt).connect(g).connect(ctx.destination);
+          src.start(t);
+        });
+        const thud = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thud.type = "triangle";
+        thud.frequency.setValueAtTime(140, now + 0.015);
+        thud.frequency.exponentialRampToValueAtTime(42, now + 0.115);
+        tg.gain.setValueAtTime(0.20, now + 0.015);
+        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.125);
+        thud.connect(tg).connect(ctx.destination);
+        thud.start(now + 0.015); thud.stop(now + 0.13);
       } else if (kind === "unseal") {
         // Ceremonial celestial harp glissando + soft velvet ribbon swoosh
         const arp = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
@@ -6680,6 +6947,7 @@
     document.getElementById("worldHeadline").textContent = state.headline || "万千星辰 · 为你成树";
     document.title = `致${recName} · ${state.title || "星河圣诞夜"}`;
     rebuildOrnamentPins();
+    saveEditorDraft();
   }
 
   if (!isReadonlyGift) {
@@ -7627,6 +7895,7 @@
       const cloned = document.documentElement.cloneNode(true);
       cloned.querySelector("body").className = "readonly-gift";
       cloned.querySelectorAll(".buyer-only").forEach(el => el.remove());
+      cloned.querySelector("#exitPreviewBtn")?.remove();
 
       const es = cloned.querySelector("#envelopeStage");
       if (es) es.classList.remove("hidden-stage", "opening-backdrop");
@@ -7639,7 +7908,7 @@
       const dew = cloned.querySelector("#deliveryEnvelopeWrap");
       if (dew) { dew.classList.remove("delivered", "opening"); dew.style.opacity = "0"; dew.style.transform = ""; }
       const de = cloned.querySelector("#deliveryEnvelope");
-      if (de) de.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
+      if (de) de.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
       const sw = cloned.querySelector("#starWorld");
       if (sw) { sw.classList.remove("active", "theme-aurora", "theme-rose", "theme-champagne"); }
       const op = cloned.querySelector("#ornamentPins");
@@ -7658,7 +7927,7 @@
       if (va) va.removeAttribute("src");
       const ma = cloned.querySelector("#motionAuthBtn");
       if (ma) ma.style.display = "none";
-      cloned.querySelectorAll(".floating-note, .seal-spark").forEach(n => n.remove());
+      cloned.querySelectorAll(".floating-note, .seal-spark, .wax-shard").forEach(n => n.remove());
 
       const tEl = cloned.querySelector("title");
       if (tEl) tEl.textContent = `致${state.to || "你"} · ${state.title || "星河圣诞夜"}`;
@@ -7682,10 +7951,14 @@
       showToast("📥 已导出离线只读 HTML 存档（仅限电脑存档，手机送礼请用上方短链）");
     });
 
+    const exitPreviewBtn = document.getElementById("exitPreviewBtn");
     document.getElementById("previewReadonlyBtn").addEventListener("click", () => {
       stopActiveRecorder();
+      saveEditorDraft();
       editorMask.classList.remove("open");
-      document.body.classList.add("readonly-gift");
+      isSimulatingReadonly = true;
+      document.body.classList.add("readonly-gift", "simulating-readonly");
+      if (exitPreviewBtn) exitPreviewBtn.hidden = false;
       openedItemSet.clear();
       unlockedSecretSet.clear();
       unboxedGiftSet.clear();
@@ -7695,8 +7968,20 @@
       pendingFinale = false;
       rebuildOrnamentPins();
       resetToCover();
-      showToast("👀 已切换为收礼人只读视角（刷新网页可恢复编辑）");
+      showToast("👀 已切换为收礼人视角，随时点左上角「返回编辑视角」恢复");
     });
+
+    if (exitPreviewBtn) {
+      exitPreviewBtn.addEventListener("click", () => {
+        isSimulatingReadonly = false;
+        document.body.classList.remove("readonly-gift", "simulating-readonly");
+        exitPreviewBtn.hidden = true;
+        populateEditorFields();
+        updatePackStats();
+        editorMask.classList.add("open");
+        showToast("✏️ 已返回送礼人视角，你的定制内容已完整保留");
+      });
+    }
   }
 
   // =========================================================================
