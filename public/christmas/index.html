@@ -405,43 +405,79 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 248px;
+    width: min(312px, 84vw);
     height: auto;
     z-index: 12;
     pointer-events: none;
     will-change: transform, opacity;
     opacity: 0;
     transform-origin: 50% 50%;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 20px rgba(255, 224, 138, 0.42));
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 22px rgba(255, 224, 138, 0.38));
   }
   .santa-sleigh-actor svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .santa-sleigh-actor .sleigh-bob {
+    transform-box: fill-box;
+    transform-origin: 50% 55%;
+    animation: sleighBob 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes sleighBob {
+    0% { transform: translateY(-2.5px) rotate(-0.8deg); }
+    100% { transform: translateY(2.5px) rotate(0.8deg); }
+  }
   .santa-sleigh-actor .deer-gallop {
     transform-box: fill-box;
-    transform-origin: 50% 60%;
-    animation: deerGallop 0.42s ease-in-out infinite alternate;
+    transform-origin: 45% 58%;
+    animation: deerGallop 0.52s ease-in-out infinite alternate;
   }
   .santa-sleigh-actor .deer-gallop-2 {
-    animation-delay: -0.21s;
+    animation-delay: -0.26s;
   }
   @keyframes deerGallop {
-    0% { transform: translateY(-2.5px) rotate(-3.5deg); }
-    100% { transform: translateY(2.5px) rotate(3deg); }
+    0% { transform: translateY(-3.2px) rotate(-4deg); }
+    100% { transform: translateY(3px) rotate(3.2deg); }
+  }
+  .santa-sleigh-actor .santa-cloak-flutter {
+    transform-box: fill-box;
+    transform-origin: 85% 30%;
+    animation: cloakFlutter 0.44s ease-in-out infinite alternate;
+  }
+  @keyframes cloakFlutter {
+    0% { transform: rotate(-2.8deg) scaleX(0.97); }
+    100% { transform: rotate(2.5deg) scaleX(1.03); }
+  }
+  .santa-sleigh-actor .lantern-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: lanternSway 0.85s ease-in-out infinite alternate;
+  }
+  @keyframes lanternSway {
+    0% { transform: rotate(-6deg); opacity: 0.90; }
+    100% { transform: rotate(6deg); opacity: 1; }
   }
   .santa-sleigh-actor .rudolph-nose {
-    animation: noseGlow 0.9s ease-in-out infinite alternate;
+    animation: noseGlow 0.95s ease-in-out infinite alternate;
   }
   @keyframes noseGlow {
-    0% { opacity: 0.72; }
-    100% { opacity: 1; }
+    0% { opacity: 0.68; transform: scale(0.92); transform-box: fill-box; transform-origin: center; }
+    100% { opacity: 1; transform: scale(1.12); transform-box: fill-box; transform-origin: center; }
+  }
+  .santa-sleigh-actor .santa-held-card {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .santa-sleigh-actor.card-tossed .santa-held-card {
+    opacity: 0;
+    transform: scale(0.4);
   }
 
-  /* Delivered 3D Envelope Assembly */
+  /* Delivered Luxury 3D Bi-Fold Christmas Greeting Card */
   .delivery-envelope-wrap {
     position: absolute;
     left: 0;
     top: 0;
     z-index: 18;
-    width: min(304px, 82vw);
+    width: min(246px, 66vw);
     opacity: 0;
     pointer-events: none;
     will-change: transform, opacity;
@@ -449,7 +485,7 @@
   }
   .delivery-envelope-wrap.delivered {
     pointer-events: auto;
-    animation: envFloatIdle 3.4s ease-in-out infinite;
+    animation: envFloatIdle 3.6s ease-in-out infinite;
   }
   .delivery-envelope-wrap.opening {
     animation: none;
@@ -457,176 +493,236 @@
   }
   @keyframes envFloatIdle {
     0%, 100% { transform: translate(var(--env-x, 50%), var(--env-y, 58%)) translate(-50%, -50%) translateY(0px) rotate(0deg); }
-    50% { transform: translate(var(--env-x, 50%), var(--env-y, 58%)) translate(-50%, -50%) translateY(-7px) rotate(0.45deg); }
+    50% { transform: translate(var(--env-x, 50%), var(--env-y, 58%)) translate(-50%, -50%) translateY(-8px) rotate(0.6deg); }
   }
 
   .delivery-envelope {
     position: relative;
     width: 100%;
-    aspect-ratio: 1.42 / 1;
-    perspective: 1200px;
+    aspect-ratio: 0.74 / 1;
+    perspective: 1450px;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.56s ease;
-  }
-  .delivery-envelope.phase-bloom {
-    transform: translateY(82px) scale(0.92);
-    opacity: 0;
   }
 
-  /* Soft golden halo behind landed envelope */
-  .env-outer-glow {
+  /* Soft golden halo behind landed greeting card */
+  .gcard-outer-glow {
     position: absolute;
-    inset: -18px;
-    border-radius: 26px;
-    background: radial-gradient(ellipse at 50% 52%, rgba(255, 214, 118, 0.34) 0%, rgba(218, 126, 62, 0.14) 45%, transparent 72%);
+    inset: -24px;
+    border-radius: 30px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 214, 118, 0.36) 0%, rgba(218, 126, 62, 0.14) 48%, transparent 74%);
     z-index: 0;
     pointer-events: none;
-    animation: envGlowBreath 2.8s ease-in-out infinite alternate;
-    transition: opacity 0.45s ease;
+    animation: envGlowBreath 3s ease-in-out infinite alternate;
+    transition: opacity 0.5s ease;
+  }
+  .delivery-envelope.phase-open-cover .gcard-outer-glow {
+    opacity: 0.92;
+  }
+  .delivery-envelope.phase-bloom .gcard-outer-glow {
+    opacity: 0;
   }
   @keyframes envGlowBreath {
-    0% { opacity: 0.68; transform: scale(0.96); }
-    100% { opacity: 1; transform: scale(1.04); }
+    0% { opacity: 0.65; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1.05); }
   }
 
-  /* Back crimson velvet body */
-  .env-back-body {
+  /* 3D Hinged Book Assembly */
+  .gcard-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.05s cubic-bezier(0.24, 0.84, 0.30, 1), opacity 0.65s ease;
+  }
+  .delivery-envelope.phase-unseal .gcard-book {
+    transform: rotateX(5deg) scale(1.03);
+  }
+  .delivery-envelope.phase-open-cover .gcard-book {
+    transform: translateX(16%) rotateX(7deg) rotateY(-6deg) scale(0.95);
+  }
+  .delivery-envelope.phase-bloom .gcard-book {
+    transform: translateX(12%) translateY(-8px) scale(2.05);
+    opacity: 0;
+  }
+
+  /* Physical stacked paper thickness along right & bottom edges */
+  .gcard-paper-edge {
+    position: absolute;
+    inset: 3px -5px -4px 4px;
+    border-radius: 5px 12px 12px 5px;
+    background:
+      repeating-linear-gradient(90deg, #efe2c6 0px, #efe2c6 1px, #d6bd8c 1px, #d6bd8c 2px);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72), 0 0 34px rgba(246, 198, 98, 0.16);
+    transform: translateZ(-2px);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Right Inside Page (Cream-ivory parchment) */
+  .gcard-inside-right {
     position: absolute;
     inset: 0;
-    border-radius: 14px;
-    background: linear-gradient(155deg, #6d101b 0%, #480912 65%, #31050c 100%);
-    border: 1.5px solid rgba(248, 218, 146, 0.58);
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), 0 0 36px rgba(246, 198, 98, 0.18);
-    z-index: 1;
-    overflow: hidden;
-  }
-
-  /* Volumetric golden starlight beam rising out when flap opens */
-  .env-inner-glow {
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    bottom: 24%;
-    height: 155%;
-    border-radius: 50% 50% 10px 10px;
-    background: radial-gradient(ellipse at 50% 88%, rgba(255, 250, 224, 0.96) 0%, rgba(255, 212, 114, 0.56) 36%, rgba(255, 190, 82, 0) 72%);
-    filter: blur(8px);
-    opacity: 0;
-    transform: scale(0.65, 0.4) translateY(20%);
-    z-index: 2;
-    pointer-events: none;
-    transition: opacity 0.55s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .delivery-envelope.phase-unseal .env-inner-glow {
-    opacity: 0.78;
-    transform: scale(0.95, 0.78) translateY(0%);
-  }
-  .delivery-envelope.phase-extract .env-inner-glow {
-    opacity: 1;
-    transform: scale(1.22, 1.2) translateY(-10%);
-  }
-  .delivery-envelope.phase-bloom .env-inner-glow {
-    opacity: 0;
-    transform: scale(2.4, 2.2) translateY(-18%);
-  }
-
-  /* Luxury Cream-Gold Greeting Card tucked inside the envelope */
-  .env-inner-card {
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    top: 8%;
-    bottom: 8%;
-    border-radius: 11px;
-    background: linear-gradient(160deg, #fffaf0 0%, #f6e7c4 52%, #e8cfa0 100%);
-    border: 1.5px solid #d4a44d;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 0 0 5px rgba(255, 252, 244, 0.65);
+    border-radius: 4px 12px 12px 4px;
+    background: linear-gradient(155deg, #fffdf7 0%, #f9edd4 58%, #ebd5aa 100%);
+    border: 1.5px solid #d4a64f;
+    box-shadow:
+      inset 0 0 0 6px rgba(255, 252, 244, 0.7),
+      inset 0 0 0 7px rgba(196, 146, 54, 0.42),
+      0 18px 44px rgba(0, 0, 0, 0.52);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 12px;
-    z-index: 3;
-    transform: translateY(0) scale(0.96);
-    opacity: 0.96;
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.55s ease;
+    padding: 24px 20px;
+    text-align: center;
+    gap: 8px;
+    z-index: 2;
+    overflow: hidden;
+    transform: translateZ(0);
     pointer-events: none;
   }
-  .env-inner-card::before {
-    content: "";
+  .gcard-spine-shadow {
     position: absolute;
-    inset: 8px;
-    border-radius: 7px;
-    border: 1px solid rgba(182, 130, 42, 0.46);
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    background: linear-gradient(90deg, rgba(102, 62, 18, 0.28) 0%, rgba(102, 62, 18, 0.08) 42%, transparent 100%);
     pointer-events: none;
   }
-  .env-inner-card-en {
+  .gcard-inner-ornament {
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 6px rgba(182, 128, 38, 0.28));
+  }
+  .gcard-inner-eyebrow {
     font-size: 9px;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.26em;
     color: #9e6c1e;
     font-weight: 700;
     text-transform: uppercase;
   }
-  .env-inner-card-zh {
-    font-size: 16px;
+  .gcard-inner-title {
+    font-size: 21px;
     font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #6b131f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .gcard-inner-divider {
+    width: 56%;
+    height: 1px;
+    margin: 4px 0;
+    background: linear-gradient(90deg, transparent, #c79438, transparent);
+  }
+  .gcard-inner-note {
+    font-size: 11px;
     letter-spacing: 0.16em;
-    color: #6b1520;
-  }
-  .delivery-envelope.phase-extract .env-inner-card {
-    z-index: 8;
-    transform: translateY(-64%) scale(1.04);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 42px rgba(255, 224, 138, 0.65);
-  }
-  .delivery-envelope.phase-bloom .env-inner-card {
-    z-index: 9;
-    transform: translateY(-58%) scale(2.15);
-    opacity: 0;
+    color: #8b5c22;
+    opacity: 0.86;
   }
 
-  /* Front Crimson Velvet Envelope Pocket */
-  .env-front-pocket {
+  /* Volumetric golden starlight beam rising out of open card */
+  .gcard-portal-glow {
+    position: absolute;
+    inset: -12% -10%;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 52%, rgba(255, 252, 232, 0.96) 0%, rgba(255, 214, 118, 0.56) 36%, rgba(255, 190, 82, 0) 74%);
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(0.55);
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.72s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .delivery-envelope.phase-open-cover .gcard-portal-glow {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+  .delivery-envelope.phase-bloom .gcard-portal-glow {
+    opacity: 1;
+    transform: scale(2.4);
+  }
+
+  /* Hinged Front Cover Leaf (rotates open like a luxury folded card) */
+  .gcard-front-leaf {
     position: absolute;
     inset: 0;
-    border-radius: 14px;
-    z-index: 5;
-    overflow: hidden;
+    transform-origin: 0% 50%;
+    transform-style: preserve-3d;
+    z-index: 6;
+    transition: transform 1.08s cubic-bezier(0.24, 0.86, 0.28, 1);
     pointer-events: none;
   }
-  .env-front-pocket svg {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .delivery-envelope.phase-open-cover .gcard-front-leaf {
+    transform: rotateY(-156deg);
   }
-
-  /* Gilded Snowflake Postage Stamp on Top-Right of Envelope */
-  .env-stamp {
+  .gcard-face {
     position: absolute;
-    top: 11px;
-    right: 12px;
-    width: 34px;
-    height: 40px;
-    border-radius: 4px;
-    background: linear-gradient(145deg, #f8e4b0 0%, #c9902e 100%);
-    padding: 2px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
-    z-index: 7;
-    opacity: 0.94;
-    transform: rotate(6deg);
-    pointer-events: none;
+    inset: 0;
+    border-radius: 4px 12px 12px 4px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
   }
-  .env-stamp-inner {
+  .gcard-front-face {
+    transform: translateZ(1.5px);
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 34%, rgba(196, 48, 66, 0.52) 0%, transparent 68%),
+      linear-gradient(155deg, #9d1828 0%, #6d0d19 52%, #440710 100%);
+    border: 1.5px solid rgba(248, 218, 146, 0.72);
+    box-shadow:
+      inset 4px 0 12px rgba(24, 2, 6, 0.42),
+      inset 0 0 0 1px rgba(255, 232, 174, 0.25),
+      0 14px 36px rgba(0, 0, 0, 0.52);
+  }
+  .gcard-front-svg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(160deg, #17345a 0%, #0d203d 100%);
-    display: grid;
-    place-items: center;
-    color: #ffe8a6;
-    font-size: 16px;
+    display: block;
+  }
+  .gcard-fold-sheen {
+    position: absolute;
+    top: -15%;
+    left: -130%;
+    width: 68%;
+    height: 130%;
+    background: linear-gradient(108deg, transparent, rgba(255, 240, 198, 0.22), transparent);
+    transform: skewX(-12deg);
+    animation: gcardSheen 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes gcardSheen {
+    0% { left: -130%; }
+    48%, 100% { left: 155%; }
+  }
+  .gcard-front-inner {
+    transform: rotateY(180deg) translateZ(1.5px);
+    border-radius: 12px 4px 4px 12px;
+    background: linear-gradient(205deg, #fffdf7 0%, #f7ebd0 60%, #e7cfa0 100%);
+    border: 1.5px solid #d4a64f;
+    box-shadow:
+      inset -12px 0 22px rgba(102, 62, 18, 0.22),
+      inset 0 0 0 6px rgba(255, 252, 244, 0.7),
+      inset 0 0 0 7px rgba(196, 146, 54, 0.36);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 10px;
+    text-align: center;
+  }
+  .gcard-left-script {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #87541c;
+    letter-spacing: 0.04em;
   }
 
   /* Prominent Recipient Label Plate: "请 xxx 签收" */
@@ -637,66 +733,56 @@
     transform: translateX(-50%);
     z-index: 8;
     max-width: 84%;
-    padding: 7px 18px;
+    padding: 6px 14px;
     border-radius: 999px;
     background: linear-gradient(160deg, rgba(255, 249, 232, 0.96) 0%, rgba(244, 224, 178, 0.95) 100%);
     border: 1.5px solid #d49e3a;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     color: #5b141c;
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     pointer-events: none;
-    transition: opacity 0.35s ease;
   }
   .env-recipient-plate .env-recipient-name {
     color: #8f1623;
     font-weight: 900;
-    margin: 0 3px;
+    margin: 0 2px;
     text-shadow: 0 0 1px rgba(212, 158, 58, 0.35);
   }
-  .delivery-envelope.phase-extract .env-recipient-plate { opacity: 0.28; }
 
-  /* 3D Hinged Top Flap */
-  .env-top-flap {
+  /* Champagne-gold silk clasp ribbon across right opening edge */
+  .gcard-clasp-ribbon {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 60%;
-    transform-origin: 50% 0%;
-    transform-style: preserve-3d;
-    z-index: 6;
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.28s;
+    right: -6px;
+    top: 54%;
+    width: 68px;
+    height: 18px;
+    transform: translateY(-50%);
+    border-radius: 9px 2px 2px 9px;
+    background: linear-gradient(180deg, #fff1c2 0%, #e4b85a 48%, #b98225 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    z-index: 8;
     pointer-events: none;
+    transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
   }
-  .delivery-envelope.phase-unseal .env-top-flap {
-    transform: rotateX(174deg);
-    z-index: 2;
-  }
-  .flap-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .flap-face svg { display: block; width: 100%; height: 100%; }
-  .flap-back {
-    transform: rotateX(180deg);
+  .delivery-envelope.phase-unseal .gcard-clasp-ribbon {
+    transform: translate(34px, -50%) scaleX(0.45);
+    opacity: 0;
   }
 
-  /* Wax Seal Trigger centered on Top Flap Tip */
+  /* Wax Seal Trigger centered on Right Clasp */
   .wax-seal-trigger {
     position: absolute;
-    left: 50%;
-    top: 56%;
-    transform: translate(-50%, -50%);
+    right: -22px;
+    top: 54%;
+    transform: translateY(-50%);
     z-index: 10;
-    width: 66px;
-    height: 66px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -708,7 +794,7 @@
   }
   .wax-halo {
     position: absolute;
-    inset: -9px;
+    inset: -8px;
     border-radius: 50%;
     border: 1.4px solid rgba(252, 222, 146, 0.56);
     animation: waxRipple 2.4s ease-out infinite;
@@ -718,8 +804,8 @@
   @keyframes waxRipple { 0% { transform: scale(0.84); opacity: 0.85; } 100% { transform: scale(1.44); opacity: 0; } }
   .wax-disc {
     position: relative;
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: radial-gradient(circle at 32% 28%, #e85058 0%, #aa1e2a 54%, #620c14 100%);
     box-shadow:
@@ -742,15 +828,15 @@
   }
   @keyframes sheenSweep { 0% { left: -110%; } 55%, 100% { left: 135%; } }
   .wax-inner-ring {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     border: 1px solid rgba(252, 224, 152, 0.72);
     display: grid;
     place-items: center;
   }
   .delivery-envelope.phase-unseal .wax-seal-trigger {
-    transform: translate(-50%, -50%) scale(1.42) rotate(26deg);
+    transform: translateY(-50%) scale(1.42) rotate(26deg);
     opacity: 0;
     pointer-events: none;
   }
@@ -2125,220 +2211,339 @@
         <h1 class="cover-main-title" id="coverTitle">星河圣诞夜</h1>
       </div>
 
-      <!-- Santa & Reindeer Sleigh Actor (flows from far upper-left along a smooth curve) -->
+      <!-- Detailed Santa & Reindeer Sleigh Actor (flows from far upper-left along a smooth curve) -->
       <div class="santa-sleigh-actor" id="santaSleigh" aria-hidden="true">
-        <svg viewBox="0 0 320 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="sleighRed" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e03a48"/>
-              <stop offset="55%" stop-color="#a81b2a"/>
-              <stop offset="100%" stop-color="#600913"/>
+            <linearGradient id="santaHullGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e33646"/>
+              <stop offset="48%" stop-color="#a61626"/>
+              <stop offset="100%" stop-color="#580610"/>
             </linearGradient>
-            <linearGradient id="sleighGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fff5cf"/>
-              <stop offset="50%" stop-color="#f5cb68"/>
-              <stop offset="100%" stop-color="#b97f22"/>
+            <linearGradient id="santaGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="45%" stop-color="#f6cb64"/>
+              <stop offset="100%" stop-color="#b57a1e"/>
             </linearGradient>
-            <linearGradient id="sackGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#c93640"/>
-              <stop offset="100%" stop-color="#6f141d"/>
+            <linearGradient id="santaCoatGrad" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#eb3847"/>
+              <stop offset="60%" stop-color="#b81b2a"/>
+              <stop offset="100%" stop-color="#7c0e19"/>
             </linearGradient>
-            <radialGradient id="noseGlowGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ff9aa2" stop-opacity="1"/>
-              <stop offset="45%" stop-color="#ff2e44" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#ff2e44" stop-opacity="0"/>
+            <linearGradient id="santaFurGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ede6da"/>
+            </linearGradient>
+            <linearGradient id="santaSackGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d23a46"/>
+              <stop offset="55%" stop-color="#961c28"/>
+              <stop offset="100%" stop-color="#570c14"/>
+            </linearGradient>
+            <linearGradient id="santaDeerGrad" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#d79b68"/>
+              <stop offset="55%" stop-color="#b47545"/>
+              <stop offset="100%" stop-color="#7d4a26"/>
+            </linearGradient>
+            <linearGradient id="santaDeerShadeGrad" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#c48757"/>
+              <stop offset="55%" stop-color="#9d6338"/>
+              <stop offset="100%" stop-color="#6b3d1e"/>
+            </linearGradient>
+            <linearGradient id="santaSkinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe4cf"/>
+              <stop offset="100%" stop-color="#f2bfa0"/>
+            </linearGradient>
+            <radialGradient id="santaNoseGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffadb3" stop-opacity="1"/>
+              <stop offset="42%" stop-color="#ff2b44" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#ff2b44" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.95"/>
-              <stop offset="50%" stop-color="#ffd56a" stop-opacity="0.45"/>
+            <radialGradient id="santaLanternHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.98"/>
+              <stop offset="42%" stop-color="#ffd56a" stop-opacity="0.52"/>
               <stop offset="100%" stop-color="#ffaa2b" stop-opacity="0"/>
             </radialGradient>
           </defs>
 
-          <!-- Golden Reins connecting Santa to both reindeer -->
-          <path d="M126 70 Q168 82 214 68" stroke="url(#sleighGold)" stroke-width="1.6" stroke-linecap="round" opacity="0.92"/>
-          <path d="M126 70 Q190 88 278 65" stroke="url(#sleighGold)" stroke-width="1.35" stroke-linecap="round" opacity="0.82"/>
+          <!-- Shimmering Golden Double Reins with Tiny Bells -->
+          <g opacity="0.92">
+            <path d="M158 76 Q208 98 272 78" stroke="url(#santaGoldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M158 76 Q236 108 352 72" stroke="url(#santaGoldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="212" cy="88" r="2.2" fill="#ffe89c"/>
+            <circle cx="242" cy="87" r="2" fill="#ffe89c"/>
+            <circle cx="308" cy="89" r="2.2" fill="#ffe89c"/>
+            <circle cx="332" cy="81" r="1.9" fill="#ffe89c"/>
+          </g>
 
           <!-- Lead Reindeer (Rudolph) -->
-          <g class="deer-gallop deer-gallop-2" transform="translate(242, 38)">
-            <!-- Antlers -->
-            <path d="M36 22 L40 9 M38 14 L33 10 M40 12 L46 8" stroke="#f6d58a" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M40 22 L47 10 M44 15 L51 12" stroke="#e9c16c" stroke-width="1.4" stroke-linecap="round"/>
-            <!-- Back & Front leaping legs -->
-            <path d="M16 40 L4 54 L9 57" stroke="#b98052" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 41 L14 55" stroke="#99643a" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M36 39 L48 50 L54 46" stroke="#c88d5c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M34 39 L45 56" stroke="#a0683c" stroke-width="2.3" stroke-linecap="round"/>
-            <!-- Body & Neck & Head -->
-            <ellipse cx="26" cy="37" rx="14" ry="8" transform="rotate(-10 26 37)" fill="#c78a58"/>
-            <path d="M33 32 Q39 24 41 19" stroke="#c78a58" stroke-width="8" stroke-linecap="round"/>
-            <ellipse cx="44" cy="22" rx="7.5" ry="4.6" transform="rotate(-8 44 22)" fill="#d49865"/>
-            <!-- Collar & Bell -->
-            <path d="M33 30 Q37 32 40 31" stroke="#c82336" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="38" cy="33.5" r="2" fill="#ffe184"/>
-            <!-- White tail -->
-            <path d="M13 35 L7 31" stroke="#fff3db" stroke-width="3" stroke-linecap="round"/>
+          <g class="deer-gallop deer-gallop-2" transform="translate(306, 34)">
+            <!-- Back antlers (depth layer) -->
+            <path d="M52 25 C55 15 62 8 68 5 M58 14 C61 13 65 14 68 13" stroke="#d9b15f" stroke-width="1.7" stroke-linecap="round"/>
+            <!-- Back legs (far side) -->
+            <path d="M22 50 C14 58 6 66 2 70" stroke="#7d4a26" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M2 70 L-1 72" stroke="#3b2112" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M50 48 C60 56 68 62 72 64" stroke="#7d4a26" stroke-width="3" stroke-linecap="round"/>
+            <path d="M72 64 L75 64" stroke="#3b2112" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Sculpted torso + arched neck -->
+            <path d="M15 48 C18 39 30 38 44 40 C50 41 53 33 55 24 C56 20 60 19 62 23 C63 29 61 38 56 46 C50 53 34 56 20 53 C16 52 14 50 15 48 Z" fill="url(#santaDeerGrad)"/>
+            <!-- Soft cream chest & belly highlight -->
+            <path d="M24 52 C34 55 47 52 54 45 C52 44 46 47 36 47 C29 47 26 49 24 52 Z" fill="#f3dfc4" opacity="0.68"/>
+            <!-- Articulated leaping near-side legs with hooves -->
+            <path d="M26 48 C18 58 11 68 7 73 L11 76" stroke="#b47545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 75 L13 78" stroke="#2f1a0d" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M52 45 C64 51 74 51 80 47" stroke="#c88c59" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M79 47 L82 49" stroke="#2f1a0d" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- White fluffy tail -->
+            <path d="M16 46 C10 44 7 40 8 36 C12 37 15 41 18 44 Z" fill="#fff5e6"/>
+            <!-- Head, snout & alert ear -->
+            <path d="M53 23 C54 18 60 16 66 19 C72 21 77 24 76 28 C74 31 67 30 61 29 C56 28 53 26 53 23 Z" fill="url(#santaDeerGrad)"/>
+            <path d="M55 20 C51 15 47 16 49 21 C51 23 54 23 55 20 Z" fill="#b47545"/>
+            <path d="M54 20 C51.5 17 49.5 18 51 20.5 Z" fill="#f0c7a8" opacity="0.72"/>
+            <!-- Multi-tine golden foreground antlers -->
+            <path d="M56 20 C53 10 56 3 62 0 M55 12 C50 9 47 8 45 5 M56 8 C60 6 63 6 66 4" stroke="url(#santaGoldGrad)" stroke-width="2.1" stroke-linecap="round"/>
+            <!-- Velvet collar & gold bell -->
+            <path d="M47 34 C53 38 59 38 62 35" stroke="#c81e30" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="58" cy="40.5" r="2.8" fill="url(#santaGoldGrad)" stroke="#7a4c11" stroke-width="0.6"/>
+            <circle cx="62" cy="22.5" r="1.4" fill="#231208"/>
+            <circle cx="61.5" cy="22" r="0.5" fill="#ffffff"/>
             <!-- Glowing Rudolph Red Nose -->
-            <circle class="rudolph-nose" cx="51" cy="21" r="8" fill="url(#noseGlowGrad)"/>
-            <circle cx="50.5" cy="21" r="2.4" fill="#ff334b"/>
-            <circle cx="44.5" cy="20.5" r="1" fill="#2c170b"/>
+            <circle class="rudolph-nose" cx="76" cy="26" r="11" fill="url(#santaNoseGlow)"/>
+            <circle cx="75.5" cy="26" r="3" fill="#ff334d"/>
+            <circle cx="74.4" cy="25" r="0.9" fill="#ffd8dc"/>
           </g>
 
-          <!-- Second Reindeer -->
-          <g class="deer-gallop" transform="translate(182, 46)">
-            <path d="M36 22 L40 9 M38 14 L33 10 M40 12 L46 8" stroke="#f6d58a" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M16 40 L5 53 L10 56" stroke="#b07549" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 41 L15 55" stroke="#8f5c35" stroke-width="2.3" stroke-linecap="round"/>
-            <path d="M36 39 L47 49 L53 45" stroke="#be8252" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M34 39 L44 56" stroke="#996238" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="26" cy="37" rx="13.5" ry="7.8" transform="rotate(-12 26 37)" fill="#bd8050"/>
-            <path d="M33 32 Q39 24 41 19" stroke="#bd8050" stroke-width="7.8" stroke-linecap="round"/>
-            <ellipse cx="44" cy="22" rx="7.2" ry="4.4" transform="rotate(-8 44 22)" fill="#cc905e"/>
-            <path d="M33 30 Q37 32 40 31" stroke="#1e7b56" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="38" cy="33.2" r="1.9" fill="#ffe184"/>
-            <path d="M13 35 L7 31" stroke="#fff3db" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="49.5" cy="21" r="1.6" fill="#3a2010"/>
-            <circle cx="44.2" cy="20.6" r="1" fill="#2c170b"/>
+          <!-- Companion Reindeer (slightly behind & lower for depth) -->
+          <g class="deer-gallop" transform="translate(226, 48)">
+            <path d="M49 24 C52 15 58 9 64 6 M55 14 C58 13 62 14 64 13" stroke="#caa254" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M20 48 C13 56 6 64 2 67" stroke="#6b3d1e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 46 C57 54 64 59 68 61" stroke="#6b3d1e" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M14 46 C17 38 28 37 42 39 C47 40 50 32 52 23 C53 19 57 18 59 22 C60 28 58 36 53 44 C47 51 32 54 19 51 C15 50 13 48 14 46 Z" fill="url(#santaDeerShadeGrad)"/>
+            <path d="M22 50 C32 53 44 50 51 43 C49 42 43 45 34 45 C27 45 24 47 22 50 Z" fill="#ebd4b6" opacity="0.58"/>
+            <path d="M25 46 C17 56 10 65 7 70 L10 72" stroke="#9d6338" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 71 L12 74" stroke="#2f1a0d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M49 43 C61 49 70 49 76 45" stroke="#b67a4b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M75 45 L78 47" stroke="#2f1a0d" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M15 44 C9 42 6 38 7 35 C11 36 14 40 17 42 Z" fill="#f7ebd8"/>
+            <path d="M50 22 C51 17 57 16 62 18 C68 20 72 23 71 27 C69 29 63 29 57 28 C53 27 50 25 50 22 Z" fill="url(#santaDeerShadeGrad)"/>
+            <path d="M52 19 C48 14 45 15 47 20 C49 22 51 22 52 19 Z" fill="#9d6338"/>
+            <path d="M53 19 C50 10 53 3 59 1 M52 11 C47 9 45 8 43 5 M53 8 C57 6 60 6 62 4" stroke="url(#santaGoldGrad)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M44 33 C50 37 56 37 59 34" stroke="#1b7c54" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="55" cy="39" r="2.5" fill="url(#santaGoldGrad)" stroke="#7a4c11" stroke-width="0.6"/>
+            <circle cx="59" cy="21.5" r="1.3" fill="#231208"/>
+            <circle cx="70.5" cy="25" r="2.1" fill="#321a0c"/>
           </g>
 
-          <!-- Sleigh Group -->
-          <g transform="translate(8, 22)">
-            <!-- Overflowing Gift Sack & Wrapped Presents -->
-            <ellipse cx="44" cy="48" rx="19" ry="18" transform="rotate(-14 44 48)" fill="url(#sackGrad)" stroke="#f6d58a" stroke-width="1"/>
-            <rect x="46" y="25" width="14" height="14" rx="2" transform="rotate(-18 53 32)" fill="#1d8f68" stroke="#ffe59e" stroke-width="1"/>
-            <path d="M51 25 L55 39" stroke="#ffe59e" stroke-width="1.6"/>
-            <rect x="29" y="28" width="12" height="11" rx="2" transform="rotate(12 35 33)" fill="#f4b942" stroke="#fff3ce" stroke-width="0.9"/>
+          <!-- Victorian Sleigh + Detailed Santa Group -->
+          <g class="sleigh-bob" transform="translate(8, 22)">
+            <!-- Overflowing Textured Burgundy Gift Sack + Candy Cane + Wrapped Gifts -->
+            <path d="M22 68 C16 48 26 28 46 27 C62 26 74 42 74 66 Z" fill="url(#santaSackGrad)" stroke="url(#santaGoldGrad)" stroke-width="1.2"/>
+            <path d="M34 32 C42 36 52 36 58 31" stroke="#f7d687" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <!-- Candy Cane peeking out -->
+            <path d="M38 30 L34 15 C32 9 25 10 24 16" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M37 28 L35 20 M34 16 C32 11 27 11 25 14" stroke="#e02c3d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <!-- Wrapped green & gold gifts -->
+            <rect x="48" y="18" width="18" height="17" rx="2.5" transform="rotate(-14 57 26)" fill="#167c57" stroke="#ffe59e" stroke-width="1.1"/>
+            <path d="M55 17 L59 35 M48 27 L66 23" stroke="#ffe59e" stroke-width="2"/>
+            <rect x="26" y="25" width="14" height="13" rx="2" transform="rotate(14 33 31)" fill="#f0b43b" stroke="#fff3ce" stroke-width="1"/>
+            <path d="M33 25 L33 38" stroke="#b91c2b" stroke-width="1.8"/>
 
-            <!-- Santa Claus -->
-            <!-- Torso -->
-            <path d="M74 62 Q78 40 94 40 Q106 41 108 62 Z" fill="#d9293b"/>
-            <path d="M76 54 L106 54" stroke="#22171b" stroke-width="4.2"/>
-            <rect x="89" y="51.2" width="6.5" height="5.6" rx="1" fill="#ffe184"/>
-            <!-- Raised arm holding / tossing gift envelope -->
-            <path d="M100 47 Q115 39 124 31" stroke="#d9293b" stroke-width="7.5" stroke-linecap="round"/>
-            <circle cx="126" cy="30" r="4" fill="#fff7ea"/>
-            <!-- Head & Beard -->
-            <circle cx="92" cy="33" r="8.2" fill="#ffd9bd"/>
-            <path d="M84 34 Q92 48 102 36 Q96 34 92 35 Q87 34 84 34 Z" fill="#fffaf2"/>
-            <circle cx="96.5" cy="31" r="1" fill="#2c170b"/>
-            <!-- Santa Hat -->
-            <path d="M83 28 Q89 12 72 19 Q82 22 86 28 Z" fill="#d9293b"/>
-            <path d="M82 28 Q92 25 101 29" stroke="#fffaf2" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="71" cy="19.5" r="3.4" fill="#fffaf2"/>
+            <!-- Santa Claus (detailed plush coat, fur trims, glasses, curly beard, raised hand holding mini card) -->
+            <g>
+              <!-- Fluttering velvet cape tail -->
+              <path class="santa-cloak-flutter" d="M88 46 C76 50 64 56 54 64 C66 64 78 62 88 58 Z" fill="#9f1626"/>
+              <!-- Torso & velvet coat -->
+              <path d="M84 74 C86 50 96 42 112 42 C125 42 132 52 132 74 Z" fill="url(#santaCoatGrad)"/>
+              <!-- Fur vertical trim & hem -->
+              <path d="M111 43 L111 72" stroke="url(#santaFurGrad)" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M85 72 Q108 75 131 72" stroke="url(#santaFurGrad)" stroke-width="5.2" stroke-linecap="round"/>
+              <!-- Black leather belt & beveled gold buckle -->
+              <path d="M86 60 Q109 62 131 60" stroke="#1e1518" stroke-width="5.6"/>
+              <rect x="106" y="55.5" width="10" height="9" rx="1.6" fill="#2b1e10" stroke="url(#santaGoldGrad)" stroke-width="2.2"/>
+              <path d="M108.5 60 L113.5 60" stroke="url(#santaGoldGrad)" stroke-width="1.5"/>
+              <!-- Raised arm with fluffy fur cuff & gloved hand holding glowing greeting card -->
+              <path d="M122 49 C136 44 146 37 154 27" stroke="url(#santaCoatGrad)" stroke-width="10" stroke-linecap="round"/>
+              <ellipse cx="151" cy="30" rx="5.5" ry="4.5" transform="rotate(-38 151 30)" fill="url(#santaFurGrad)"/>
+              <circle cx="156.5" cy="24" r="4.8" fill="#4f1218"/>
+              <!-- Tiny Glowing Crimson-Gold Card held in Santa's hand (disappears on toss!) -->
+              <g class="santa-held-card" transform="translate(158, 12) rotate(-18)">
+                <rect x="-7" y="-9" width="14" height="18" rx="2" fill="#b41c2c" stroke="#ffe59e" stroke-width="1.2"/>
+                <path d="M0 -4 L1.4 -1 L4.5 0 L1.4 1 L0 4 L-1.4 1 L-4.5 0 L-1.4 -1 Z" fill="#fff5cc"/>
+              </g>
+              <!-- Shoulders fluffy fur collar -->
+              <path d="M94 42 C104 49 120 48 126 42" stroke="url(#santaFurGrad)" stroke-width="7.2" stroke-linecap="round"/>
+              <!-- Head, rosy cheek, glasses, joyful eye -->
+              <circle cx="110" cy="31" r="10.2" fill="url(#santaSkinGrad)"/>
+              <circle cx="116.5" cy="31.5" r="2.6" fill="#f2928c" opacity="0.65"/>
+              <!-- Tiny round gold spectacles -->
+              <circle cx="114.5" cy="28" r="2.5" stroke="#e9bf5e" stroke-width="1.1" fill="rgba(255,255,255,0.22)"/>
+              <path d="M113.2 28 Q114.5 26.8 115.8 28" stroke="#2c170b" stroke-width="1" stroke-linecap="round"/>
+              <!-- Layered curly white beard & mustache -->
+              <path d="M99 33 C97 44 104 54 114 52 C123 51 126 42 122 33 C118 35 113 35 109 34 C105 34 101 33 99 33 Z" fill="url(#santaFurGrad)"/>
+              <path d="M106 34 C110 31 115 31 120 34 C117 36 112 36 106 34 Z" fill="#ffffff"/>
+              <!-- Classic drooping velvet Santa Hat + brim + pom-pom -->
+              <path d="M98 25 C101 10 116 4 106 10 C96 15 86 15 79 18 C85 20 93 22 98 25 Z" fill="url(#santaCoatGrad)"/>
+              <path d="M98 25 C105 12 117 14 121 25 Z" fill="url(#santaCoatGrad)"/>
+              <path d="M97 25 Q110 21 122 26" stroke="url(#santaFurGrad)" stroke-width="5.8" stroke-linecap="round"/>
+              <circle cx="77.5" cy="18.5" r="4.6" fill="url(#santaFurGrad)"/>
+            </g>
 
-            <!-- Sleigh Lantern Glow at Bow -->
-            <circle cx="136" cy="54" r="13" fill="url(#lanternGlow)"/>
-            <circle cx="136" cy="54" r="3.2" fill="#fff8d6" stroke="#c88d2c" stroke-width="1"/>
+            <!-- Hanging Bow Brass Lantern with warm glowing aura -->
+            <g class="lantern-sway">
+              <circle cx="176" cy="68" r="20" fill="url(#santaLanternHalo)"/>
+              <path d="M176 58 L176 62" stroke="#d8a23d" stroke-width="1.5"/>
+              <rect x="171.5" y="62" width="9" height="11" rx="2.5" fill="#fff4bd" stroke="#b97b1e" stroke-width="1.4"/>
+              <path d="M170 62 L182 62 M171 73 L181 73" stroke="#7d4f10" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
 
-            <!-- Ornate Crimson & Gold Sleigh Body -->
-            <path d="M18 52 Q26 42 40 50 L54 64 L108 64 Q122 64 134 50 Q140 60 128 76 Q116 86 90 86 L34 86 Q16 84 18 52 Z" fill="url(#sleighRed)" stroke="url(#sleighGold)" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M24 66 Q66 78 122 68" stroke="url(#sleighGold)" stroke-width="1.5" opacity="0.82"/>
+            <!-- Ornate Victorian Crimson & Gold Sleigh Body -->
+            <path d="M14 58 C22 44 38 42 52 54 L66 72 L134 72 C154 72 164 56 174 44 C180 54 176 74 162 90 C148 104 124 108 92 108 L36 108 C14 106 8 84 14 58 Z" fill="url(#santaHullGrad)" stroke="url(#santaGoldGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Baroque golden filigree scrollwork along sleigh panel -->
+            <path d="M24 72 C46 84 74 88 104 82 C126 78 148 70 162 56" stroke="url(#santaGoldGrad)" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            <path d="M36 92 C58 98 86 98 112 94 C132 90 146 82 156 72" stroke="url(#santaGoldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.78"/>
+            <path d="M62 84 C68 78 76 78 76 84 C76 89 68 90 66 86" stroke="#ffe7a4" stroke-width="1.4" fill="none" opacity="0.86"/>
+            <path d="M108 86 C114 80 122 80 122 86 C122 91 114 92 112 88" stroke="#ffe7a4" stroke-width="1.4" fill="none" opacity="0.86"/>
+            <circle cx="174" cy="44" r="3.4" fill="url(#santaGoldGrad)"/>
 
-            <!-- Curved Golden Runners & Struts -->
-            <path d="M40 86 L36 96 M102 86 L106 96" stroke="url(#sleighGold)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M10 95 Q16 99 30 98 L124 98 Q144 98 151 82 Q153 76 146 77" stroke="url(#sleighGold)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <!-- Ornate Struts & Dual-Layer Curled Golden Metal Runners -->
+            <path d="M46 108 L40 122 M96 108 L98 122 M140 102 L148 120" stroke="url(#santaGoldGrad)" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M10 120 C20 125 36 124 52 124 L152 124 C178 124 190 108 194 94 C196 86 186 82 182 88 C179 93 184 98 189 96" stroke="url(#santaGoldGrad)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+            <path d="M14 117 C24 121 40 120 56 120 L150 120 C172 120 183 108 188 96" stroke="#fff6d0" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.75"/>
           </g>
         </svg>
       </div>
 
-      <!-- Delivered 3D Velvet Envelope (tossed from Santa's hand -> lands with "请 xxx 签收") -->
+      <!-- Delivered Luxury 3D Bi-Fold Christmas Greeting Card (tossed from Santa's hand -> "请 xxx 签收") -->
       <div class="delivery-envelope-wrap" id="deliveryEnvelopeWrap">
-        <div class="delivery-envelope" id="deliveryEnvelope" role="button" tabindex="0" aria-label="点击开启圣诞信封">
-          <div class="env-outer-glow"></div>
-          <div class="env-back-body"></div>
-          <div class="env-inner-glow"></div>
+        <div class="delivery-envelope" id="deliveryEnvelope" role="button" tabindex="0" aria-label="点击翻开圣诞贺卡">
+          <div class="gcard-outer-glow"></div>
+          <div class="gcard-book">
+            <div class="gcard-paper-edge" aria-hidden="true"></div>
 
-          <!-- Inner Gilded Greeting Card that rises out on open -->
-          <div class="env-inner-card">
-            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <path d="M18 3 L20.4 13.8 L31 18 L20.4 22.2 L18 33 L15.6 22.2 L5 18 L15.6 13.8 Z" fill="#c88d2c"/>
-              <circle cx="18" cy="18" r="3" fill="#fff9e2"/>
-            </svg>
-            <div class="env-inner-card-en">Merry Christmas · 2026</div>
-            <div class="env-inner-card-zh">星河圣诞夜</div>
-          </div>
-
-          <!-- Front Crimson Velvet Envelope Pocket -->
-          <div class="env-front-pocket">
-            <svg viewBox="0 0 304 214" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="envLeftGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#9e1c2b"/>
-                  <stop offset="100%" stop-color="#640d17"/>
-                </linearGradient>
-                <linearGradient id="envRightGrad" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#961a28"/>
-                  <stop offset="100%" stop-color="#5a0b15"/>
-                </linearGradient>
-                <linearGradient id="envBottomGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-                  <stop offset="0%" stop-color="#b42434"/>
-                  <stop offset="55%" stop-color="#871522"/>
-                  <stop offset="100%" stop-color="#580a13"/>
-                </linearGradient>
-              </defs>
-              <polygon points="0,0 156,116 0,214" fill="url(#envLeftGrad)"/>
-              <polygon points="304,0 148,116 304,214" fill="url(#envRightGrad)"/>
-              <polygon points="0,214 152,102 304,214" fill="url(#envBottomGrad)"/>
-              <polyline points="0,214 152,102 304,214" fill="none" stroke="rgba(248,218,146,0.52)" stroke-width="1.5"/>
-              <rect x="0.75" y="0.75" width="302.5" height="212.5" rx="13.5" fill="none" stroke="rgba(248,218,146,0.62)" stroke-width="1.5"/>
-            </svg>
-          </div>
-
-          <div class="env-stamp" aria-hidden="true">
-            <div class="env-stamp-inner">❄</div>
-          </div>
-
-          <div class="env-recipient-plate">请 <span class="env-recipient-name" id="envelopeRecipientName">最特别的你</span> 签收</div>
-
-          <!-- 3D Hinged Top Flap -->
-          <div class="env-top-flap">
-            <div class="flap-face flap-front">
-              <svg viewBox="0 0 304 128" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Right Inside Page (Cream-ivory parchment + golden starry tree emblem) -->
+            <div class="gcard-inside-right">
+              <div class="gcard-spine-shadow" aria-hidden="true"></div>
+              <svg class="gcard-inner-ornament" width="44" height="54" viewBox="0 0 44 54" fill="none" aria-hidden="true">
                 <defs>
-                  <linearGradient id="flapOuterGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-                    <stop offset="0%" stop-color="#c93040"/>
-                    <stop offset="65%" stop-color="#961826"/>
-                    <stop offset="100%" stop-color="#6e0f1a"/>
+                  <linearGradient id="gcardInnerGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7da88"/>
+                    <stop offset="50%" stop-color="#d29630"/>
+                    <stop offset="100%" stop-color="#a36d19"/>
                   </linearGradient>
                 </defs>
-                <path d="M0,12 Q0,0 12,0 L292,0 Q304,0 304,12 L152,126 Z" fill="url(#flapOuterGrad)" stroke="rgba(248,218,146,0.72)" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M12,6 L292,6 L152,112 Z" fill="none" stroke="rgba(255,232,174,0.28)" stroke-width="1"/>
+                <path d="M22 2 L24 8.2 L30.2 10 L24 11.8 L22 18 L20 11.8 L13.8 10 L20 8.2 Z" fill="url(#gcardInnerGold)"/>
+                <path d="M22 16 L32 28 L25.5 28 L35 39 L26.5 39 L37 49 L7 49 L17.5 39 L9 39 L18.5 28 L12 28 Z" fill="url(#gcardInnerGold)" opacity="0.22" stroke="url(#gcardInnerGold)" stroke-width="1.4" stroke-linejoin="round"/>
+                <circle cx="22" cy="10" r="1.8" fill="#fffdf2"/>
+                <circle cx="22" cy="29" r="1.5" fill="#d29630"/>
+                <circle cx="17" cy="41" r="1.4" fill="#d29630"/>
+                <circle cx="27" cy="39" r="1.4" fill="#d29630"/>
+                <rect x="19.5" y="49" width="5" height="4" rx="0.8" fill="#b47a22"/>
               </svg>
+              <div class="gcard-inner-eyebrow" id="cardInnerEyebrow">MERRY CHRISTMAS · 2026</div>
+              <div class="gcard-inner-title" id="cardInnerTitle">星河圣诞夜</div>
+              <div class="gcard-inner-divider" aria-hidden="true"></div>
+              <div class="gcard-inner-note">万千星辰 · 为你成树</div>
             </div>
-            <div class="flap-face flap-back">
-              <svg viewBox="0 0 304 128" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="flapInnerGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-                    <stop offset="0%" stop-color="#f2d694"/>
-                    <stop offset="100%" stop-color="#c59138"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0,12 Q0,0 12,0 L292,0 Q304,0 304,12 L152,126 Z" fill="url(#flapInnerGrad)" stroke="rgba(255,244,210,0.75)" stroke-width="1.4" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
 
-          <button class="wax-seal-trigger" id="waxSealBtn" type="button" aria-label="开启圣诞信封">
-            <span class="wax-halo"></span>
-            <span class="wax-halo h2"></span>
-            <span class="wax-disc">
-              <span class="wax-inner-ring">
-                <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <div class="gcard-portal-glow" aria-hidden="true"></div>
+
+            <!-- Hinged Front Cover Leaf (Front Cover + Left Inside Page) -->
+            <div class="gcard-front-leaf">
+              <div class="gcard-face gcard-front-face">
+                <svg class="gcard-front-svg" viewBox="0 0 246 332" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
-                    <linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#fff8d8"/>
-                      <stop offset="50%" stop-color="#f5ce74"/>
-                      <stop offset="100%" stop-color="#c48a28"/>
+                    <linearGradient id="gcardFoilGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fff6cf"/>
+                      <stop offset="48%" stop-color="#f2c762"/>
+                      <stop offset="100%" stop-color="#ba8022"/>
                     </linearGradient>
                   </defs>
-                  <path d="M18 3 L20.4 13.8 L31 18 L20.4 22.2 L18 33 L15.6 22.2 L5 18 L15.6 13.8 Z" fill="url(#sealGold)"/>
-                  <path d="M18 9 L19.6 15.6 L26 18 L19.6 20.4 L18 27 L16.4 20.4 L10 18 L16.4 15.6 Z" fill="#fffdf2" opacity="0.82"/>
-                  <path d="M11 11 L16.5 16.5 M25 11 L19.5 16.5 M11 25 L16.5 19.5 M25 25 L19.5 19.5" stroke="#ffe7a6" stroke-width="1.3" stroke-linecap="round"/>
-                  <circle cx="18" cy="18" r="2.2" fill="#ffffff"/>
+                  <!-- Outer & inner embossed gold arch filigree borders -->
+                  <rect x="10" y="10" width="226" height="312" rx="8" stroke="url(#gcardFoilGrad)" stroke-width="1.4" opacity="0.82"/>
+                  <path d="M22 308 L22 92 C22 44 68 22 123 22 C178 22 224 44 224 92 L224 308 Z" stroke="url(#gcardFoilGrad)" stroke-width="1.15" opacity="0.7"/>
+                  <!-- Delicate corner filigree flourishes -->
+                  <path d="M16 26 Q24 26 24 18 M230 26 Q222 26 222 18 M16 306 Q24 306 24 314 M230 306 Q222 306 222 314" stroke="url(#gcardFoilGrad)" stroke-width="1.2" opacity="0.75"/>
+                  <!-- Holly & pine botanical topper inside arch -->
+                  <g transform="translate(123, 52)">
+                    <path d="M-28 4 Q-16 -8 0 0 Q-12 8 -28 4 Z" fill="#1e724e" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
+                    <path d="M28 4 Q16 -8 0 0 Q12 8 28 4 Z" fill="#1e724e" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
+                    <path d="M-18 12 Q-8 2 0 4 Q-6 14 -18 12 Z" fill="#165d3f" stroke="url(#gcardFoilGrad)" stroke-width="0.7"/>
+                    <path d="M18 12 Q8 2 0 4 Q6 14 18 12 Z" fill="#165d3f" stroke="url(#gcardFoilGrad)" stroke-width="0.7"/>
+                    <circle cx="-4" cy="2" r="3" fill="#e5394d" stroke="#ffd894" stroke-width="0.7"/>
+                    <circle cx="4" cy="2" r="3" fill="#d9293f" stroke="#ffd894" stroke-width="0.7"/>
+                    <circle cx="0" cy="-2.5" r="3.2" fill="#f04658" stroke="#ffe4ac" stroke-width="0.7"/>
+                  </g>
+                  <!-- Central Foil-Stamped Starry Christmas Tree Medallion -->
+                  <g transform="translate(123, 152)">
+                    <circle cx="0" cy="0" r="62" stroke="url(#gcardFoilGrad)" stroke-width="1" stroke-dasharray="3 4" opacity="0.58"/>
+                    <circle cx="0" cy="0" r="54" stroke="url(#gcardFoilGrad)" stroke-width="0.8" opacity="0.45"/>
+                    <!-- Star topper -->
+                    <path d="M0 -46 L2.6 -37.6 L11 -35 L2.6 -32.4 L0 -24 L-2.6 -32.4 L-11 -35 L-2.6 -37.6 Z" fill="url(#gcardFoilGrad)"/>
+                    <circle cx="0" cy="-35" r="2.2" fill="#fffdf2"/>
+                    <!-- Stylized elegant gold tree tiers -->
+                    <path d="M0 -24 C10 -12 18 -6 22 -2 C12 -2 6 -1 0 -1 C-6 -1 -12 -2 -22 -2 C-18 -6 -10 -12 0 -24 Z" fill="url(#gcardFoilGrad)" opacity="0.92"/>
+                    <path d="M0 -10 C14 4 24 12 31 18 C18 18 8 19 0 19 C-8 19 -18 18 -31 18 C-24 12 -14 4 0 -10 Z" fill="url(#gcardFoilGrad)" opacity="0.94"/>
+                    <path d="M0 8 C18 24 30 32 40 39 C24 39 11 40 0 40 C-11 40 -24 39 -40 39 C-30 32 -18 24 0 8 Z" fill="url(#gcardFoilGrad)" opacity="0.96"/>
+                    <rect x="-5.5" y="40" width="11" height="10" rx="1.5" fill="url(#gcardFoilGrad)" opacity="0.85"/>
+                    <!-- Little twinkling diamond glints on tree -->
+                    <circle cx="-11" cy="11" r="2.1" fill="#fffdf2"/>
+                    <circle cx="14" cy="28" r="2.2" fill="#fffdf2"/>
+                    <circle cx="-18" cy="31" r="1.8" fill="#fff6cf"/>
+                    <circle cx="8" cy="8" r="1.6" fill="#fff6cf"/>
+                  </g>
+                  <!-- Delicate cover typography -->
+                  <text x="123" y="232" text-anchor="middle" fill="#fce4a6" font-size="10" letter-spacing="3.6" font-family="Georgia, serif">MERRY CHRISTMAS</text>
+                  <line x1="68" y1="242" x2="178" y2="242" stroke="url(#gcardFoilGrad)" stroke-width="0.8" opacity="0.7"/>
+                  <text x="123" y="260" text-anchor="middle" fill="#fff5df" font-size="15" font-weight="700" letter-spacing="4">星河圣诞夜</text>
+                  <!-- Tiny golden snow stars scattered inside cover -->
+                  <circle cx="52" cy="112" r="1.4" fill="#ffe9ad" opacity="0.85"/>
+                  <circle cx="196" cy="108" r="1.3" fill="#ffe9ad" opacity="0.8"/>
+                  <circle cx="46" cy="188" r="1.1" fill="#fff6d4" opacity="0.75"/>
+                  <circle cx="200" cy="196" r="1.5" fill="#ffe9ad" opacity="0.82"/>
+                  <circle cx="64" cy="216" r="1" fill="#fff6d4" opacity="0.7"/>
+                  <circle cx="182" cy="214" r="1.1" fill="#ffe9ad" opacity="0.72"/>
                 </svg>
+                <div class="gcard-fold-sheen" aria-hidden="true"></div>
+                <div class="env-recipient-plate">请 <span class="env-recipient-name" id="envelopeRecipientName">最特别的你</span> 签收</div>
+              </div>
+
+              <!-- Left Inside Page (revealed as front cover flips open!) -->
+              <div class="gcard-face gcard-front-inner" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 4 L32 60 M4 32 L60 32 M12.2 12.2 L51.8 51.8 M51.8 12.2 L12.2 51.8" stroke="#c89232" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+                  <path d="M27 12 L32 17 L37 12 M27 52 L32 47 L37 52 M12 27 L17 32 L12 37 M52 27 L47 32 L52 37" stroke="#c89232" stroke-width="1.2" stroke-linecap="round" opacity="0.78"/>
+                  <circle cx="32" cy="32" r="5" fill="#f5d583" stroke="#b97d22" stroke-width="1.2"/>
+                </svg>
+                <div class="gcard-inner-divider"></div>
+                <div class="gcard-left-script">A Starry Wish<br>Just For You</div>
+              </div>
+            </div>
+
+            <!-- Right-edge Champagne Gold Silk Ribbon Clasp -->
+            <div class="gcard-clasp-ribbon" aria-hidden="true"></div>
+
+            <!-- Wax Seal Button on Right Edge Clasp -->
+            <button class="wax-seal-trigger" id="waxSealBtn" type="button" aria-label="开启圣诞贺卡">
+              <span class="wax-halo"></span>
+              <span class="wax-halo h2"></span>
+              <span class="wax-disc">
+                <span class="wax-inner-ring">
+                  <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="gcardSealGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff8d8"/>
+                        <stop offset="50%" stop-color="#f5ce74"/>
+                        <stop offset="100%" stop-color="#c48a28"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M18 3 L20.4 13.8 L31 18 L20.4 22.2 L18 33 L15.6 22.2 L5 18 L15.6 13.8 Z" fill="url(#gcardSealGold)"/>
+                    <path d="M18 9 L19.6 15.6 L26 18 L19.6 20.4 L18 27 L16.4 20.4 L10 18 L16.4 15.6 Z" fill="#fffdf2" opacity="0.82"/>
+                    <path d="M11 11 L16.5 16.5 M25 11 L19.5 16.5 M11 25 L16.5 19.5 M25 25 L19.5 19.5" stroke="#ffe7a6" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="18" cy="18" r="2.2" fill="#ffffff"/>
+                  </svg>
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -3286,7 +3491,8 @@
     sleighTrail.length = 0;
 
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-unseal", "phase-extract", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
+    santaSleigh.classList.remove("card-tossed");
     deliveryEnvelopeWrap.style.opacity = "0";
     santaSleigh.style.opacity = "0";
 
@@ -3300,66 +3506,68 @@
       const w = coverCanvas._w || envelopeStage.clientWidth || 375;
       const h = coverCanvas._h || envelopeStage.clientHeight || 740;
 
-      // Phase A (0..1750ms): Curved swooping flight from far upper-left across the moon to close center
-      const p0x = w * 0.06, p0y = h * 0.20;
-      const p1x = w * 0.36, p1y = h * 0.10;
-      const p2x = w * 0.76, p2y = h * 0.25;
-      const p3x = w * 0.54, p3y = h * 0.36;
+      // Phase A (0..3000ms): Graceful curved swooping flight from far upper-left past moon to close foreground center
+      const p0x = w * 0.04, p0y = h * 0.17;
+      const p1x = w * 0.34, p1y = h * 0.08;
+      const p2x = w * 0.82, p2y = h * 0.24;
+      const p3x = w * 0.50, p3y = h * 0.34;
 
-      let sx = p3x, sy = p3y, sScale = 1.05, sRot = 0, sOpacity = 1;
-      if (elapsed <= 1750) {
-        const rawT = elapsed / 1750;
-        const t = rawT * rawT * (3 - 2 * rawT);
+      let sx = p3x, sy = p3y, sScale = 1.06, sRot = 0, sOpacity = 1;
+      if (elapsed <= 3000) {
+        const rawT = elapsed / 3000;
+        const t = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
         sx = cubicBezier(p0x, p1x, p2x, p3x, t);
         sy = cubicBezier(p0y, p1y, p2y, p3y, t);
         const dx = cubicBezierDeriv(p0x, p1x, p2x, p3x, t);
         const dy = cubicBezierDeriv(p0y, p1y, p2y, p3y, t);
-        sRot = Math.max(-14, Math.min(14, Math.atan2(dy, dx) * (180 / Math.PI) * 0.45));
-        sScale = 0.14 + 0.91 * Math.pow(t, 0.85);
-        sOpacity = Math.min(1, rawT / 0.12);
-        emitSleighSpark(sx - 68 * sScale, sy + 12 * sScale, 2, false);
+        sRot = Math.max(-12, Math.min(12, Math.atan2(dy, dx) * (180 / Math.PI) * 0.38));
+        sScale = 0.14 + 0.92 * Math.pow(t, 0.82);
+        sOpacity = Math.min(1, rawT / 0.10);
+        emitSleighSpark(sx - 88 * sScale, sy + 20 * sScale, 2, false);
       } else {
-        // Phase B (1750..2550ms): Sleigh glides up-right off screen after tossing envelope
-        const rawOut = Math.min(1, (elapsed - 1750) / 800);
+        // Phase B (3000..4550ms): Sleigh climbs gracefully toward upper-right starry sky
+        const rawOut = Math.min(1, (elapsed - 3000) / 1550);
         const tOut = rawOut * (2 - rawOut);
-        sx = p3x + (w * 1.24 - p3x) * tOut;
-        sy = p3y + (h * 0.20 - p3y) * tOut - Math.sin(rawOut * Math.PI) * 18;
-        sRot = -8 - 6 * rawOut;
-        sScale = 1.05 - 0.40 * rawOut;
-        sOpacity = Math.max(0, 1 - Math.max(0, (rawOut - 0.55) / 0.45));
-        if (sOpacity > 0.08) emitSleighSpark(sx - 64 * sScale, sy + 10 * sScale, 2, false);
+        sx = p3x + (w * 1.28 - p3x) * tOut;
+        sy = p3y + (h * 0.16 - p3y) * tOut - Math.sin(rawOut * Math.PI) * 20;
+        sRot = -7 - 6 * rawOut;
+        sScale = 1.06 - 0.38 * rawOut;
+        sOpacity = Math.max(0, 1 - Math.max(0, (rawOut - 0.52) / 0.48));
+        if (sOpacity > 0.08) emitSleighSpark(sx - 82 * sScale, sy + 18 * sScale, 2, false);
       }
 
       santaSleigh.style.opacity = sOpacity.toFixed(3);
       santaSleigh.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) translate(-50%, -50%) scale(${sScale.toFixed(3)}) rotate(${sRot.toFixed(1)}deg)`;
 
-      // Envelope toss arc (1650..2550ms): launches from Santa's hand -> lands smoothly centered
-      if (elapsed >= 1650) {
-        const launchX = p3x - 24;
-        const launchY = p3y - 12;
+      // Greeting card toss arc (2850..4300ms, 1.45s): launches cleanly from Santa's gloved hand -> settles centered
+      if (elapsed >= 2850) {
+        const launchX = p3x - 20;
+        const launchY = p3y - 14;
         const endX = w * 0.50;
         const endY = h * 0.58;
         if (!tossTriggered) {
           tossTriggered = true;
-          emitSleighSpark(launchX, launchY, 24, true);
+          santaSleigh.classList.add("card-tossed");
+          emitSleighSpark(launchX, launchY, 28, true);
         }
-        const rawE = Math.min(1, (elapsed - 1650) / 900);
+        const rawE = Math.min(1, (elapsed - 2850) / 1450);
         const easeOut = 1 - Math.pow(1 - rawE, 3);
         const ex = launchX + (endX - launchX) * easeOut;
         const arcLift = Math.sin(rawE * Math.PI) * (h * 0.095);
-        const ey = launchY + (endY - launchY) * easeOut - arcLift;
-        const eScale = 0.18 + 0.82 * easeOut;
+        const settleBounce = rawE > 0.82 ? Math.sin(((rawE - 0.82) / 0.18) * Math.PI) * 6 : 0;
+        const ey = launchY + (endY - launchY) * easeOut - arcLift - settleBounce;
+        const eScale = 0.16 + 0.84 * easeOut;
         const eRot = rawE < 0.78
-          ? (-26 + (rawE / 0.78) * 31)
-          : (5 * (1 - (rawE - 0.78) / 0.22));
-        deliveryEnvelopeWrap.style.opacity = Math.min(1, rawE / 0.14).toFixed(3);
+          ? (-22 + (rawE / 0.78) * 25)
+          : (3 * (1 - (rawE - 0.78) / 0.22));
+        deliveryEnvelopeWrap.style.opacity = Math.min(1, rawE / 0.12).toFixed(3);
         deliveryEnvelopeWrap.style.transform = `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px) translate(-50%, -50%) scale(${eScale.toFixed(3)}) rotate(${eRot.toFixed(1)}deg)`;
       }
 
-      if (elapsed >= 2550) {
+      if (elapsed >= 4550) {
         if (!landBurstTriggered) {
           landBurstTriggered = true;
-          emitSleighSpark(w * 0.50, h * 0.58, 22, true);
+          emitSleighSpark(w * 0.50, h * 0.58, 24, true);
         }
         settleEnvelopeReady();
         return;
@@ -3409,7 +3617,7 @@
     clearTimeout(openTimer3);
 
     // Phase 1 (0ms): Synchronously unlock & start Merry Christmas BGM from 0:00 (iOS Safari safe)
-    // + break wax seal + 3D top flap swings open revealing gilded lining
+    // + break wax seal clasp + ribbon slides away + card lifts gently
     playSfx("unseal");
     startMerryChristmasAudio(true);
     spawnSealSparks();
@@ -3417,32 +3625,33 @@
     deliveryEnvelopeWrap.classList.add("opening");
     deliveryEnvelope.classList.add("phase-unseal");
 
-    // Phase 2 (340ms): Golden inner card rises out with warm starlight beam while 3D starry cyclone starts behind!
+    // Phase 2 (320ms): Front cover hinges open 3D left (-156deg) revealing both parchment inner pages
+    // + golden starlight portal rises while 3D starry cyclone starts behind!
     openTimer1 = setTimeout(() => {
       if (currentStage !== "opening") return;
-      deliveryEnvelope.classList.add("phase-extract");
+      deliveryEnvelope.classList.add("phase-open-cover");
       starWorld.classList.add("active");
       resizeGL();
       setTreeTheme((state.extras && state.extras.defaultTheme) || "classic", true);
       startGLRenderLoop();
       triggerTornadoChoreography();
-    }, 340);
+    }, 320);
 
-    // Phase 3 (780ms): Card blooms into golden light portal & envelope fades away smoothly
+    // Phase 3 (1320ms): Plunge smoothly through the glowing open card pages into the starry night sky
     openTimer2 = setTimeout(() => {
       if (currentStage !== "opening") return;
       envelopeStage.classList.add("opening-backdrop");
       deliveryEnvelope.classList.add("phase-bloom");
-    }, 780);
+    }, 1320);
 
-    // Phase 4 (1420ms): Complete handoff — fully immersed in the 3D starry Christmas tree
+    // Phase 4 (2120ms): Complete handoff — fully immersed in the 3D starry Christmas tree
     openTimer3 = setTimeout(() => {
       if (currentStage !== "opening") return;
       currentStage = "tree";
       envelopeStage.classList.add("hidden-stage");
       coverActive = false;
       stopCoverFxLoop();
-    }, 1420);
+    }, 2120);
   }
 
   function resetToCover() {
@@ -3466,7 +3675,8 @@
     document.getElementById("cinemaCaption").classList.remove("visible");
     envelopeStage.classList.remove("hidden-stage", "opening-backdrop");
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-unseal", "phase-extract", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
+    santaSleigh.classList.remove("card-tossed");
     initCoverFx();
     startCoverFxLoop();
     startSantaDeliveryAnimation();
@@ -3861,7 +4071,7 @@
             col = mix(vec3(1.0, 0.99, 0.90), spineCol, smoothstep(0.08, 0.68, age));
             size = aSize * (1.35 * pow(max(0.0001, 1.0 - age), 0.95) + 0.22);
             alpha = tailWindow * fadeIn * inBounds * life * 0.92;
-            vMode = (age < 0.42) ? 2.0 : 0.0;
+            vMode = (age < 0.22) ? 2.0 : ((age < 0.58 && aSize > 4.2) ? 1.0 : 0.0);
           } else if (aAux.x < 2.5) {
             float flowRate = aProg;
             float age = fract(aAux.y + uTime * flowRate);
@@ -3883,7 +4093,7 @@
             col = mix(vec3(1.0, 0.96, 0.80), plumeCol, smoothstep(0.10, 0.65, age));
             size = aSize * (1.28 * pow(max(0.0001, 1.0 - age), 0.90) + 0.20) * (0.85 + 0.18 * twinkle);
             alpha = tailWindow * fadeIn * inBounds * life * 0.78;
-            vMode = (age < 0.28) ? 2.0 : 0.0;
+            vMode = (age < 0.30 && aSize > 3.6) ? 1.0 : 0.0;
           } else {
             float driftRate = aProg;
             float age = fract(aAux.y + uTime * driftRate);
@@ -3905,7 +4115,7 @@
             col = mix(vec3(1.0, 0.99, 0.90), spCol, smoothstep(0.08, 0.55, age));
             size = aSize * (1.10 - 0.58 * age) * (0.72 + 0.34 * twinkle);
             alpha = tailWindow * fadeIn * inBounds * sparkLife * (0.78 + 0.22 * twinkle);
-            vMode = (age < 0.35 && aSize > 2.3) ? 1.0 : 0.0;
+            vMode = (age < 0.45 && aSize > 2.2) ? 1.0 : 0.0;
           }
         }
         // ROLE 4: Summit Starburst Firework Cascade
@@ -4021,7 +4231,7 @@
         float depthFade = (aRole < 1.5) ? clamp(1.38 - (camDepth - 5.5) * 0.13, 0.44, 1.0) : 1.0;
 
         float distScale = 24.0 / max(1.2, camDepth);
-        gl_PointSize = clamp(size * distScale * uPixelRatio, 1.8, max(2.0, uMaxPointSize));
+        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.2, max(2.2, uMaxPointSize));
 
         vColor = col;
         vAlpha = alpha * depthFade;
@@ -4056,24 +4266,37 @@
           vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
           gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else if (vMode > 1.5) {
-          float core = exp(-d * d * 7.2) * 0.88;
-          float outer = pow(max(0.0001, 1.0 - d), 2.5) * 0.48;
-          gl_FragColor = vec4(vColor * (0.95 + core * 0.3), clamp((core + outer) * vAlpha, 0.0, 1.0));
-        } else if (vMode > 0.5) {
-          float core = exp(-d * d * 24.0);
-          float innerGlow = exp(-d * d * 6.0) * 0.52;
+          float core = smoothstep(0.36, 0.06, d) * 0.85 + exp(-d * d * 20.0) * 0.82;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float rayH = exp(-ay * 24.0) * exp(-ax * 2.8);
-          float rayV = exp(-ax * 24.0) * exp(-ay * 2.8);
+          float softCross = (exp(-ay * 15.0) * exp(-ax * 3.4) + exp(-ax * 15.0) * exp(-ay * 3.4)) * 0.45;
+          float halo = exp(-d * d * 7.8) * 0.34 * smoothstep(1.0, 0.60, d);
+          float intensity = min(1.45, core + softCross + halo);
+          vec3 cometCol = mix(vColor * 1.05, vec3(1.0, 0.99, 0.94), clamp(core * 0.48, 0.0, 1.0));
+          gl_FragColor = vec4(cometCol, clamp(intensity * vAlpha, 0.0, 1.0));
+        } else if (vMode > 0.5) {
+          float core = smoothstep(0.28, 0.05, d) * 1.05 + exp(-d * d * 36.0) * 0.95;
+          float tightHalo = exp(-d * d * 12.5) * 0.28;
+          float ax = abs(uv.x) * 2.0;
+          float ay = abs(uv.y) * 2.0;
+          float rayH = exp(-ay * 30.0) * exp(-ax * 2.35);
+          float rayV = exp(-ax * 30.0) * exp(-ay * 2.35);
+          float d1 = abs(uv.x + uv.y) * 1.4142;
+          float d2 = abs(uv.x - uv.y) * 1.4142;
+          float diag = (exp(-d1 * 34.0) + exp(-d2 * 34.0)) * exp(-d * 4.5) * 0.36;
           float edgeSoft = smoothstep(1.0, 0.78, d);
-          float intensity = min(1.5, core * 1.45 + innerGlow + (rayH + rayV) * 0.92) * edgeSoft;
-          gl_FragColor = vec4(vColor * (0.95 + core * 0.42), clamp(intensity * vAlpha, 0.0, 1.0));
+          float intensity = min(1.55, core + tightHalo + (rayH + rayV) * 0.95 + diag) * edgeSoft;
+          vec3 sparkCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.55, 0.0, 1.0));
+          gl_FragColor = vec4(sparkCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else {
-          float core = exp(-d * d * 7.5);
-          float halo = exp(-d * d * 2.4) * 0.46;
-          float intensity = core + halo;
-          gl_FragColor = vec4(vColor * (0.94 + core * 0.42), clamp(intensity * vAlpha, 0.0, 1.0));
+          float core = smoothstep(0.34, 0.06, d) * 0.92 + exp(-d * d * 28.0) * 0.82;
+          float ax = abs(uv.x) * 2.0;
+          float ay = abs(uv.y) * 2.0;
+          float crossStar = (exp(-ay * 18.0) * exp(-ax * 3.8) + exp(-ax * 18.0) * exp(-ay * 3.8)) * 0.58;
+          float rim = exp(-d * d * 11.5) * 0.24 * smoothstep(1.0, 0.58, d);
+          float intensity = min(1.38, core + crossStar + rim);
+          vec3 starCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.50, 0.0, 1.0));
+          gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         }
       }
     `;
@@ -6375,6 +6598,10 @@
     document.getElementById("coverTitle").textContent = state.title || "星河圣诞夜";
     const envRecEl = document.getElementById("envelopeRecipientName");
     if (envRecEl) envRecEl.textContent = recName;
+    const cardInnerEyebrowEl = document.getElementById("cardInnerEyebrow");
+    if (cardInnerEyebrowEl) cardInnerEyebrowEl.textContent = state.eyebrow || "MERRY CHRISTMAS · 2026";
+    const cardInnerTitleEl = document.getElementById("cardInnerTitle");
+    if (cardInnerTitleEl) cardInnerTitleEl.textContent = state.title || "星河圣诞夜";
     document.getElementById("worldHeadline").textContent = state.headline || "万千星辰 · 为你成树";
     document.title = `致${recName} · ${state.title || "星河圣诞夜"}`;
     rebuildOrnamentPins();
@@ -7329,11 +7556,11 @@
       const es = cloned.querySelector("#envelopeStage");
       if (es) es.classList.remove("hidden-stage", "opening-backdrop");
       const ss = cloned.querySelector("#santaSleigh");
-      if (ss) { ss.style.opacity = "0"; ss.style.transform = ""; }
+      if (ss) { ss.classList.remove("card-tossed"); ss.style.opacity = "0"; ss.style.transform = ""; }
       const dew = cloned.querySelector("#deliveryEnvelopeWrap");
       if (dew) { dew.classList.remove("delivered", "opening"); dew.style.opacity = "0"; dew.style.transform = ""; }
       const de = cloned.querySelector("#deliveryEnvelope");
-      if (de) de.classList.remove("phase-unseal", "phase-extract", "phase-bloom");
+      if (de) de.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
       const sw = cloned.querySelector("#starWorld");
       if (sw) { sw.classList.remove("active", "theme-aurora", "theme-rose", "theme-champagne"); }
       const op = cloned.querySelector("#ornamentPins");
