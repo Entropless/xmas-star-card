@@ -445,13 +445,13 @@
     transform: scale(0.35);
   }
 
-  /* Delivered Luxury Top-Fold (上下翻折) Warm Illustrated Christmas Greeting Card */
+  /* Delivered Luxury Top-Fold (上下翻折) Midnight Starry Christmas Greeting Card */
   .delivery-envelope-wrap {
     position: absolute;
     left: 0;
     top: 0;
     z-index: 18;
-    width: min(304px, 82vw);
+    width: min(300px, 82vw);
     opacity: 0;
     pointer-events: none;
     will-change: transform, opacity;
@@ -473,7 +473,7 @@
   .delivery-envelope {
     position: relative;
     width: 100%;
-    aspect-ratio: 1.32 / 1;
+    aspect-ratio: 1.18 / 1;
     perspective: 1500px;
     cursor: pointer;
     user-select: none;
@@ -644,13 +644,13 @@
   }
   .gcard-front-face {
     transform: translateZ(1.5px);
-    background:
-      radial-gradient(ellipse 88% 72% at 50% 38%, rgba(255, 253, 246, 0.98) 0%, rgba(248, 238, 218, 0.96) 62%, rgba(235, 218, 186, 0.98) 100%);
-    border: 1.5px solid #d7a84e;
+    background: radial-gradient(ellipse 85% 75% at 50% 42%, #132c58 0%, #091732 58%, #040b1c 100%);
+    border: 1.5px solid rgba(246, 214, 138, 0.78);
     box-shadow:
-      inset 0 4px 12px rgba(124, 84, 34, 0.16),
-      inset 0 0 0 5px rgba(255, 253, 248, 0.72),
-      0 16px 40px rgba(0, 0, 0, 0.56);
+      inset 0 4px 16px rgba(2, 6, 18, 0.55),
+      inset 0 0 0 1px rgba(255, 236, 184, 0.22),
+      0 18px 44px rgba(0, 0, 0, 0.64),
+      0 0 32px rgba(246, 206, 114, 0.14);
   }
   .gcard-front-svg {
     position: absolute;
@@ -665,9 +665,9 @@
     left: -130%;
     width: 68%;
     height: 130%;
-    background: linear-gradient(108deg, transparent, rgba(255, 246, 216, 0.34), transparent);
+    background: linear-gradient(108deg, transparent, rgba(255, 244, 206, 0.18), transparent);
     transform: skewX(-12deg);
-    animation: gcardSheen 4.4s ease-in-out infinite;
+    animation: gcardSheen 4.6s ease-in-out infinite;
     pointer-events: none;
   }
   @keyframes gcardSheen {
@@ -700,134 +700,65 @@
     letter-spacing: 0.04em;
   }
 
-  /* Embedded Handwritten Recipient Text inside Front Cover Paper (NO pill/button box!) */
+  /* Centered Embedded Recipient Text inside Bottom Border (zero overflow!) */
   .gcard-cover-recipient {
     position: absolute;
-    left: 48%;
-    right: 6%;
-    bottom: 28px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
     z-index: 8;
-    text-align: center;
-    white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
     pointer-events: none;
   }
   .gcard-to-prefix,
   .gcard-to-suffix {
-    font-size: 11.5px;
-    color: #7a4b24;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    vertical-align: baseline;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: rgba(246, 224, 174, 0.88);
+    letter-spacing: 0.1em;
+    font-weight: 500;
   }
   .gcard-to-name {
     font-family: "MuyaoPleased", "STKaiti", "Kaiti SC", "PingFang SC", serif;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 700;
-    color: #a61c2b;
-    padding: 0 5px 1px;
-    margin: 0 2px;
-    border-bottom: 1px dashed rgba(188, 134, 48, 0.78);
-    display: inline-block;
-    max-width: 118px;
+    color: #ffe8a6;
+    text-shadow: 0 0 12px rgba(255, 214, 112, 0.45);
+    padding: 0 6px 1px;
+    border-bottom: 1px dashed rgba(246, 212, 134, 0.62);
+    min-width: 0;
+    max-width: 64%;
     overflow: hidden;
     text-overflow: ellipsis;
-    vertical-align: baseline;
     white-space: nowrap;
   }
 
-  /* Woven burgundy-crimson & gold-edged ribbon clasp tab at bottom opening edge */
-  .gcard-clasp-ribbon {
+  /* Subtle Integrated Corner Flip-Cue (no external misaligned button!) */
+  .gcard-flip-cue {
     position: absolute;
-    left: 50%;
-    bottom: -7px;
-    width: 28px;
-    height: 42px;
-    transform: translateX(-50%);
-    border-radius: 6px 6px 3px 3px;
-    background: linear-gradient(90deg, #7c101d 0%, #c82838 22%, #e8c36c 26%, #c82838 30%, #a41826 50%, #c82838 70%, #e8c36c 74%, #c82838 78%, #7c101d 100%);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 240, 200, 0.42);
-    z-index: 8;
-    pointer-events: none;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  }
-  .delivery-envelope.phase-unseal .gcard-clasp-ribbon {
-    transform: translate(-50%, 28px) scaleY(0.38);
-    opacity: 0;
-  }
-
-  /* Organic Melted-Wax Seal Trigger centered on Bottom Edge Clasp */
-  .wax-seal-trigger {
-    position: absolute;
-    left: 50%;
-    bottom: -25px;
-    transform: translateX(-50%);
-    z-index: 10;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+    right: 14px;
+    bottom: 14px;
+    width: 22px;
+    height: 22px;
     display: grid;
     place-items: center;
-    padding: 0;
-    transition: transform 0.14s ease-out, opacity 0.12s ease-out;
-  }
-  .wax-halo {
-    position: absolute;
-    inset: -7px;
-    border-radius: 50%;
-    border: 1.4px solid rgba(252, 222, 146, 0.56);
-    animation: waxRipple 2.4s ease-out infinite;
+    color: rgba(255, 230, 162, 0.82);
     pointer-events: none;
+    z-index: 9;
+    animation: flipCueFloat 2.1s ease-in-out infinite;
+    transition: opacity 0.25s ease;
   }
-  .wax-halo.h2 { animation-delay: 1.2s; }
-  @keyframes waxRipple { 0% { transform: scale(0.84); opacity: 0.85; } 100% { transform: scale(1.42); opacity: 0; } }
-  .wax-stamp-svg {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    display: block;
-    overflow: visible;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
+  @keyframes flipCueFloat {
+    0%, 100% { transform: translateY(0); opacity: 0.55; }
+    50% { transform: translateY(-4px); opacity: 1; }
   }
-  .wax-crack-lines {
-    opacity: 0;
-    transition: opacity 0.08s ease;
-  }
-  @keyframes waxCrackShake {
-    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-    20%  { transform: translate(-2.5px, 1px) rotate(-4deg) scale(1.06); }
-    45%  { transform: translate(2.5px, -1.5px) rotate(4deg) scale(1.06); }
-    70%  { transform: translate(-2px, 1.5px) rotate(-3deg) scale(1.05); }
-    100% { transform: translate(1px, -1px) rotate(2deg) scale(1.06); }
-  }
-  .delivery-envelope.phase-crack .wax-crack-lines {
-    opacity: 1;
-  }
-  .delivery-envelope.phase-crack .wax-stamp-svg {
-    animation: waxCrackShake 0.16s linear both;
-  }
-  .delivery-envelope.phase-crack .wax-halo,
-  .delivery-envelope.phase-unseal .wax-halo {
+  .delivery-envelope.phase-unseal .gcard-flip-cue {
     opacity: 0;
     animation: none;
-  }
-  .delivery-envelope.phase-unseal .wax-seal-trigger {
-    transform: translate(-50%, 0) scale(1.22);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Flying broken crimson wax fragments */
-  .wax-shard {
-    position: absolute;
-    z-index: 46;
-    pointer-events: none;
-    background: radial-gradient(circle at 30% 25%, #e2434f 0%, #a51826 58%, #5e0812 100%);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 224, 185, 0.45);
-    will-change: transform, opacity;
-    transition: transform 0.68s cubic-bezier(0.18, 0.72, 0.25, 1), opacity 0.66s ease-in;
   }
 
   .seal-spark {
@@ -2136,27 +2067,24 @@
   .exit-preview-pill {
     position: absolute;
     top: max(14px, env(safe-area-inset-top));
-    left: 14px;
+    left: 16px;
     z-index: 44;
     display: none;
-    align-items: center;
-    gap: 6px;
+    place-items: center;
+    width: 36px;
     height: 36px;
-    padding: 0 13px;
-    border-radius: 999px;
-    border: 1px solid rgba(250, 220, 146, 0.72);
-    background: rgba(14, 24, 46, 0.84);
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 220, 146, 0.62);
+    background: rgba(8, 15, 30, 0.72);
     backdrop-filter: blur(10px);
-    color: #ffefc2;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), 0 0 14px rgba(246, 206, 114, 0.22);
+    color: #f9dfa0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease;
+    transition: transform 0.18s ease;
   }
-  .exit-preview-pill:active { transform: scale(0.95); }
-  body.simulating-readonly .exit-preview-pill { display: inline-flex; }
+  .exit-preview-pill:active { transform: scale(0.92); }
+  body.simulating-readonly .exit-preview-pill { display: grid; }
 </style>
 </head>
 <body>
@@ -2482,156 +2410,404 @@
 
             <div class="gcard-portal-glow" aria-hidden="true"></div>
 
-            <!-- Hinged Front Cover Leaf (Warm ivory cotton-paper illustrated Christmas card, flips UPWARD!) -->
+            <!-- Hinged Front Cover Leaf (Midnight Starry Spiral Christmas Tree, flips UPWARD!) -->
             <div class="gcard-front-leaf">
               <div class="gcard-face gcard-front-face">
-                <svg class="gcard-front-svg" viewBox="0 0 304 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="gcard-front-svg" viewBox="0 0 300 254" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="gcardFoilGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#f7df96"/>
-                      <stop offset="50%" stop-color="#cf9734"/>
-                      <stop offset="100%" stop-color="#9e6a1b"/>
+                      <stop offset="0%" stop-color="#fff4cb"/>
+                      <stop offset="50%" stop-color="#edc15d"/>
+                      <stop offset="100%" stop-color="#b57d22"/>
                     </linearGradient>
-                    <linearGradient id="gcardWinSky" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#0e2246"/>
-                      <stop offset="58%" stop-color="#1b3f6e"/>
-                      <stop offset="100%" stop-color="#2e5f8c"/>
+                    <linearGradient id="gcardSpiralGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fffbe6"/>
+                      <stop offset="48%" stop-color="#ffd970"/>
+                      <stop offset="100%" stop-color="#f2a93b"/>
                     </linearGradient>
-                    <linearGradient id="gcardPineTree" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#2a865b"/>
-                      <stop offset="60%" stop-color="#1a5c3f"/>
-                      <stop offset="100%" stop-color="#0f3e2a"/>
-                    </linearGradient>
-                    <clipPath id="gcardArchClip">
-                      <path d="M26 196 L26 92 C26 56 54 34 87 34 C120 34 148 56 148 92 L148 196 Z"/>
-                    </clipPath>
-                    <radialGradient id="gcardBulbGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#fff9cf" stop-opacity="0.95"/>
-                      <stop offset="100%" stop-color="#f8b84e" stop-opacity="0"/>
+                    <radialGradient id="gcardBaseGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#b9e4ff" stop-opacity="0.34"/>
+                      <stop offset="60%" stop-color="#ffd982" stop-opacity="0.14"/>
+                      <stop offset="100%" stop-color="#091732" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="gcardTopStarGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                      <stop offset="30%" stop-color="#ffe794" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#ffd05c" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
 
-                  <!-- Double warm gold + vintage pine-green card borders -->
-                  <rect x="8" y="8" width="288" height="214" rx="8" stroke="url(#gcardFoilGrad)" stroke-width="1.35" opacity="0.88"/>
-                  <rect x="13" y="13" width="278" height="204" rx="5.5" stroke="#2c6b4b" stroke-width="0.9" opacity="0.58"/>
+                  <!-- Double hairline champagne-gold card frame + corner 4-point stars -->
+                  <rect x="9" y="9" width="282" height="236" rx="8" stroke="url(#gcardFoilGrad)" stroke-width="1.2" opacity="0.82"/>
+                  <rect x="14" y="14" width="272" height="226" rx="5.5" stroke="url(#gcardFoilGrad)" stroke-width="0.65" opacity="0.46"/>
+                  <path d="M21 17 L22.1 20 L25 21 L22.1 22 L21 25 L19.9 22 L17 21 L19.9 20 Z" fill="#ffe7a4" opacity="0.78"/>
+                  <path d="M279 17 L280.1 20 L283 21 L280.1 22 L279 25 L277.9 22 L275 21 L277.9 20 Z" fill="#ffe7a4" opacity="0.78"/>
 
-                  <!-- Subtle corner holly leaves & red berry clusters -->
-                  <g transform="translate(22, 22)">
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#1b5438" transform="rotate(68)"/>
-                    <circle cx="3" cy="2" r="2.6" fill="#c92435"/>
-                    <circle cx="7" cy="0" r="2.2" fill="#e03a48"/>
-                  </g>
-                  <g transform="translate(282, 22) scale(-1, 1)">
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#1b5438" transform="rotate(68)"/>
-                    <circle cx="3" cy="2" r="2.6" fill="#c92435"/>
-                    <circle cx="7" cy="0" r="2.2" fill="#e03a48"/>
-                  </g>
-                  <g transform="translate(22, 208) scale(1, -1)">
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
-                    <circle cx="3" cy="2" r="2.3" fill="#c92435"/>
-                  </g>
-                  <g transform="translate(282, 208) scale(-1, -1)">
-                    <path d="M0 0 C6 -6 14 -6 18 0 C12 6 6 6 0 0 Z" fill="#236a48" transform="rotate(24)"/>
-                    <circle cx="3" cy="2" r="2.3" fill="#c92435"/>
+                  <!-- Soft crescent moon & deep-space ambient stars -->
+                  <g opacity="0.92">
+                    <circle cx="48" cy="46" r="10.5" fill="#fff2c2"/>
+                    <circle cx="52.5" cy="42.5" r="9.6" fill="#0d2042"/>
+                    <circle cx="76" cy="34" r="1.1" fill="#e6f2ff" opacity="0.7"/>
+                    <circle cx="242" cy="42" r="1.4" fill="#fff6d4" opacity="0.82"/>
+                    <circle cx="262" cy="68" r="1.0" fill="#cfe6ff" opacity="0.65"/>
+                    <circle cx="34" cy="96" r="1.1" fill="#ffe9ad" opacity="0.62"/>
+                    <circle cx="62" cy="112" r="0.9" fill="#d9eeff" opacity="0.58"/>
+                    <circle cx="250" cy="118" r="1.2" fill="#ffe9ad" opacity="0.68"/>
+                    <circle cx="232" cy="150" r="1.0" fill="#d9eeff" opacity="0.60"/>
+                    <circle cx="48" cy="152" r="1.2" fill="#fff5d0" opacity="0.62"/>
+                    <circle cx="218" cy="66" r="0.9" fill="#fffdf2" opacity="0.72"/>
+                    <circle cx="88" cy="64" r="1.0" fill="#ffe7a0" opacity="0.68"/>
                   </g>
 
-                  <!-- Top Hanging Fairy-Light Garland with warm glowing bulbs -->
-                  <path d="M26 17 Q96 34 156 18 Q216 33 278 17" stroke="#5b785f" stroke-width="1" fill="none" opacity="0.72"/>
+                  <!-- Centerpiece Starry Spiral Christmas Tree (mirroring the 3D WebGL tree!) -->
                   <g>
-                    <circle cx="62" cy="25" r="6" fill="url(#gcardBulbGlow)"/>
-                    <circle cx="62" cy="25" r="2.3" fill="#ffe17c"/>
-                    <circle cx="102" cy="26" r="5.5" fill="url(#gcardBulbGlow)"/>
-                    <circle cx="102" cy="26" r="2.1" fill="#e54858"/>
-                    <circle cx="144" cy="20" r="6" fill="url(#gcardBulbGlow)"/>
-                    <circle cx="144" cy="20" r="2.3" fill="#ffe9a3"/>
-                    <circle cx="192" cy="25" r="5.5" fill="url(#gcardBulbGlow)"/>
-                    <circle cx="192" cy="25" r="2.1" fill="#68cfa1"/>
-                    <circle cx="238" cy="24" r="6" fill="url(#gcardBulbGlow)"/>
-                    <circle cx="238" cy="24" r="2.3" fill="#ffe17c"/>
+<!-- Base snow-starlight reflection disc -->
+<ellipse cx="150" cy="179" rx="58" ry="9" fill="url(#gcardBaseGlow)"/>
+<circle cx="193.5" cy="173.3" r="1.8" fill="#ffe9ad" opacity="0.66"/>
+<circle cx="161.4" cy="182.4" r="0.8" fill="#a8dcff" opacity="0.57"/>
+<circle cx="104.6" cy="182.9" r="1.7" fill="#a8dcff" opacity="0.38"/>
+<circle cx="175.0" cy="178.0" r="0.9" fill="#a8dcff" opacity="0.47"/>
+<circle cx="113.8" cy="181.4" r="1.8" fill="#ffe9ad" opacity="0.26"/>
+<circle cx="96.2" cy="181.7" r="1.7" fill="#a8dcff" opacity="0.75"/>
+<circle cx="188.0" cy="172.4" r="1.3" fill="#a8dcff" opacity="0.41"/>
+<circle cx="93.3" cy="180.2" r="1.5" fill="#a8dcff" opacity="0.56"/>
+<circle cx="130.5" cy="178.5" r="1.8" fill="#ffe9ad" opacity="0.64"/>
+<circle cx="168.1" cy="171.0" r="1.0" fill="#ffe9ad" opacity="0.67"/>
+<circle cx="158.4" cy="180.9" r="1.7" fill="#a8dcff" opacity="0.58"/>
+<circle cx="174.7" cy="176.2" r="1.3" fill="#a8dcff" opacity="0.66"/>
+<circle cx="126.5" cy="171.7" r="1.7" fill="#a8dcff" opacity="0.48"/>
+<circle cx="170.0" cy="173.1" r="1.5" fill="#a8dcff" opacity="0.73"/>
+<circle cx="108.5" cy="182.1" r="0.8" fill="#a8dcff" opacity="0.61"/>
+<circle cx="126.4" cy="182.6" r="1.4" fill="#ffe9ad" opacity="0.66"/>
+<circle cx="160.4" cy="181.3" r="0.8" fill="#a8dcff" opacity="0.32"/>
+<circle cx="175.6" cy="180.9" r="1.5" fill="#a8dcff" opacity="0.32"/>
+<circle cx="129.4" cy="174.8" r="1.6" fill="#a8dcff" opacity="0.67"/>
+<circle cx="173.2" cy="171.7" r="1.7" fill="#a8dcff" opacity="0.80"/>
+<circle cx="183.1" cy="178.8" r="1.1" fill="#ffe9ad" opacity="0.48"/>
+<circle cx="157.4" cy="170.9" r="1.2" fill="#a8dcff" opacity="0.59"/>
+<circle cx="108.6" cy="180.3" r="1.4" fill="#ffe9ad" opacity="0.35"/>
+<circle cx="142.7" cy="183.0" r="0.8" fill="#a8dcff" opacity="0.66"/>
+<circle cx="108.1" cy="184.4" r="1.5" fill="#a8dcff" opacity="0.25"/>
+<circle cx="164.3" cy="176.6" r="0.9" fill="#a8dcff" opacity="0.30"/>
+<circle cx="190.3" cy="172.7" r="1.3" fill="#a8dcff" opacity="0.52"/>
+<circle cx="97.0" cy="182.5" r="1.0" fill="#a8dcff" opacity="0.76"/>
+<circle cx="117.4" cy="179.6" r="1.3" fill="#ffe9ad" opacity="0.62"/>
+<circle cx="196.1" cy="179.5" r="1.5" fill="#a8dcff" opacity="0.51"/>
+<circle cx="142.1" cy="173.4" r="0.9" fill="#ffe9ad" opacity="0.60"/>
+<circle cx="181.1" cy="172.6" r="1.1" fill="#ffe9ad" opacity="0.30"/>
+<circle cx="142.6" cy="171.7" r="1.8" fill="#ffe9ad" opacity="0.67"/>
+<circle cx="109.0" cy="182.6" r="1.5" fill="#a8dcff" opacity="0.52"/>
+<circle cx="196.9" cy="177.4" r="1.8" fill="#ffe9ad" opacity="0.56"/>
+<circle cx="148.3" cy="173.2" r="0.9" fill="#a8dcff" opacity="0.75"/>
+<!-- Back spiral garland arcs -->
+<path d="M168.1,157.1 L177.6,157.0 L186.0,157.2 L193.1,157.7 L198.7,158.2 L202.7,159.0 L204.8,159.7" stroke="#ffd770" stroke-width="1.0" fill="none" opacity="0.28" stroke-linecap="round"/>
+<path d="M104.6,143.3 L108.2,141.3 L113.1,139.4 L119.1,137.6 L126.0,136.1 L133.5,134.8 L141.5,133.7 L149.6,132.8 L157.6,132.2 L165.3,131.8 L172.3,131.6 L178.4,131.6 L183.5,131.8 L187.5,132.0 L190.2,132.4" stroke="#ffd770" stroke-width="1.0" fill="none" opacity="0.28" stroke-linecap="round"/>
+<path d="M115.4,117.9 L117.3,116.1 L120.2,114.5 L124.0,112.9 L128.6,111.5 L133.7,110.2 L139.3,109.0 L145.2,108.1 L151.0,107.3 L156.7,106.7 L162.1,106.2 L166.9,105.9 L171.1,105.7 L174.5,105.6 L177.0,105.6 L178.6,105.6" stroke="#ffd770" stroke-width="1.0" fill="none" opacity="0.28" stroke-linecap="round"/>
+<path d="M127.5,90.5 L129.0,89.1 L131.1,87.7 L133.8,86.5 L136.9,85.3 L140.4,84.2 L144.0,83.3 L147.7,82.4 L151.4,81.7 L154.9,81.0 L158.2,80.5 L161.1,80.0 L163.5,79.6 L165.3,79.3 L166.7,79.0 L167.4,78.7" stroke="#ffd770" stroke-width="1.0" fill="none" opacity="0.28" stroke-linecap="round"/>
+<path d="M139.0,63.2 L140.0,62.1 L141.2,61.1 L142.7,60.1 L144.3,59.2 L146.0,58.3 L147.7,57.5 L149.4,56.7 L150.9,55.9 L152.4,55.3 L153.6,54.6 L154.7,54.0 L155.4,53.4 L156.0,52.8 L156.2,52.2 L156.3,51.6" stroke="#ffd770" stroke-width="1.0" fill="none" opacity="0.28" stroke-linecap="round"/>
+<!-- Warm amber starry trunk -->
+<circle cx="147.4" cy="152.2" r="1.2" fill="#d88a36" opacity="0.71"/>
+<circle cx="154.0" cy="174.2" r="1.8" fill="#d88a36" opacity="0.83"/>
+<circle cx="151.9" cy="175.4" r="1.3" fill="#d88a36" opacity="0.77"/>
+<circle cx="147.3" cy="169.5" r="1.9" fill="#f7be5e" opacity="0.71"/>
+<circle cx="154.8" cy="172.6" r="1.5" fill="#d88a36" opacity="0.77"/>
+<circle cx="150.0" cy="153.0" r="1.9" fill="#d88a36" opacity="0.83"/>
+<circle cx="152.0" cy="161.6" r="1.8" fill="#f7be5e" opacity="0.66"/>
+<circle cx="150.0" cy="170.2" r="1.3" fill="#f7be5e" opacity="0.84"/>
+<circle cx="149.1" cy="165.9" r="1.4" fill="#d88a36" opacity="0.81"/>
+<circle cx="148.8" cy="171.1" r="1.7" fill="#f7be5e" opacity="0.68"/>
+<circle cx="150.1" cy="168.3" r="0.9" fill="#f7be5e" opacity="0.91"/>
+<circle cx="147.6" cy="156.1" r="0.9" fill="#f7be5e" opacity="0.82"/>
+<circle cx="153.3" cy="169.3" r="1.7" fill="#f7be5e" opacity="0.70"/>
+<circle cx="151.3" cy="160.6" r="1.2" fill="#f7be5e" opacity="0.65"/>
+<circle cx="147.4" cy="162.0" r="1.0" fill="#d88a36" opacity="0.87"/>
+<circle cx="153.4" cy="160.7" r="1.0" fill="#f7be5e" opacity="0.80"/>
+<circle cx="154.5" cy="171.7" r="1.5" fill="#f7be5e" opacity="0.57"/>
+<circle cx="152.1" cy="162.0" r="1.7" fill="#f7be5e" opacity="0.87"/>
+<circle cx="151.5" cy="165.6" r="1.1" fill="#d88a36" opacity="0.77"/>
+<circle cx="147.6" cy="164.3" r="0.8" fill="#f7be5e" opacity="0.60"/>
+<circle cx="147.1" cy="153.1" r="1.5" fill="#f7be5e" opacity="0.59"/>
+<circle cx="151.8" cy="174.4" r="1.3" fill="#f7be5e" opacity="0.72"/>
+<circle cx="152.3" cy="152.3" r="1.5" fill="#f7be5e" opacity="0.59"/>
+<circle cx="148.1" cy="158.1" r="1.5" fill="#f7be5e" opacity="0.73"/>
+<circle cx="143.3" cy="174.1" r="1.2" fill="#f7be5e" opacity="0.83"/>
+<circle cx="149.1" cy="173.7" r="0.9" fill="#d88a36" opacity="0.61"/>
+<circle cx="154.3" cy="170.0" r="1.5" fill="#d88a36" opacity="0.61"/>
+<circle cx="150.9" cy="164.8" r="1.9" fill="#f7be5e" opacity="0.63"/>
+<circle cx="148.3" cy="155.9" r="1.3" fill="#d88a36" opacity="0.89"/>
+<circle cx="145.4" cy="177.2" r="1.4" fill="#f7be5e" opacity="0.90"/>
+<circle cx="149.7" cy="155.0" r="1.8" fill="#f7be5e" opacity="0.88"/>
+<circle cx="146.8" cy="175.1" r="1.4" fill="#d88a36" opacity="0.85"/>
+<circle cx="156.7" cy="174.9" r="1.3" fill="#f7be5e" opacity="0.87"/>
+<circle cx="145.7" cy="168.1" r="1.5" fill="#d88a36" opacity="0.71"/>
+<!-- Lush conical starry pine & inner-spiral fill -->
+<circle cx="172.8" cy="154.9" r="1.7" fill="#28c888" opacity="0.88"/>
+<circle cx="144.3" cy="141.2" r="1.6" fill="#b8ecff" opacity="0.45"/>
+<circle cx="129.6" cy="89.6" r="1.6" fill="#fff2c2" opacity="0.72"/>
+<circle cx="135.8" cy="157.8" r="1.3" fill="#fff2c2" opacity="0.93"/>
+<circle cx="172.0" cy="138.3" r="1.2" fill="#34e09b" opacity="0.60"/>
+<circle cx="147.4" cy="159.2" r="1.9" fill="#4be8ad" opacity="0.95"/>
+<circle cx="160.8" cy="90.4" r="1.3" fill="#1eb57a" opacity="0.89"/>
+<circle cx="104.6" cy="157.7" r="1.2" fill="#b8ecff" opacity="0.67"/>
+<circle cx="159.6" cy="118.1" r="1.3" fill="#ffd66b" opacity="0.92"/>
+<circle cx="139.0" cy="85.7" r="1.2" fill="#28c888" opacity="0.88"/>
+<circle cx="170.2" cy="151.7" r="1.5" fill="#b8ecff" opacity="0.83"/>
+<circle cx="146.8" cy="72.4" r="1.9" fill="#ffd66b" opacity="0.46"/>
+<circle cx="116.0" cy="165.7" r="1.5" fill="#b8ecff" opacity="0.79"/>
+<circle cx="156.5" cy="110.8" r="1.4" fill="#4be8ad" opacity="0.46"/>
+<circle cx="149.2" cy="69.7" r="1.3" fill="#b8ecff" opacity="0.95"/>
+<circle cx="161.7" cy="95.5" r="1.7" fill="#fff2c2" opacity="0.74"/>
+<circle cx="172.9" cy="109.8" r="1.5" fill="#4be8ad" opacity="0.57"/>
+<circle cx="169.3" cy="152.7" r="1.7" fill="#34e09b" opacity="0.91"/>
+<circle cx="187.0" cy="153.8" r="1.5" fill="#ffe89c" opacity="0.55"/>
+<circle cx="164.4" cy="125.0" r="1.1" fill="#ff6b80" opacity="0.48"/>
+<circle cx="109.7" cy="156.2" r="1.8" fill="#fff2c2" opacity="0.69"/>
+<circle cx="143.7" cy="145.8" r="1.1" fill="#b8ecff" opacity="0.45"/>
+<circle cx="117.5" cy="154.9" r="1.7" fill="#b8ecff" opacity="0.60"/>
+<circle cx="138.9" cy="85.3" r="1.5" fill="#ffd66b" opacity="0.58"/>
+<circle cx="132.2" cy="141.1" r="1.3" fill="#1eb57a" opacity="0.65"/>
+<circle cx="107.2" cy="153.2" r="1.8" fill="#ffd66b" opacity="0.65"/>
+<circle cx="180.8" cy="147.3" r="1.0" fill="#1eb57a" opacity="0.84"/>
+<circle cx="174.0" cy="118.0" r="1.3" fill="#ffd66b" opacity="0.71"/>
+<circle cx="165.5" cy="141.7" r="1.4" fill="#ffe89c" opacity="0.92"/>
+<circle cx="156.5" cy="107.7" r="1.1" fill="#28c888" opacity="0.52"/>
+<circle cx="155.2" cy="99.6" r="1.6" fill="#ffd66b" opacity="0.62"/>
+<circle cx="166.3" cy="152.7" r="1.0" fill="#28c888" opacity="0.84"/>
+<circle cx="163.6" cy="132.6" r="1.6" fill="#ffe89c" opacity="0.51"/>
+<circle cx="156.3" cy="99.3" r="1.8" fill="#1eb57a" opacity="0.46"/>
+<circle cx="164.5" cy="112.6" r="1.4" fill="#4be8ad" opacity="0.50"/>
+<circle cx="175.9" cy="141.2" r="1.0" fill="#1eb57a" opacity="0.50"/>
+<circle cx="184.5" cy="140.4" r="1.1" fill="#1eb57a" opacity="0.72"/>
+<circle cx="138.1" cy="161.5" r="1.3" fill="#ff6b80" opacity="0.49"/>
+<circle cx="170.0" cy="91.1" r="1.2" fill="#ffd66b" opacity="0.76"/>
+<circle cx="128.5" cy="133.4" r="1.9" fill="#28c888" opacity="0.55"/>
+<circle cx="134.0" cy="163.9" r="1.1" fill="#1eb57a" opacity="0.89"/>
+<circle cx="149.1" cy="121.6" r="1.1" fill="#ff6b80" opacity="0.95"/>
+<circle cx="130.0" cy="103.0" r="1.9" fill="#fff2c2" opacity="0.74"/>
+<circle cx="118.8" cy="151.4" r="0.9" fill="#4be8ad" opacity="0.65"/>
+<circle cx="167.4" cy="101.8" r="1.2" fill="#28c888" opacity="0.70"/>
+<circle cx="156.8" cy="88.5" r="1.5" fill="#b8ecff" opacity="0.91"/>
+<circle cx="172.3" cy="128.4" r="0.9" fill="#1eb57a" opacity="0.81"/>
+<circle cx="155.4" cy="77.6" r="1.6" fill="#b8ecff" opacity="0.92"/>
+<circle cx="141.4" cy="63.5" r="1.4" fill="#1eb57a" opacity="0.67"/>
+<circle cx="134.6" cy="126.6" r="1.8" fill="#34e09b" opacity="0.50"/>
+<circle cx="110.4" cy="160.1" r="1.5" fill="#34e09b" opacity="0.77"/>
+<circle cx="166.0" cy="116.0" r="1.5" fill="#4be8ad" opacity="0.84"/>
+<circle cx="143.6" cy="110.7" r="1.2" fill="#ffe89c" opacity="0.94"/>
+<circle cx="132.0" cy="103.2" r="1.5" fill="#ffd66b" opacity="0.62"/>
+<circle cx="111.6" cy="141.1" r="1.8" fill="#b8ecff" opacity="0.63"/>
+<circle cx="153.7" cy="77.5" r="1.9" fill="#1eb57a" opacity="0.51"/>
+<circle cx="119.8" cy="134.6" r="1.7" fill="#b8ecff" opacity="0.74"/>
+<circle cx="140.9" cy="107.4" r="1.3" fill="#28c888" opacity="0.49"/>
+<circle cx="161.3" cy="134.9" r="1.6" fill="#fff2c2" opacity="0.93"/>
+<circle cx="146.4" cy="145.4" r="1.0" fill="#1eb57a" opacity="0.45"/>
+<circle cx="179.1" cy="127.1" r="1.4" fill="#28c888" opacity="0.75"/>
+<circle cx="132.6" cy="135.7" r="1.2" fill="#4be8ad" opacity="0.77"/>
+<circle cx="151.1" cy="147.0" r="1.3" fill="#4be8ad" opacity="0.95"/>
+<circle cx="133.7" cy="145.0" r="1.3" fill="#b8ecff" opacity="0.65"/>
+<circle cx="143.5" cy="150.9" r="1.5" fill="#ffe89c" opacity="0.88"/>
+<circle cx="157.3" cy="155.2" r="1.7" fill="#ff6b80" opacity="0.47"/>
+<circle cx="146.2" cy="63.4" r="1.7" fill="#4be8ad" opacity="0.84"/>
+<circle cx="154.8" cy="89.5" r="1.1" fill="#1eb57a" opacity="0.64"/>
+<circle cx="153.3" cy="80.1" r="1.7" fill="#b8ecff" opacity="0.48"/>
+<circle cx="165.0" cy="142.8" r="1.5" fill="#4be8ad" opacity="0.52"/>
+<circle cx="140.3" cy="133.8" r="1.4" fill="#ffe89c" opacity="0.94"/>
+<circle cx="154.7" cy="139.7" r="1.2" fill="#ff6b80" opacity="0.94"/>
+<circle cx="168.0" cy="94.6" r="1.8" fill="#fff2c2" opacity="0.57"/>
+<circle cx="133.8" cy="103.1" r="0.9" fill="#1eb57a" opacity="0.58"/>
+<circle cx="144.3" cy="157.4" r="1.0" fill="#28c888" opacity="0.48"/>
+<circle cx="139.9" cy="120.6" r="1.8" fill="#34e09b" opacity="0.47"/>
+<circle cx="150.0" cy="136.2" r="1.3" fill="#b8ecff" opacity="0.95"/>
+<circle cx="194.3" cy="155.1" r="1.4" fill="#28c888" opacity="0.71"/>
+<circle cx="187.2" cy="151.7" r="1.0" fill="#1eb57a" opacity="0.60"/>
+<circle cx="154.9" cy="103.2" r="1.0" fill="#28c888" opacity="0.78"/>
+<circle cx="162.3" cy="157.3" r="1.8" fill="#fff2c2" opacity="0.59"/>
+<circle cx="170.3" cy="113.5" r="1.6" fill="#34e09b" opacity="0.75"/>
+<circle cx="159.3" cy="124.3" r="1.8" fill="#ffe89c" opacity="0.49"/>
+<circle cx="142.2" cy="79.6" r="1.4" fill="#fff2c2" opacity="0.91"/>
+<circle cx="162.6" cy="134.5" r="1.0" fill="#b8ecff" opacity="0.57"/>
+<circle cx="144.3" cy="127.8" r="1.7" fill="#34e09b" opacity="0.61"/>
+<circle cx="142.4" cy="100.6" r="1.3" fill="#b8ecff" opacity="0.90"/>
+<circle cx="136.6" cy="108.9" r="1.1" fill="#ffe89c" opacity="0.58"/>
+<circle cx="176.4" cy="164.9" r="1.2" fill="#34e09b" opacity="0.70"/>
+<circle cx="153.4" cy="93.1" r="1.8" fill="#b8ecff" opacity="0.48"/>
+<circle cx="153.2" cy="94.7" r="1.7" fill="#4be8ad" opacity="0.60"/>
+<circle cx="203.7" cy="163.6" r="1.7" fill="#ff6b80" opacity="0.68"/>
+<circle cx="154.0" cy="119.9" r="1.6" fill="#1eb57a" opacity="0.49"/>
+<circle cx="140.5" cy="106.1" r="1.4" fill="#28c888" opacity="0.47"/>
+<circle cx="155.6" cy="109.8" r="1.5" fill="#ff6b80" opacity="0.47"/>
+<circle cx="163.6" cy="98.5" r="1.7" fill="#ffe89c" opacity="0.50"/>
+<circle cx="160.7" cy="133.6" r="1.7" fill="#fff2c2" opacity="0.92"/>
+<circle cx="155.5" cy="118.6" r="1.6" fill="#4be8ad" opacity="0.47"/>
+<circle cx="139.7" cy="84.0" r="1.6" fill="#1eb57a" opacity="0.76"/>
+<circle cx="127.2" cy="103.6" r="1.8" fill="#34e09b" opacity="0.61"/>
+<circle cx="122.6" cy="161.9" r="1.5" fill="#1eb57a" opacity="0.82"/>
+<circle cx="148.7" cy="88.9" r="2.0" fill="#ffd66b" opacity="0.95"/>
+<circle cx="163.3" cy="147.9" r="1.2" fill="#28c888" opacity="0.80"/>
+<circle cx="140.7" cy="119.5" r="1.0" fill="#1eb57a" opacity="0.48"/>
+<circle cx="150.0" cy="132.8" r="1.6" fill="#ffe89c" opacity="0.45"/>
+<circle cx="132.2" cy="144.6" r="1.8" fill="#28c888" opacity="0.49"/>
+<circle cx="134.2" cy="136.6" r="1.4" fill="#fff2c2" opacity="0.56"/>
+<circle cx="146.8" cy="130.7" r="1.1" fill="#ffd66b" opacity="0.45"/>
+<circle cx="162.1" cy="158.4" r="1.1" fill="#4be8ad" opacity="0.47"/>
+<circle cx="120.3" cy="142.7" r="1.3" fill="#ffe89c" opacity="0.84"/>
+<circle cx="165.8" cy="109.0" r="1.5" fill="#fff2c2" opacity="0.77"/>
+<circle cx="158.2" cy="91.9" r="1.5" fill="#34e09b" opacity="0.92"/>
+<circle cx="155.4" cy="160.0" r="1.5" fill="#b8ecff" opacity="0.95"/>
+<circle cx="159.3" cy="70.1" r="1.4" fill="#28c888" opacity="0.68"/>
+<circle cx="159.9" cy="102.2" r="1.4" fill="#ff6b80" opacity="0.69"/>
+<circle cx="149.0" cy="75.7" r="1.4" fill="#1eb57a" opacity="0.95"/>
+<circle cx="159.4" cy="93.5" r="1.2" fill="#b8ecff" opacity="0.91"/>
+<circle cx="131.9" cy="91.4" r="1.8" fill="#ffd66b" opacity="0.69"/>
+<circle cx="143.9" cy="107.7" r="1.7" fill="#b8ecff" opacity="0.93"/>
+<circle cx="138.7" cy="127.1" r="1.6" fill="#fff2c2" opacity="0.93"/>
+<circle cx="142.2" cy="120.3" r="1.0" fill="#ffe89c" opacity="0.47"/>
+<circle cx="150.4" cy="77.0" r="1.1" fill="#b8ecff" opacity="0.95"/>
+<circle cx="146.2" cy="139.0" r="1.7" fill="#ff6b80" opacity="0.95"/>
+<circle cx="138.5" cy="75.8" r="1.1" fill="#ff6b80" opacity="0.67"/>
+<circle cx="171.5" cy="117.9" r="1.1" fill="#fff2c2" opacity="0.53"/>
+<circle cx="142.6" cy="73.3" r="1.7" fill="#fff2c2" opacity="0.63"/>
+<circle cx="144.7" cy="122.7" r="1.6" fill="#ffe89c" opacity="0.94"/>
+<circle cx="175.9" cy="157.3" r="1.6" fill="#4be8ad" opacity="0.87"/>
+<circle cx="154.7" cy="124.4" r="1.1" fill="#fff2c2" opacity="0.93"/>
+<circle cx="152.7" cy="101.3" r="1.2" fill="#1eb57a" opacity="0.94"/>
+<circle cx="150.4" cy="134.5" r="0.9" fill="#4be8ad" opacity="0.95"/>
+<circle cx="162.0" cy="105.4" r="1.1" fill="#28c888" opacity="0.48"/>
+<circle cx="111.6" cy="151.0" r="1.6" fill="#4be8ad" opacity="0.77"/>
+<circle cx="146.9" cy="65.5" r="1.6" fill="#ffd66b" opacity="0.55"/>
+<circle cx="164.6" cy="117.2" r="1.5" fill="#28c888" opacity="0.48"/>
+<circle cx="163.0" cy="128.3" r="1.4" fill="#28c888" opacity="0.88"/>
+<circle cx="159.7" cy="66.2" r="2.0" fill="#ffe89c" opacity="0.61"/>
+<circle cx="149.2" cy="83.7" r="1.2" fill="#28c888" opacity="0.95"/>
+<circle cx="130.0" cy="170.5" r="1.9" fill="#fff2c2" opacity="0.93"/>
+<circle cx="179.7" cy="158.2" r="1.3" fill="#ffd66b" opacity="0.49"/>
+<circle cx="153.4" cy="153.4" r="1.1" fill="#fff2c2" opacity="0.45"/>
+<circle cx="147.4" cy="71.2" r="1.8" fill="#28c888" opacity="0.49"/>
+<circle cx="160.9" cy="79.6" r="1.8" fill="#28c888" opacity="0.76"/>
+<circle cx="163.7" cy="90.0" r="1.3" fill="#b8ecff" opacity="0.55"/>
+<circle cx="176.9" cy="167.2" r="1.6" fill="#1eb57a" opacity="0.85"/>
+<circle cx="147.8" cy="156.2" r="1.5" fill="#ffe89c" opacity="0.95"/>
+<circle cx="160.3" cy="149.6" r="1.8" fill="#b8ecff" opacity="0.82"/>
+<circle cx="148.5" cy="77.1" r="1.6" fill="#ff6b80" opacity="0.46"/>
+<circle cx="142.7" cy="106.7" r="1.0" fill="#b8ecff" opacity="0.93"/>
+<circle cx="124.8" cy="111.8" r="1.4" fill="#1eb57a" opacity="0.67"/>
+<circle cx="159.5" cy="71.8" r="1.6" fill="#ff6b80" opacity="0.54"/>
+<circle cx="164.9" cy="146.2" r="1.9" fill="#34e09b" opacity="0.50"/>
+<circle cx="157.0" cy="129.0" r="1.3" fill="#fff2c2" opacity="0.94"/>
+<circle cx="143.3" cy="100.4" r="0.9" fill="#28c888" opacity="0.48"/>
+<circle cx="126.8" cy="165.9" r="0.9" fill="#b8ecff" opacity="0.90"/>
+<circle cx="149.6" cy="101.4" r="1.1" fill="#1eb57a" opacity="0.95"/>
+<circle cx="136.0" cy="99.6" r="1.3" fill="#1eb57a" opacity="0.70"/>
+<circle cx="145.3" cy="65.0" r="1.3" fill="#28c888" opacity="0.79"/>
+<circle cx="154.1" cy="88.3" r="1.0" fill="#ffd66b" opacity="0.94"/>
+<circle cx="179.3" cy="161.4" r="1.8" fill="#34e09b" opacity="0.63"/>
+<circle cx="137.6" cy="158.6" r="0.9" fill="#1eb57a" opacity="0.93"/>
+<circle cx="158.0" cy="126.8" r="1.0" fill="#34e09b" opacity="0.47"/>
+<circle cx="136.5" cy="140.2" r="1.1" fill="#28c888" opacity="0.49"/>
+<circle cx="167.8" cy="117.4" r="1.4" fill="#28c888" opacity="0.52"/>
+<circle cx="157.7" cy="66.7" r="1.6" fill="#ff6b80" opacity="0.55"/>
+<circle cx="122.4" cy="160.4" r="1.6" fill="#ffe89c" opacity="0.84"/>
+<circle cx="141.5" cy="97.7" r="1.9" fill="#1eb57a" opacity="0.68"/>
+<circle cx="154.3" cy="67.3" r="1.0" fill="#1eb57a" opacity="0.58"/>
+<circle cx="154.9" cy="106.5" r="1.3" fill="#4be8ad" opacity="0.47"/>
+<circle cx="163.7" cy="107.1" r="0.9" fill="#fff2c2" opacity="0.64"/>
+<circle cx="179.2" cy="161.9" r="1.8" fill="#4be8ad" opacity="0.78"/>
+<circle cx="146.9" cy="95.1" r="1.1" fill="#b8ecff" opacity="0.95"/>
+<circle cx="139.5" cy="133.2" r="1.8" fill="#b8ecff" opacity="0.48"/>
+<circle cx="126.4" cy="141.5" r="1.9" fill="#1eb57a" opacity="0.68"/>
+<circle cx="139.2" cy="93.4" r="1.7" fill="#ffd66b" opacity="0.90"/>
+<circle cx="144.7" cy="122.1" r="1.1" fill="#4be8ad" opacity="0.49"/>
+<circle cx="139.5" cy="136.2" r="0.9" fill="#b8ecff" opacity="0.86"/>
+<circle cx="138.8" cy="86.4" r="1.0" fill="#1eb57a" opacity="0.84"/>
+<circle cx="187.3" cy="166.5" r="1.1" fill="#ff6b80" opacity="0.84"/>
+<circle cx="129.3" cy="125.4" r="1.5" fill="#34e09b" opacity="0.54"/>
+<circle cx="142.8" cy="103.3" r="1.5" fill="#ffd66b" opacity="0.46"/>
+<circle cx="127.9" cy="157.9" r="1.2" fill="#ffd66b" opacity="0.89"/>
+<circle cx="118.5" cy="135.1" r="1.7" fill="#fff2c2" opacity="0.62"/>
+<circle cx="140.1" cy="77.0" r="1.4" fill="#ff6b80" opacity="0.64"/>
+<circle cx="120.7" cy="153.0" r="1.8" fill="#b8ecff" opacity="0.62"/>
+<circle cx="160.9" cy="100.2" r="1.5" fill="#34e09b" opacity="0.73"/>
+<circle cx="131.3" cy="162.5" r="1.4" fill="#1eb57a" opacity="0.68"/>
+<circle cx="157.8" cy="88.6" r="1.5" fill="#28c888" opacity="0.47"/>
+<circle cx="166.7" cy="135.4" r="1.5" fill="#b8ecff" opacity="0.52"/>
+<circle cx="149.9" cy="89.8" r="1.2" fill="#1eb57a" opacity="0.95"/>
+<circle cx="161.3" cy="121.1" r="1.4" fill="#28c888" opacity="0.49"/>
+<circle cx="136.9" cy="119.9" r="1.0" fill="#ffe89c" opacity="0.77"/>
+<circle cx="117.8" cy="137.6" r="1.5" fill="#b8ecff" opacity="0.66"/>
+<circle cx="154.6" cy="104.9" r="1.8" fill="#fff2c2" opacity="0.46"/>
+<circle cx="145.5" cy="98.9" r="1.2" fill="#1eb57a" opacity="0.92"/>
+<circle cx="147.2" cy="92.2" r="1.3" fill="#ffd66b" opacity="0.45"/>
+<circle cx="141.3" cy="157.3" r="1.9" fill="#4be8ad" opacity="0.45"/>
+<circle cx="130.4" cy="92.9" r="2.0" fill="#ffe89c" opacity="0.73"/>
+<circle cx="175.3" cy="137.2" r="1.1" fill="#fff2c2" opacity="0.82"/>
+<circle cx="151.6" cy="113.6" r="1.2" fill="#ffd66b" opacity="0.45"/>
+<circle cx="129.0" cy="157.2" r="1.3" fill="#ffe89c" opacity="0.91"/>
+<circle cx="133.6" cy="82.3" r="1.5" fill="#b8ecff" opacity="0.79"/>
+<circle cx="131.5" cy="123.8" r="1.6" fill="#34e09b" opacity="0.72"/>
+<circle cx="138.8" cy="72.5" r="1.8" fill="#28c888" opacity="0.73"/>
+<circle cx="125.1" cy="126.3" r="1.5" fill="#34e09b" opacity="0.55"/>
+<circle cx="144.2" cy="118.6" r="1.4" fill="#34e09b" opacity="0.94"/>
+<circle cx="119.8" cy="161.4" r="1.6" fill="#ffe89c" opacity="0.89"/>
+<circle cx="144.1" cy="84.4" r="1.7" fill="#ffd66b" opacity="0.90"/>
+<circle cx="131.4" cy="121.2" r="1.7" fill="#1eb57a" opacity="0.78"/>
+<circle cx="179.5" cy="165.4" r="1.0" fill="#4be8ad" opacity="0.90"/>
+<!-- Front luminous golden outer spiral garland -->
+<path d="M205.2,160.6 L203.8,161.3 L200.7,162.1 L196.0,162.6 L189.9,163.1 L182.5,163.3 L174.3,163.2 L165.4,163.0 L156.1,162.4 L146.8,161.6 L137.7,160.5 L129.2,159.2 L121.4,157.7 L114.7,155.9 L109.3,154.0 L105.3,151.9 L102.8,149.8 L101.8,147.6 L102.4,145.4" stroke="url(#gcardSpiralGold)" stroke-width="1.85" fill="none" opacity="0.90" stroke-linecap="round"/>
+<path d="M191.5,132.8 L191.5,133.2 L190.1,133.6 L187.4,133.9 L183.6,134.2 L178.8,134.2 L173.1,134.2 L166.7,133.9 L160.0,133.4 L153.0,132.8 L146.1,131.9 L139.4,130.9 L133.2,129.6 L127.7,128.2 L123.0,126.7 L119.2,125.0 L116.6,123.3 L115.0,121.5 L114.6,119.7" stroke="url(#gcardSpiralGold)" stroke-width="1.85" fill="none" opacity="0.90" stroke-linecap="round"/>
+<path d="M179.3,105.7 L179.0,105.8 L177.7,105.8 L175.6,105.8 L172.7,105.6 L169.1,105.4 L165.0,105.1 L160.5,104.6 L155.8,104.0 L151.0,103.3 L146.3,102.4 L141.9,101.4 L137.8,100.2 L134.2,99.0 L131.3,97.7 L129.0,96.3 L127.5,94.8 L126.7,93.4 L126.7,91.9" stroke="url(#gcardSpiralGold)" stroke-width="1.85" fill="none" opacity="0.90" stroke-linecap="round"/>
+<path d="M167.5,78.4 L167.1,78.1 L166.1,77.8 L164.6,77.5 L162.7,77.0 L160.5,76.6 L158.0,76.0 L155.4,75.4 L152.7,74.6 L150.0,73.8 L147.4,73.0 L145.1,72.0 L143.0,71.0 L141.2,69.9 L139.9,68.8 L138.9,67.7 L138.3,66.6 L138.2,65.4 L138.4,64.3" stroke="url(#gcardSpiralGold)" stroke-width="1.85" fill="none" opacity="0.90" stroke-linecap="round"/>
+<path d="M156.0,51.0 L155.6,50.4 L155.1,49.7 L154.4,49.1 L153.6,48.4 L152.8,47.6 L152.0,46.9 L151.2,46.1 L150.5,45.3 L149.9,44.4 L149.4,43.6 L149.0,42.7 L148.8,41.9 L148.7,41.0 L148.8,40.1" stroke="url(#gcardSpiralGold)" stroke-width="1.85" fill="none" opacity="0.90" stroke-linecap="round"/>
+<circle cx="203.8" cy="161.3" r="1.9" fill="#fff7d6" opacity="0.92"/>
+<circle cx="182.5" cy="163.3" r="1.9" fill="#ffd76e" opacity="0.92"/>
+<circle cx="146.8" cy="161.6" r="1.9" fill="#fff7d6" opacity="0.92"/>
+<circle cx="114.7" cy="155.9" r="1.9" fill="#ffd76e" opacity="0.92"/>
+<circle cx="101.8" cy="147.6" r="1.8" fill="#fff7d6" opacity="0.92"/>
+<circle cx="187.4" cy="133.9" r="1.8" fill="#ffd76e" opacity="0.92"/>
+<circle cx="166.7" cy="133.9" r="1.8" fill="#fff7d6" opacity="0.92"/>
+<circle cx="139.4" cy="130.9" r="1.8" fill="#ffd76e" opacity="0.92"/>
+<circle cx="119.2" cy="125.0" r="1.8" fill="#fff7d6" opacity="0.92"/>
+<circle cx="179.3" cy="105.7" r="1.7" fill="#ffd76e" opacity="0.92"/>
+<circle cx="172.7" cy="105.6" r="1.7" fill="#fff7d6" opacity="0.92"/>
+<circle cx="155.8" cy="104.0" r="1.7" fill="#ffd76e" opacity="0.92"/>
+<circle cx="137.8" cy="100.2" r="1.7" fill="#fff7d6" opacity="0.92"/>
+<circle cx="127.5" cy="94.8" r="1.7" fill="#ffd76e" opacity="0.92"/>
+<circle cx="167.1" cy="78.1" r="1.7" fill="#fff7d6" opacity="0.92"/>
+<circle cx="160.5" cy="76.6" r="1.7" fill="#ffd76e" opacity="0.92"/>
+<circle cx="150.0" cy="73.8" r="1.6" fill="#fff7d6" opacity="0.92"/>
+<circle cx="141.2" cy="69.9" r="1.6" fill="#ffd76e" opacity="0.92"/>
+<circle cx="138.2" cy="65.4" r="1.6" fill="#fff7d6" opacity="0.92"/>
+<circle cx="155.1" cy="49.7" r="1.6" fill="#ffd76e" opacity="0.92"/>
+<circle cx="152.0" cy="46.9" r="1.6" fill="#fff7d6" opacity="0.92"/>
+<circle cx="149.4" cy="43.6" r="1.6" fill="#ffd76e" opacity="0.92"/>
+
+                    <!-- Blazing golden comet head sweeping the upper spiral -->
+                    <circle cx="161" cy="76.5" r="7" fill="url(#gcardTopStarGlow)" opacity="0.82"/>
+                    <circle cx="161" cy="76.5" r="2.6" fill="#fffdf4"/>
+                    <path d="M161 76.5 Q148 74 139 67" stroke="#fff6d4" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+
+                    <!-- Radiant 8-point diamond top star with long crisp rays -->
+                    <circle cx="150" cy="33" r="16" fill="url(#gcardTopStarGlow)"/>
+                    <path d="M150 16 L151.6 31.4 L167 33 L151.6 34.6 L150 50 L148.4 34.6 L133 33 L148.4 31.4 Z" fill="#fffdf2"/>
+                    <path d="M142 25 L149.2 32.2 M158 25 L150.8 32.2 M142 41 L149.2 33.8 M158 41 L150.8 33.8" stroke="#ffe79e" stroke-width="1.1" stroke-linecap="round"/>
+                    <circle cx="150" cy="33" r="2.6" fill="#ffffff"/>
                   </g>
 
-                  <!-- Left Arched Winter Window Illustration -->
-                  <g clip-path="url(#gcardArchClip)">
-                    <rect x="24" y="32" width="126" height="166" fill="url(#gcardWinSky)"/>
-                    <!-- Crescent Moon & Stars -->
-                    <circle cx="118" cy="64" r="11" fill="#fff3c4"/>
-                    <circle cx="123" cy="60" r="10" fill="#132e58"/>
-                    <circle cx="48" cy="66" r="1.4" fill="#fff7d8"/>
-                    <circle cx="66" cy="52" r="1.2" fill="#ffe79e"/>
-                    <circle cx="96" cy="48" r="1.5" fill="#fffdf2"/>
-                    <circle cx="134" cy="96" r="1.2" fill="#ffe9a8"/>
-                    <circle cx="42" cy="112" r="1.1" fill="#e6f2ff"/>
-                    <circle cx="128" cy="126" r="1.3" fill="#fffdf2"/>
-                    <circle cx="52" cy="138" r="1.2" fill="#e6f2ff"/>
-                    <!-- Snowy Pine Hills -->
-                    <path d="M24 166 Q66 146 114 164 Q136 172 152 162 L152 200 L24 200 Z" fill="#dbe9f7"/>
-                    <path d="M24 176 Q82 158 152 178 L152 200 L24 200 Z" fill="#f3f8ff"/>
-                    <!-- Tiny warm-lit cozy cottage silhouette -->
-                    <g transform="translate(114, 146)">
-                      <rect x="0" y="9" width="24" height="15" rx="1" fill="#6b4436"/>
-                      <path d="M-3 10 L12 -2 L27 10 Z" fill="#a82936"/>
-                      <path d="M-3 10 L12 -2 L27 10" stroke="#f5f9ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                      <rect x="6" y="13" width="6" height="6" rx="0.8" fill="#ffe07c"/>
-                      <rect x="15" y="13" width="5" height="6" rx="0.8" fill="#ffd264"/>
-                    </g>
-                    <!-- Lush Illustrated Emerald Christmas Tree inside arch -->
-                    <g transform="translate(74, 128)">
-                      <rect x="-5" y="34" width="10" height="14" rx="1.5" fill="#6e4124"/>
-                      <path d="M0 -42 L26 -10 L12 -10 L34 14 L18 14 L42 36 L-42 36 L-18 14 L-34 14 L-12 -10 L-26 -10 Z" fill="url(#gcardPineTree)"/>
-                      <!-- Golden Garland Swags -->
-                      <path d="M-16 -8 Q0 0 16 -8" stroke="#f6cf6e" stroke-width="1.6" fill="none"/>
-                      <path d="M-24 12 Q0 22 24 12" stroke="#f6cf6e" stroke-width="1.6" fill="none"/>
-                      <path d="M-34 31 Q0 40 34 31" stroke="#f6cf6e" stroke-width="1.7" fill="none"/>
-                      <!-- Ornaments (red & gold baubles) -->
-                      <circle cx="-8" cy="-12" r="2.6" fill="#e5394d"/>
-                      <circle cx="9" cy="-4" r="2.3" fill="#ffd86e"/>
-                      <circle cx="-16" cy="8" r="2.8" fill="#ffd86e"/>
-                      <circle cx="6" cy="18" r="2.8" fill="#e5394d"/>
-                      <circle cx="20" cy="24" r="2.5" fill="#ffd86e"/>
-                      <circle cx="-22" cy="26" r="2.6" fill="#e5394d"/>
-                      <circle cx="-4" cy="28" r="2.2" fill="#ffe9a6"/>
-                      <!-- Glowing Star Topper -->
-                      <path d="M0 -54 L2.4 -46.8 L9.6 -44.4 L2.4 -42 L0 -34.8 L-2.4 -42 L-9.6 -44.4 L-2.4 -46.8 Z" fill="#ffe484"/>
-                      <!-- Wrapped gifts at base of tree -->
-                      <rect x="-24" y="38" width="13" height="11" rx="1.5" fill="#c9293a"/>
-                      <path d="M-17.5 38 L-17.5 49 M-24 43.5 L-11 43.5" stroke="#ffe188" stroke-width="1.3"/>
-                      <rect x="10" y="40" width="12" height="9" rx="1.5" fill="#d9a134"/>
-                      <path d="M16 40 L16 49 M10 44.5 L22 44.5" stroke="#fff6d6" stroke-width="1.2"/>
-                    </g>
-                    <!-- Soft drifting foreground snow specks -->
-                    <circle cx="44" cy="88" r="1.8" fill="#ffffff" opacity="0.72"/>
-                    <circle cx="110" cy="108" r="1.6" fill="#ffffff" opacity="0.68"/>
-                    <circle cx="34" cy="152" r="2" fill="#ffffff" opacity="0.64"/>
-                    <circle cx="136" cy="140" r="1.5" fill="#ffffff" opacity="0.7"/>
-                  </g>
-                  <!-- Arched gold window frame outline -->
-                  <path d="M26 196 L26 92 C26 56 54 34 87 34 C120 34 148 56 148 92 L148 196 Z" stroke="url(#gcardFoilGrad)" stroke-width="2" fill="none"/>
-
-                  <!-- Right Festive Typography Zone -->
-                  <text x="220" y="76" text-anchor="middle" fill="#a81d2c" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" font-weight="700">Merry</text>
-                  <text x="220" y="100" text-anchor="middle" fill="#a81d2c" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" font-weight="700">Christmas</text>
-                  <!-- Tiny holly divider -->
-                  <g transform="translate(220, 114)">
-                    <line x1="-42" y1="0" x2="-10" y2="0" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
-                    <line x1="10" y1="0" x2="42" y2="0" stroke="url(#gcardFoilGrad)" stroke-width="0.9"/>
-                    <path d="M-9 0 C-5 -4 -1 -2 0 0 C-1 2 -5 4 -9 0 Z" fill="#236a48"/>
-                    <path d="M9 0 C5 -4 1 -2 0 0 C1 2 5 4 9 0 Z" fill="#236a48"/>
-                    <circle cx="0" cy="0" r="2.2" fill="#c92435"/>
-                  </g>
-                  <text x="220" y="138" text-anchor="middle" fill="#5e1620" font-size="16" font-weight="800" letter-spacing="3">星河圣诞夜</text>
-                  <text x="220" y="156" text-anchor="middle" fill="#8f642c" font-size="9" letter-spacing="2.2" font-family="Georgia, serif">2026 · WINTER EDITION</text>
-                  <!-- Subtle star accents on cream paper -->
-                  <circle cx="172" cy="58" r="1.2" fill="#cf9734" opacity="0.68"/>
-                  <circle cx="270" cy="64" r="1.3" fill="#c92435" opacity="0.52"/>
-                  <circle cx="268" cy="148" r="1.1" fill="#236a48" opacity="0.55"/>
+                  <!-- Delicate divider separating tree from centered recipient text -->
+                  <line x1="48" y1="194" x2="140" y2="194" stroke="url(#gcardFoilGrad)" stroke-width="0.75" opacity="0.58"/>
+                  <path d="M150 189.5 L151.5 193 L155 194 L151.5 195 L150 198.5 L148.5 195 L145 194 L148.5 193 Z" fill="#ffe49e" opacity="0.88"/>
+                  <line x1="160" y1="194" x2="252" y2="194" stroke="url(#gcardFoilGrad)" stroke-width="0.75" opacity="0.58"/>
                 </svg>
                 <div class="gcard-fold-sheen" aria-hidden="true"></div>
                 <div class="gcard-cover-recipient">
                   <span class="gcard-to-prefix">请</span>
                   <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span>
                   <span class="gcard-to-suffix">签收</span>
+                </div>
+                <div class="gcard-flip-cue" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 11 12 6 7 11"/>
+                    <polyline points="17 18 12 13 7 18"/>
+                  </svg>
                 </div>
               </div>
 
@@ -2646,57 +2822,17 @@
                 <div class="gcard-left-script">Warmest Wishes for a<br>Magical Christmas</div>
               </div>
             </div>
-
-            <!-- Woven Burgundy & Gold-Edged Ribbon Clasp Tab at Bottom Edge -->
-            <div class="gcard-clasp-ribbon" aria-hidden="true"></div>
-
-            <!-- Organic Melted-Wax Seal Stamp Button (cracks & shatters before card unfolds!) -->
-            <button class="wax-seal-trigger" id="waxSealBtn" type="button" aria-label="点击震碎蜡封开启圣诞贺卡">
-              <span class="wax-halo"></span>
-              <span class="wax-halo h2"></span>
-              <svg class="wax-stamp-svg" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                  <radialGradient id="gcardWaxBody" cx="34%" cy="30%" r="68%">
-                    <stop offset="0%" stop-color="#e34a56"/>
-                    <stop offset="48%" stop-color="#ad1d2b"/>
-                    <stop offset="100%" stop-color="#5d0a13"/>
-                  </radialGradient>
-                  <radialGradient id="gcardWaxRim" cx="30%" cy="24%" r="72%">
-                    <stop offset="0%" stop-color="#f2848c" stop-opacity="0.65"/>
-                    <stop offset="55%" stop-color="#8c111e" stop-opacity="0.18"/>
-                    <stop offset="100%" stop-color="#3c040a" stop-opacity="0.72"/>
-                  </radialGradient>
-                  <linearGradient id="gcardSealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fff8d8"/>
-                    <stop offset="50%" stop-color="#f2c468"/>
-                    <stop offset="100%" stop-color="#bd8424"/>
-                  </linearGradient>
-                </defs>
-                <!-- Organic irregular melted wax blob outer perimeter -->
-                <path d="M33 5 C40 4 46 8 51 11 C57 14 62 20 62 28 C62 35 64 42 59 49 C55 55 48 61 40 62 C33 63 26 63 19 59 C12 55 7 49 6 41 C5 33 4 25 9 18 C13 11 21 7 28 6 C30 5.5 31.5 5 33 5 Z" fill="url(#gcardWaxBody)"/>
-                <!-- Raised melted rim highlight -->
-                <path d="M33 5 C40 4 46 8 51 11 C57 14 62 20 62 28 C62 35 64 42 59 49 C55 55 48 61 40 62 C33 63 26 63 19 59 C12 55 7 49 6 41 C5 33 4 25 9 18 C13 11 21 7 28 6 C30 5.5 31.5 5 33 5 Z" fill="url(#gcardWaxRim)"/>
-                <!-- Recessed inner stamp ring -->
-                <circle cx="34" cy="34" r="20.5" fill="#9a1724" stroke="#700b15" stroke-width="1.6"/>
-                <circle cx="34" cy="34" r="18.2" stroke="url(#gcardSealGold)" stroke-width="1" stroke-dasharray="2.4 2" opacity="0.82"/>
-                <!-- Embossed golden-rose 8-point Christmas star -->
-                <path d="M34 19 L36.4 29.8 L47 34 L36.4 38.2 L34 49 L31.6 38.2 L21 34 L31.6 29.8 Z" fill="url(#gcardSealGold)"/>
-                <path d="M34 24.5 L35.6 31.6 L42.5 34 L35.6 36.4 L34 43.5 L32.4 36.4 L25.5 34 L32.4 31.6 Z" fill="#fffdf2" opacity="0.82"/>
-                <path d="M27.5 27.5 L32.5 32.5 M40.5 27.5 L35.5 32.5 M27.5 40.5 L32.5 35.5 M40.5 40.5 L35.5 35.5" stroke="#ffe7a6" stroke-width="1.2" stroke-linecap="round"/>
-                <circle cx="34" cy="34" r="2" fill="#ffffff"/>
-                <!-- Glowing fracture crack lines shown during crack phase -->
-                <g class="wax-crack-lines" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M34 34 L28 24 L22 18 L14 14 M34 34 L42 25 L48 16 L54 11 M34 34 L45 38 L55 44 L61 48 M34 34 L31 46 L25 56 L21 61 M34 34 L22 36 L12 41 L6 43" stroke="#fff3c8" stroke-width="2.1"/>
-                  <path d="M34 34 L28 24 L22 18 L14 14 M34 34 L42 25 L48 16 L54 11 M34 34 L45 38 L55 44 L61 48 M34 34 L31 46 L25 56 L21 61 M34 34 L22 36 L12 41 L6 43" stroke="#3c050a" stroke-width="0.9"/>
-                </g>
-              </svg>
-            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <button class="exit-preview-pill" id="exitPreviewBtn" type="button" hidden>✏️ 返回编辑视角</button>
+    <button class="exit-preview-pill" id="exitPreviewBtn" type="button" title="返回编辑视角" aria-label="返回编辑视角" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+    </button>
 
     <!-- ======================================================
          INTERACTIVE ORNAMENT MODAL (Tap Outside to Close)
@@ -3621,7 +3757,6 @@
   const deliveryEnvelopeWrap = document.getElementById("deliveryEnvelopeWrap");
   const deliveryEnvelope = document.getElementById("deliveryEnvelope");
   const starWorld = document.getElementById("starWorld");
-  const waxSealBtn = document.getElementById("waxSealBtn");
   const auroraCurtain = document.getElementById("auroraCurtain");
   const finaleBanner = document.getElementById("finaleBanner");
   const finaleBannerTitle = document.getElementById("finaleBannerTitle");
@@ -3632,7 +3767,7 @@
   let deliveryStartMs = 0;
   let tossTriggered = false;
   let landBurstTriggered = false;
-  let openTimer0 = null, openTimer1 = null, openTimer2 = null, openTimer3 = null;
+  let openTimer1 = null, openTimer2 = null, openTimer3 = null;
 
   function resetSantaRig() {
     santaSleigh.classList.remove("card-tossed");
@@ -3685,7 +3820,7 @@
     sleighTrail.length = 0;
 
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
     resetSantaRig();
     deliveryEnvelopeWrap.style.opacity = "0";
     santaSleigh.style.opacity = "0";
@@ -3828,67 +3963,26 @@
   function spawnSealSparks() {
     const vp = document.getElementById("viewport");
     const vpRect = vp.getBoundingClientRect();
-    const sealRect = waxSealBtn.getBoundingClientRect();
-    const cx = sealRect.left + sealRect.width * 0.5 - vpRect.left;
-    const cy = sealRect.top + sealRect.height * 0.5 - vpRect.top;
-    for (let i = 0; i < 32; i++) {
+    const cardRect = deliveryEnvelope.getBoundingClientRect();
+    const cx = cardRect.left + cardRect.width * 0.5 - vpRect.left;
+    const cy = cardRect.bottom - 18 - vpRect.top;
+    for (let i = 0; i < 28; i++) {
       const sp = document.createElement("span");
       sp.className = "seal-spark";
       sp.style.left = `${cx}px`;
       sp.style.top = `${cy}px`;
-      const sz = 4 + Math.random() * 4.5;
+      const sz = 4 + Math.random() * 4;
       sp.style.width = `${sz.toFixed(1)}px`;
       sp.style.height = `${sz.toFixed(1)}px`;
       vp.appendChild(sp);
-      const ang = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.22;
-      const dist = 60 + Math.random() * 115;
+      const ang = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.22;
+      const dist = 54 + Math.random() * 110;
       requestAnimationFrame(() => {
         sp.style.transform = `translate(${(Math.cos(ang) * dist).toFixed(1)}px, ${(Math.sin(ang) * dist).toFixed(1)}px) scale(0.08)`;
         sp.style.opacity = "0";
       });
       setTimeout(() => sp.remove(), 860);
     }
-  }
-
-  function spawnWaxShatterShards() {
-    const vp = document.getElementById("viewport");
-    const vpRect = vp.getBoundingClientRect();
-    const sealRect = waxSealBtn.getBoundingClientRect();
-    const cx = sealRect.left + sealRect.width * 0.5 - vpRect.left;
-    const cy = sealRect.top + sealRect.height * 0.5 - vpRect.top;
-    const shapes = [
-      "polygon(12% 0%, 92% 14%, 100% 78%, 45% 100%, 0% 62%)",
-      "polygon(0% 18%, 78% 0%, 100% 60%, 62% 100%, 14% 82%)",
-      "polygon(20% 0%, 100% 24%, 82% 96%, 10% 88%, 0% 42%)",
-      "polygon(8% 12%, 86% 0%, 98% 68%, 52% 100%, 0% 72%)",
-      "polygon(0% 28%, 68% 0%, 100% 48%, 74% 100%, 18% 92%)",
-      "polygon(16% 0%, 96% 18%, 88% 84%, 34% 100%, 0% 56%)",
-      "polygon(0% 10%, 82% 8%, 100% 74%, 48% 100%, 12% 76%)",
-      "polygon(24% 0%, 100% 16%, 92% 88%, 28% 96%, 0% 48%)"
-    ];
-    for (let i = 0; i < 8; i++) {
-      const shard = document.createElement("span");
-      shard.className = "wax-shard";
-      const w = 11 + Math.random() * 7;
-      const h = 10 + Math.random() * 7;
-      shard.style.width = `${w.toFixed(1)}px`;
-      shard.style.height = `${h.toFixed(1)}px`;
-      shard.style.left = `${(cx - w * 0.5).toFixed(1)}px`;
-      shard.style.top = `${(cy - h * 0.5).toFixed(1)}px`;
-      shard.style.clipPath = shapes[i % shapes.length];
-      vp.appendChild(shard);
-      const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.28;
-      const dist = 54 + Math.random() * 68;
-      const dx = Math.cos(ang) * dist;
-      const dy = Math.sin(ang) * dist + 48 + Math.random() * 40;
-      const rot = (Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 180);
-      requestAnimationFrame(() => {
-        shard.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot.toFixed(0)}deg) scale(0.55)`;
-        shard.style.opacity = "0";
-      });
-      setTimeout(() => shard.remove(), 740);
-    }
-    spawnSealSparks();
   }
 
   function tryEnterImmersiveFullscreen() {
@@ -3913,28 +4007,20 @@
     if (deliveryPhase !== "ready") return;
     currentStage = "opening";
     deliveryPhase = "opening";
-    clearTimeout(openTimer0);
     clearTimeout(openTimer1);
     clearTimeout(openTimer2);
     clearTimeout(openTimer3);
 
-    // Phase 0 (0ms): Immersive fullscreen + unlock BGM from 0:00 + crack fractures appear & shake wax seal!
+    // Phase 1 (0ms): Immersive fullscreen + unlock BGM from 0:00 + stardust burst + card gently lifts
     tryEnterImmersiveFullscreen();
     startMerryChristmasAudio(true);
-    playSfx("waxcrack");
-    if (navigator.vibrate) try { navigator.vibrate([12, 35, 18]); } catch (e) {}
+    playSfx("unseal");
+    spawnSealSparks();
+    if (navigator.vibrate) try { navigator.vibrate(16); } catch (e) {}
     deliveryEnvelopeWrap.classList.add("opening");
-    deliveryEnvelope.classList.add("phase-crack");
+    deliveryEnvelope.classList.add("phase-unseal");
 
-    // Phase 1 (160ms): Wax seal shatters into 8 flying shards + stardust burst + ribbon detaches!
-    openTimer0 = setTimeout(() => {
-      if (currentStage !== "opening") return;
-      playSfx("unseal");
-      spawnWaxShatterShards();
-      deliveryEnvelope.classList.add("phase-unseal");
-    }, 160);
-
-    // Phase 2 (460ms): Front cover hinges UPWARD 3D (rotateX 160deg) revealing both parchment inner pages
+    // Phase 2 (220ms): Front cover hinges UPWARD 3D (rotateX 160deg) revealing both parchment inner pages
     // + golden starlight portal rises while 3D starry cyclone starts behind!
     openTimer1 = setTimeout(() => {
       if (currentStage !== "opening") return;
@@ -3944,27 +4030,26 @@
       setTreeTheme((state.extras && state.extras.defaultTheme) || "classic", true);
       startGLRenderLoop();
       triggerTornadoChoreography();
-    }, 460);
+    }, 220);
 
-    // Phase 3 (1480ms): Plunge smoothly through the glowing open card pages into the starry night sky
+    // Phase 3 (1260ms): Plunge smoothly through the glowing open card pages into the starry night sky
     openTimer2 = setTimeout(() => {
       if (currentStage !== "opening") return;
       envelopeStage.classList.add("opening-backdrop");
       deliveryEnvelope.classList.add("phase-bloom");
-    }, 1480);
+    }, 1260);
 
-    // Phase 4 (2260ms): Complete handoff — fully immersed in the 3D starry Christmas tree
+    // Phase 4 (2040ms): Complete handoff — fully immersed in the 3D starry Christmas tree
     openTimer3 = setTimeout(() => {
       if (currentStage !== "opening") return;
       currentStage = "tree";
       envelopeStage.classList.add("hidden-stage");
       coverActive = false;
       stopCoverFxLoop();
-    }, 2260);
+    }, 2040);
   }
 
   function resetToCover() {
-    clearTimeout(openTimer0);
     clearTimeout(openTimer1);
     clearTimeout(openTimer2);
     clearTimeout(openTimer3);
@@ -3980,13 +4065,12 @@
     hideFinaleBanner();
     stopMagicFx();
     stopBgmAndRewind(false);
-    document.querySelectorAll(".wax-shard").forEach(n => n.remove());
     starWorld.classList.remove("active");
     document.getElementById("ornamentPins").classList.remove("ready");
     document.getElementById("cinemaCaption").classList.remove("visible");
     envelopeStage.classList.remove("hidden-stage", "opening-backdrop");
     deliveryEnvelopeWrap.classList.remove("delivered", "opening");
-    deliveryEnvelope.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
+    deliveryEnvelope.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
     resetSantaRig();
     initCoverFx();
     startCoverFxLoop();
@@ -4015,10 +4099,6 @@
     showToast("✨ 已重开圣诞惊喜，星树正为你重新点亮");
   }
 
-  waxSealBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    openGreetingCardToTree();
-  });
   deliveryEnvelope.addEventListener("click", (e) => {
     e.stopPropagation();
     openGreetingCardToTree();
@@ -7908,7 +7988,7 @@
       const dew = cloned.querySelector("#deliveryEnvelopeWrap");
       if (dew) { dew.classList.remove("delivered", "opening"); dew.style.opacity = "0"; dew.style.transform = ""; }
       const de = cloned.querySelector("#deliveryEnvelope");
-      if (de) de.classList.remove("phase-crack", "phase-unseal", "phase-open-cover", "phase-bloom");
+      if (de) de.classList.remove("phase-unseal", "phase-open-cover", "phase-bloom");
       const sw = cloned.querySelector("#starWorld");
       if (sw) { sw.classList.remove("active", "theme-aurora", "theme-rose", "theme-champagne"); }
       const op = cloned.querySelector("#ornamentPins");
@@ -7927,7 +8007,7 @@
       if (va) va.removeAttribute("src");
       const ma = cloned.querySelector("#motionAuthBtn");
       if (ma) ma.style.display = "none";
-      cloned.querySelectorAll(".floating-note, .seal-spark, .wax-shard").forEach(n => n.remove());
+      cloned.querySelectorAll(".floating-note, .seal-spark").forEach(n => n.remove());
 
       const tEl = cloned.querySelector("title");
       if (tEl) tEl.textContent = `致${state.to || "你"} · ${state.title || "星河圣诞夜"}`;
@@ -7968,7 +8048,7 @@
       pendingFinale = false;
       rebuildOrnamentPins();
       resetToCover();
-      showToast("👀 已切换为收礼人视角，随时点左上角「返回编辑视角」恢复");
+      showToast("👀 已进入收礼人视角，点左上角返回按钮可随时恢复编辑");
     });
 
     if (exitPreviewBtn) {
