@@ -4709,11 +4709,11 @@
 
           float isMainSpiral = aAux.x;
           float energyScale = (aAux.y > 0.01) ? aAux.y : 1.0;
-          float baseEnergy = ((aRole < 0.5) ? 0.64 : mix(0.62, 0.90, isMainSpiral)) * energyScale;
+          float baseEnergy = ((aRole < 0.5) ? 0.40 : mix(0.34, 0.72, isMainSpiral)) * energyScale;
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
           alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.04, 1.0);
-          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 4.25 && settled > 0.5) ? 1.0 : 0.0);
+          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 4.05 && settled > 0.5) ? 1.0 : 0.0);
         }
 
         vec4 mvPos = uView * vec4(pos, 1.0);
@@ -4722,8 +4722,8 @@
         float camDepth = -mvPos.z;
         float depthFade = (aRole < 1.5) ? clamp(1.36 - (camDepth - 7.8) * 0.11, 0.48, 1.0) : 1.0;
 
-        float distScale = 36.5 / max(1.2, camDepth);
-        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.6, max(2.6, uMaxPointSize));
+        float distScale = 27.5 / max(1.2, camDepth);
+        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.2, max(2.2, uMaxPointSize));
 
         vColor = col;
         vAlpha = alpha * depthFade;
@@ -4758,36 +4758,36 @@
           vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
           gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else if (vMode > 1.5) {
-          float core = smoothstep(0.36, 0.06, d) * 0.85 + exp(-d * d * 20.0) * 0.82;
+          float core = exp(-d * d * 34.0) * 1.15;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float softCross = (exp(-ay * 15.0) * exp(-ax * 3.4) + exp(-ax * 15.0) * exp(-ay * 3.4)) * 0.45;
-          float halo = exp(-d * d * 7.8) * 0.34 * smoothstep(1.0, 0.60, d);
-          float intensity = min(1.45, core + softCross + halo);
-          vec3 cometCol = mix(vColor * 1.05, vec3(1.0, 0.99, 0.94), clamp(core * 0.48, 0.0, 1.0));
+          float softCross = (exp(-ay * 22.0) * exp(-ax * 3.8) + exp(-ax * 22.0) * exp(-ay * 3.8)) * 0.28;
+          float halo = exp(-d * d * 14.0) * 0.20 * smoothstep(1.0, 0.62, d);
+          float intensity = min(1.35, core + softCross + halo);
+          vec3 cometCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.94), clamp(core * 0.26, 0.0, 0.40));
           gl_FragColor = vec4(cometCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else if (vMode > 0.5) {
-          float core = smoothstep(0.28, 0.05, d) * 1.05 + exp(-d * d * 36.0) * 0.95;
-          float tightHalo = exp(-d * d * 12.5) * 0.28;
+          float core = exp(-d * d * 64.0) * 1.25 + smoothstep(0.18, 0.03, d) * 0.55;
+          float tightHalo = exp(-d * d * 20.0) * 0.14;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float rayH = exp(-ay * 30.0) * exp(-ax * 2.35);
-          float rayV = exp(-ax * 30.0) * exp(-ay * 2.35);
+          float rayH = exp(-ay * 42.0) * exp(-ax * 2.4);
+          float rayV = exp(-ax * 42.0) * exp(-ay * 2.4);
           float d1 = abs(uv.x + uv.y) * 1.4142;
           float d2 = abs(uv.x - uv.y) * 1.4142;
-          float diag = (exp(-d1 * 34.0) + exp(-d2 * 34.0)) * exp(-d * 4.5) * 0.36;
-          float edgeSoft = smoothstep(1.0, 0.78, d);
-          float intensity = min(1.55, core + tightHalo + (rayH + rayV) * 0.95 + diag) * edgeSoft;
-          vec3 sparkCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.55, 0.0, 1.0));
+          float diag = (exp(-d1 * 48.0) + exp(-d2 * 48.0)) * exp(-d * 4.8) * 0.30;
+          float edgeSoft = smoothstep(1.0, 0.80, d);
+          float intensity = min(1.48, core + tightHalo + (rayH + rayV) * 0.92 + diag) * edgeSoft;
+          vec3 sparkCol = mix(vColor * 1.12, vec3(1.0, 0.99, 0.95), clamp(core * 0.22, 0.0, 0.35));
           gl_FragColor = vec4(sparkCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else {
-          float core = smoothstep(0.34, 0.06, d) * 0.92 + exp(-d * d * 28.0) * 0.82;
+          float core = exp(-d * d * 54.0) * 1.15 + smoothstep(0.20, 0.03, d) * 0.50;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float crossStar = (exp(-ay * 18.0) * exp(-ax * 3.8) + exp(-ax * 18.0) * exp(-ay * 3.8)) * 0.58;
-          float rim = exp(-d * d * 11.5) * 0.24 * smoothstep(1.0, 0.58, d);
-          float intensity = min(1.38, core + crossStar + rim);
-          vec3 starCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.50, 0.0, 1.0));
+          float crossStar = (exp(-ay * 32.0) * exp(-ax * 4.5) + exp(-ax * 32.0) * exp(-ay * 4.5)) * 0.42;
+          float rim = exp(-d * d * 18.0) * 0.12 * smoothstep(1.0, 0.65, d);
+          float intensity = min(1.28, core + crossStar + rim);
+          vec3 starCol = mix(vColor * 1.12, vec3(1.0, 0.99, 0.96), clamp(core * 0.16, 0.0, 0.28));
           gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         }
       }
@@ -5099,8 +5099,8 @@
     }
 
     // ROLE 3b: Blazing Dual-Layer Twinkling Diamond Star
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 44.0, 3, 1.0, [0.0, 0, 0]);
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 22.0, 3, 1.0, [0.35, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 48.0, 3, 1.0, [0.0, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 24.0, 3, 1.0, [0.35, 0, 0]);
 
     // ROLE 4: Summit Starburst Firework Cascade (540)
     const burstPal = [[1.0, 0.94, 0.64], [1.0, 0.78, 0.40], [0.70, 0.94, 1.0], [1.0, 0.48, 0.58], [1.0, 0.99, 0.92]];
@@ -5352,7 +5352,7 @@
 
   function resizeGL() {
     const rect = glCanvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const w = Math.max(300, rect.width || window.innerWidth);
     const h = Math.max(450, rect.height || window.innerHeight);
     glCanvas.width = Math.round(w * dpr);
