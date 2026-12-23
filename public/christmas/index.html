@@ -4316,13 +4316,18 @@
   let loopStartMs = 0;
   let loopActive = false;
 
+  function getDefaultCamDist(w, h) {
+    const aspect = Math.max(0.38, (w || 375) / Math.max(1, h || 740));
+    return Math.max(8.2, Math.min(12.4, 4.55 / aspect + 1.15));
+  }
+  let userHasZoomed = false;
   let yaw = 0.25;
   let pitch = 0.15;
-  let camDist = 7.9;
+  let camDist = getDefaultCamDist(window.innerWidth, window.innerHeight);
   const AUTO_SPIN = 0.0025;
   let isOrbitDragging = false;
   let lastPtrX = 0, lastPtrY = 0;
-  let pinchDist0 = 0, camDist0 = 7.9;
+  let pinchDist0 = 0, camDist0 = camDist;
 
   let ornamentAnchors = [];
   const pinsContainer = document.getElementById("ornamentPins");
@@ -4708,17 +4713,17 @@
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
           alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.04, 1.0);
-          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 3.55 && settled > 0.5) ? 1.0 : 0.0);
+          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 4.25 && settled > 0.5) ? 1.0 : 0.0);
         }
 
         vec4 mvPos = uView * vec4(pos, 1.0);
         gl_Position = uProj * mvPos;
 
         float camDepth = -mvPos.z;
-        float depthFade = (aRole < 1.5) ? clamp(1.38 - (camDepth - 5.5) * 0.13, 0.44, 1.0) : 1.0;
+        float depthFade = (aRole < 1.5) ? clamp(1.36 - (camDepth - 7.8) * 0.11, 0.48, 1.0) : 1.0;
 
-        float distScale = 24.0 / max(1.2, camDepth);
-        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.2, max(2.2, uMaxPointSize));
+        float distScale = 36.5 / max(1.2, camDepth);
+        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.6, max(2.6, uMaxPointSize));
 
         vColor = col;
         vAlpha = alpha * depthFade;
@@ -4880,9 +4885,9 @@
         (0.25 + 0.17 * blendTop) + Math.random() * 0.05
       ];
       if (isSoftCore) {
-        pushP(ground, [tx, y, tz], col, 2.8 + Math.random() * 1.2, 0, hFrac * 0.88, [0, 0.88, 1.0]);
+        pushP(ground, [tx, y, tz], col, 3.1 + Math.random() * 1.3, 0, hFrac * 0.88, [0, 0.88, 1.0]);
       } else {
-        pushP(ground, [tx, y, tz], col, 2.0 + Math.random() * 1.0, 0, hFrac * 0.88, [0, 0.88, 0.0]);
+        pushP(ground, [tx, y, tz], col, 2.3 + Math.random() * 1.1, 0, hFrac * 0.88, [0, 0.88, 0.0]);
       }
     }
 
@@ -4903,13 +4908,13 @@
 
       let col, sz;
       if (i % 23 === 0) {
-        col = [1.0, 0.28, 0.38]; sz = 3.1 + Math.random() * 1.0;
+        col = [1.0, 0.28, 0.38]; sz = 3.8 + Math.random() * 1.2;
       } else if (i % 31 === 0) {
-        col = [0.68, 0.93, 1.0]; sz = 2.9 + Math.random() * 0.95;
+        col = [0.68, 0.93, 1.0]; sz = 3.6 + Math.random() * 1.1;
       } else if (i % 4 === 0) {
-        col = [1.0, 0.97, 0.84]; sz = 2.85 + Math.random() * 1.15;
+        col = [1.0, 0.97, 0.84]; sz = 3.6 + Math.random() * 1.3;
       } else {
-        col = [1.0, 0.84 + Math.random() * 0.10, 0.42 + Math.random() * 0.16]; sz = 2.55 + Math.random() * 1.15;
+        col = [1.0, 0.84 + Math.random() * 0.10, 0.42 + Math.random() * 0.16]; sz = 3.3 + Math.random() * 1.3;
       }
 
       const r = coneR * depthFrac;
@@ -4932,7 +4937,7 @@
       const angOffset = (Math.random() - 0.5) * 0.12;
       const yDroop = (Math.random() - 0.5) * 0.06;
       const col = Math.random() > 0.35 ? [0.98, 0.86, 0.54] : [0.78, 0.94, 1.0];
-      const sz = 2.15 + Math.random() * 0.95;
+      const sz = 2.6 + Math.random() * 1.1;
       const r = coneR * depthFrac;
       const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
       pushP(ground, [cx + Math.cos(theta + angOffset) * r, y, cz + Math.sin(theta + angOffset) * r], col, sz, 1, p, [0.55, 0.92, 0]);
@@ -4971,7 +4976,7 @@
         col = [0.76, 0.94, 1.0];
         isMain = 0.42;
       }
-      const sz = 2.1 + Math.random() * 1.35;
+      const sz = 2.4 + Math.random() * 1.3;
       const eScale = 0.68 + Math.random() * 0.16;
       pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0]);
     }
@@ -5011,7 +5016,7 @@
         col = [1.0, 0.32, 0.44];
         isMain = 0.35;
       }
-      const sz = 1.9 + Math.random() * 1.2;
+      const sz = 2.2 + Math.random() * 1.2;
       const eScale = 0.62 + Math.random() * 0.20;
       pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0]);
     }
@@ -5094,8 +5099,8 @@
     }
 
     // ROLE 3b: Blazing Dual-Layer Twinkling Diamond Star
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 48.0, 3, 1.0, [0.0, 0, 0]);
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 24.0, 3, 1.0, [0.35, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 44.0, 3, 1.0, [0.0, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 22.0, 3, 1.0, [0.35, 0, 0]);
 
     // ROLE 4: Summit Starburst Firework Cascade (540)
     const burstPal = [[1.0, 0.94, 0.64], [1.0, 0.78, 0.40], [0.70, 0.94, 1.0], [1.0, 0.48, 0.58], [1.0, 0.99, 0.92]];
@@ -5355,6 +5360,7 @@
     glCanvas._cssW = w;
     glCanvas._cssH = h;
     glCanvas._dpr = dpr;
+    if (!userHasZoomed) camDist = getDefaultCamDist(w, h);
     if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
     resizeMagicFx(w, h, dpr);
   }
@@ -5558,7 +5564,10 @@
     if (activePointers.size === 2) {
       const pts = Array.from(activePointers.values());
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist0 > 10) camDist = Math.max(4.8, Math.min(11.4, camDist0 * (pinchDist0 / dist)));
+      if (pinchDist0 > 10) {
+        userHasZoomed = true;
+        camDist = Math.max(4.8, Math.min(15.0, camDist0 * (pinchDist0 / dist)));
+      }
     } else if (isOrbitDragging && activePointers.size === 1) {
       const dx = e.clientX - lastPtrX;
       const dy = e.clientY - lastPtrY;
@@ -5576,7 +5585,8 @@
   glCanvas.addEventListener("pointercancel", releasePointer);
   glCanvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    camDist = Math.max(4.8, Math.min(11.4, camDist + e.deltaY * 0.004));
+    userHasZoomed = true;
+    camDist = Math.max(4.8, Math.min(15.0, camDist + e.deltaY * 0.004));
   }, { passive: false });
 
   // =========================================================================
