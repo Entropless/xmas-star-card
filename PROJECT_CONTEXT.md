@@ -88,11 +88,11 @@
     * `0–2.75s`：沿 S 型贝塞尔曲线由远及近迎面俯冲，随水平速度自动压坡度倾斜（`roll`）、微转向（`yaw`）与末端抬头减速（`pitch`）；双滑撬持续拖出**双股金色星尘尾迹**。
     * 关节联动：双驯鹿反相奔跑起伏、前腿（`#deerLeftLegs` / `#deerRightLegs`）蹬踏伸缩、船头铜灯笼（`#sleighLantern`）随转弯惯性摆动、帽尾毛球（`#santaHatTail`）随风飘动。
     * 抛卡与离场（`2.75–4.65s`）：圣诞老人右手（`#santaThrowArm`）先抬起蓄力 → 向前挥臂甩出贺卡（同时 `.santa-held-card` 隐藏）→ 挥手告别；雪橇随后仰头加速**从镜头上方飞越离场**；贺卡带 3D 翻飞（`perspective rotateX/rotateZ`）回平落位。
-* **横版黄金比例上下翻折星空贺卡（****`1 : 0.618`****）**：
-    * 尺寸：`width: min(316px, 84vw)`、`aspect-ratio: 1 / 0.618;`（约 `316 × 195px`）。
-    * 视觉（`viewBox="0 0 320 198"`）：深蓝午夜星空封面 + 双线香槟金边框 + 四角小星点。
-    * **左侧（****`cx = 92`****）**：弯月星空 + 立体螺旋星空圣诞树 SVG（与内部 3D 树视觉一致：200 颗翠绿/薄荷/暖金/冰蓝/宝石红彩星、暖琥珀星粒树干、雪地星光圆盘、4.6 圈金色螺旋光带、彗星亮点与八芒钻石顶星）。
-    * **右侧（****`cx = 230`****）**：烫金 `MERRY CHRISTMAS` + 星芒分隔线 + `星河圣诞夜`，下方居中嵌入无边框手写收件人 `请 <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span> 签收`（`MuyaoPleased` 字体 + 金色虚线下划线，带 `min-width: 0; overflow: hidden; text-overflow: ellipsis;` 防溢出）。
+* **横版优雅比例上下翻折星空贺卡（****`1 : 0.72`****）**：
+    * 尺寸：`width: min(352px, 90vw)`、`aspect-ratio: 1 / 0.72;`（约 `352 × 253px`）。
+    * 视觉（`viewBox="0 0 320 230"`）：深蓝午夜星空封面 + 双线香槟金边框 + 四角小星点。
+    * **左侧（****`cx = 92`****，`translate(0, 16)`）**：弯月星空 + 立体螺旋星空圣诞树 SVG（与内部 3D 树视觉一致：200 颗翠绿/薄荷/暖金/冰蓝/宝石红彩星、暖琥珀星粒树干、雪地星光圆盘、4.6 圈金色螺旋光带、彗星亮点与八芒钻石顶星）。
+    * **右侧（****`cx = 226`****）**：烫金矢量花体 **`Merry Christmas`**（基于 `SnellRoundhand-Bold` 提取的纯 SVG 轮廓路径 + `gcardScriptGlow` 柔金滤镜，零外链且全设备一致）+ 上下星芒分隔线，下方居中嵌入无边框手写收件人 `请 <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span> 签收`（`MuyaoPleased` 字体 + 金色虚线下划线，带 `min-width: 0; overflow: hidden; text-overflow: ellipsis;` 防溢出）。
     * **极简开启与上下翻折动画**：无错位蜡封，直接**轻点或上滑整张贺卡**触发（右下角内嵌轻盈上浮双箭头 `.gcard-flip-cue`）：
     * `0ms`：调用 `tryEnterImmersiveFullscreen()` + 同步解锁并**从** **`0:00`** **启动 BGM** + 底边中央迸发 28 颗金星火花 + 贺卡微抬（`phase-unseal`）；
     * `220ms`：前封面绕顶部书脊 `rotateX(160deg)` **向上翻折**，整本贺卡平滑下移 `26%` 居中呈现上下两张奶油羊皮纸内页（动态同步 `#cardInnerEyebrow` 与 `#cardInnerTitle`），同时背后启动 3D 星空龙卷风；
@@ -142,7 +142,7 @@
 
 * **本项目防白嫖与数据隔离方案（「一码绑一卡」+** **`?code=`** **直达解锁）**：
     * 公开页 `/christmas/` 仅作演示试玩（默认隐藏离线 `.html` 导出与 `#gz=` 工具，仅管理员 `?admin=` 或本地 `file://` 可见）；**无口令无法云端封缄**，且线上 HTTP 错误**严禁降级为** **`#gz=`** **纯文字免费链接**。
-    * 下单自动发直达链接 `https://card.entropless.com/christmas/?code=XXXXXXXX`：买家点开免登录自动解锁定制台；已封缄过的口令会回填历史内容并原地覆盖保存**同一** **`giftId`**（二维码永久不变）；若外传给他人共用会直接覆盖自己的贺卡，天然防拼单倒卖。
+    * 下单自动发直达链接 `https://card.entropless.com/christmas/?code=XXXXXXXX`：买家点开静默自动解锁并回填历史内容（不自动弹出定制台，保留完整开卡体验）；已封缄过的口令会原地覆盖保存**同一** **`giftId`**（二维码永久不变）；若外传给他人共用会直接覆盖自己的贺卡，天然防拼单倒卖。
     * **EdgeKV 前缀分表**：`code_<CODE>` 存口令元数据（`giftId`, `scene`, `tier: "pro"|"lite"`, `maxEdits: 20`, `editWindowHours: 168`, `disabled`）；`g_<giftId>` 存贺卡内容（绝不存 `code`）；`sys_admin_secret` 存管理员密钥。
     * **按类型挂件与体积上限（前后端双校验）**：寄语 `≤ 3`（每条 `≤ 200` 字，带实时字数计数）、照片 `≤ 2`（高清自适应压缩 `maxEdge=960`，质量 `[0.84, 0.78, 0.72, 0.65]`，上限 `380 KB` Base64；礼盒实物图 `maxEdge=720`，上限 `280 KB`）、礼盒 `≤ 3`（**1 个礼盒 = 1 个盲盒**）、语音 `≤ 2`（上限 `280 KB`）。
 * **竞品调研参考（小红书** **`tree.wxmini.club`****）**：采用纯静态无后端 + URL `#` 明文传参（仅限 ≤ 48 字纯文字，**不支持照片/语音**）+ 36 位随机隐藏文件名制作页与根路径纯只读收礼页物理隔离。
