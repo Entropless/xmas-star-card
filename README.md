@@ -47,6 +47,27 @@ aliyun-esa-xmas-card/
 3. 按页面提示去你的域名 DNS 解析控制台（如阿里云云解析 DNS）添加一条 `card` 的 **CNAME 记录** 指向 ESA 给出的目标地址，并在 ESA 开启免费自动签发 **SSL/HTTPS 证书**（iPhone 录音与摇一摇下雪必须 HTTPS）。
 4. 几分钟生效后，访问 `https://card.你的域名.com/api/health` 看到 `"ok": true`，打开 `https://card.你的域名.com/christmas/` 即可正式上线接单！
 
+### 第 3.5 步：初始化防白嫖管理员密钥与批量发码（必做）
+1. 在阿里云 ESA 控制台 → **边缘计算和 AI → KV 存储 → `xmas_gifts`** 中新增一条记录：
+   - **Key**：`sys_admin_secret`
+   - **Value**：你自定义的强密钥（例如 16–32 位随机字符；**切勿提交到 Git**）
+2. 批量生成 10 个珍藏版（含照片+语音）制作直达链接，直接粘贴进闲鱼/小红书自动发货：
+   ```bash
+   curl -X POST "https://card.你的域名.com/api/admin/codes" \
+     -H "Content-Type: application/json" \
+     -H "X-Admin-Secret: 你的密钥" \
+     -d '{"count":10,"tier":"pro","scene":"christmas","maxEdits":20,"editWindowHours":168}'
+   ```
+   响应里的 `plainLines` 即为每行一条的 `?code=XXXXXXXX` 专属制作链接（买家点开免登录解锁，首次封缄后 7 天内最多覆盖修改 20 次且二维码不变）。轻享纯文字版把 `"tier"` 改为 `"lite"` 即可。
+3. 查询 / 停用 / 启用 / 重置某个口令：
+   ```bash
+   curl -X POST "https://card.你的域名.com/api/admin/code-status" \
+     -H "Content-Type: application/json" \
+     -H "X-Admin-Secret: 你的密钥" \
+     -d '{"code":"XXXX-XXXX","action":"inspect"}'
+   # action 支持: inspect | disable | enable | reset_window
+   ```
+
 ### 第 4 步（元旦/春节前无缝提速）
 - 圣诞卖单期间，你可以同步用你已有的深圳服务器在阿里云提交主域名 `你的域名.com` 的 **ICP 备案**（备案以主域名为单位，备完后 `www.`、`card.` 等所有子域名自动一起合规）。
 - 备案通过后，在 ESA 控制台 **站点管理 → 站点概况 → 加速区域** 一键切换为 **「中国内地」**，**域名不变、代码不改、老买家发出的所有贺卡短链永远有效且国内毫秒级秒开**！

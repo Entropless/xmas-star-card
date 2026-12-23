@@ -1088,6 +1088,46 @@
     flex-direction: column;
     gap: 8px;
   }
+  .code-gate-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(5, 11, 26, 0.55);
+    border: 1px solid rgba(246, 213, 138, 0.28);
+  }
+  .code-status-pill {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #ffe8b2;
+    font-weight: 700;
+  }
+  .code-status-pill.ok { color: #8ef2b8; }
+  .code-status-pill.warn { color: #ffb3be; }
+  .code-gate-row {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .code-gate-row .f-input {
+    flex: 1;
+    min-width: 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .char-counter {
+    font-size: 10.5px;
+    color: rgba(249, 223, 160, 0.65);
+    text-align: right;
+    margin-top: -2px;
+  }
+  .char-counter.over {
+    color: #ff8a9b;
+    font-weight: 700;
+  }
   .gold-block-btn {
     width: 100%;
     border: none;
@@ -2033,6 +2073,12 @@
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .add-type-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    border-color: rgba(246, 213, 138, 0.22);
   }
   .rec-btn {
     border: 1px solid rgba(255, 118, 136, 0.55);
@@ -2895,11 +2941,11 @@
           </div>
 
           <div class="sheet-pane" data-spane="wishes">
-            <div style="font-size:12px;color:rgba(255,240,206,0.78);">按需自由往树上添加心意挂件（建议总数 4–8 个，最精致不杂乱）：</div>
+            <div style="font-size:11.5px;line-height:1.5;color:rgba(255,240,206,0.82);">树上惊喜上限：✉️ 寄语 ≤3（每条≤200字）· 📸 照片 ≤2 · 🎁 礼盒 ≤3 · 🎙️ 语音 ≤2</div>
             <div class="add-type-bar">
               <button class="add-type-btn" data-add-type="photo" type="button">+ 📸 照片</button>
               <button class="add-type-btn" data-add-type="letter" type="button">+ ✉️ 寄语</button>
-              <button class="add-type-btn" data-add-type="gift" type="button">+ 🎁 礼物</button>
+              <button class="add-type-btn" data-add-type="gift" type="button">+ 🎁 礼盒</button>
               <button class="add-type-btn" data-add-type="voice" type="button">+ 🎙️ 语音</button>
             </div>
             <div id="wishEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -2912,7 +2958,14 @@
 
             <div class="pack-box">
               <h4>✨ 一键云端封缄 · 生成专属送礼短链与扫码海报</h4>
-              <p>将封面标题、全部<strong>寄语、压缩照片、录制语音、礼物礼券与互动彩蛋</strong>一键加密封存至云端，生成超短只读链接。<strong>微信/iPhone 点开即看圣诞老人送来信封，零编辑按钮！</strong></p>
+              <p>将封面标题、全部<strong>寄语、高清优化照片、录制语音、礼物盲盒与互动彩蛋</strong>一键封存至云端，生成专属只读短链。<strong>微信/iPhone 点开即看，零编辑按钮！</strong></p>
+              <div class="code-gate-box" id="codeGateBox">
+                <div class="code-status-pill" id="codeStatusPill">🔒 当前为试玩预览模式 · 输入下单获取的 8 位定制口令即可封缄生成专属短链</div>
+                <div class="code-gate-row" id="codeInputRow">
+                  <input class="f-input" id="redeemCodeInput" type="text" maxlength="24" placeholder="输入 8 位定制口令（如 X7K9-P2M4）" autocomplete="off" />
+                  <button class="outline-block-btn" id="verifyCodeBtn" type="button" style="width:auto;white-space:nowrap;padding:8px 13px;font-size:12px;">验证解锁</button>
+                </div>
+              </div>
               <button class="gold-block-btn" id="sealToCloudBtn" type="button">✨ 一键封缄，生成送礼短链与二维码</button>
             </div>
 
@@ -2936,7 +2989,7 @@
               <button class="outline-block-btn" id="previewReadonlyBtn" type="button">👁️ 立即以收礼人视角体验</button>
             </div>
 
-            <details class="pack-advanced">
+            <details class="pack-advanced" id="packAdvancedTools" hidden>
               <summary>
                 <span>⚙️ 离线兜底工具（无云端 / 电脑存档用）</span>
                 <span>展开 ▾</span>
@@ -3231,14 +3284,48 @@
     }
   } catch (e) { console.warn("Gift decode skipped:", e); }
 
+  const ITEM_LIMITS = { letter: 3, photo: 2, gift: 3, voice: 2 };
+  const LETTER_MAX_CHARS = 200;
+  const MAX_PHOTO_DATAURL_BYTES = 380000;
+  const MAX_BOX_PHOTO_DATAURL_BYTES = 280000;
+  const MAX_VOICE_DATAURL_BYTES = 280000;
   const DRAFT_STORAGE_KEY = "xmas_star_card_draft_v1";
+  const ADMIN_SECRET_SESSION_KEY = "xmas_admin_secret_v1";
+
+  function normalizeRedeemCode(raw) {
+    const cleaned = String(raw || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    return /^[A-Z0-9]{6,24}$/.test(cleaned) ? cleaned : "";
+  }
+  function formatRedeemCode(code) {
+    return (typeof code === "string" && code.length === 8) ? `${code.slice(0, 4)}-${code.slice(4)}` : String(code || "");
+  }
+
+  const redeemCodeParam = normalizeRedeemCode(urlParams.get("code") || "");
+  const adminParam = (urlParams.get("admin") || "").trim();
+  let adminSecret = "";
+  if (!isReadonlyGift) {
+    if (adminParam) {
+      adminSecret = adminParam;
+      try { sessionStorage.setItem(ADMIN_SECRET_SESSION_KEY, adminParam); } catch {}
+    } else {
+      try { adminSecret = sessionStorage.getItem(ADMIN_SECRET_SESSION_KEY) || ""; } catch {}
+    }
+  }
+  const isAdminMode = Boolean(adminSecret);
+  let activeRedeemCode = "";
+  let activeCodeMeta = null;
+  let autoUnlockWithCode = null;
   let isSimulatingReadonly = false;
+
+  function getDraftStorageKey() {
+    return activeRedeemCode ? `${DRAFT_STORAGE_KEY}_${activeRedeemCode}` : (redeemCodeParam ? `${DRAFT_STORAGE_KEY}_${redeemCodeParam}` : DRAFT_STORAGE_KEY);
+  }
 
   if (isReadonlyGift) {
     document.body.classList.add("readonly-gift");
   } else {
     try {
-      const savedDraftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      const savedDraftRaw = localStorage.getItem(getDraftStorageKey());
       if (savedDraftRaw) {
         const savedDraft = JSON.parse(savedDraftRaw);
         if (savedDraft && typeof savedDraft === "object") {
@@ -3254,7 +3341,7 @@
     clearTimeout(draftSaveTimer);
     draftSaveTimer = setTimeout(() => {
       try {
-        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(getDraftStorageKey(), JSON.stringify(state));
       } catch (e) {}
     }, 250);
   }
@@ -7025,9 +7112,44 @@
     const edFrom = document.getElementById("edFrom");
     const edHeadline = document.getElementById("edHeadline");
     const wishEditorList = document.getElementById("wishEditorList");
+    const packAdvancedTools = document.getElementById("packAdvancedTools");
+    if (packAdvancedTools) {
+      packAdvancedTools.hidden = !(isAdminMode || location.protocol === "file:");
+    }
 
     let activeRecorder = null;
     let activeRecTimer = null;
+
+    function countItemsByType() {
+      const counts = { letter: 0, photo: 0, gift: 0, voice: 0 };
+      state.items.forEach((it) => {
+        if (Object.prototype.hasOwnProperty.call(counts, it.type)) counts[it.type]++;
+      });
+      return counts;
+    }
+
+    function isLiteTier() {
+      return Boolean(activeCodeMeta && activeCodeMeta.tier === "lite" && !isAdminMode);
+    }
+
+    function updateAddButtonsState() {
+      const counts = countItemsByType();
+      const baseLabels = {
+        photo: "📸 照片",
+        letter: "✉️ 寄语",
+        gift: "🎁 礼盒",
+        voice: "🎙️ 语音"
+      };
+      document.querySelectorAll(".add-type-btn").forEach((btn) => {
+        const t = btn.dataset.addType;
+        if (!baseLabels[t]) return;
+        const cur = counts[t] || 0;
+        const max = ITEM_LIMITS[t] || 0;
+        const blockedByTier = isLiteTier() && (t === "photo" || t === "voice");
+        btn.textContent = blockedByTier ? `🔒 ${baseLabels[t]}` : `+ ${baseLabels[t]}(${cur}/${max})`;
+        btn.disabled = cur >= max || blockedByTier;
+      });
+    }
 
     function stopActiveRecorder() {
       clearInterval(activeRecTimer);
@@ -7044,21 +7166,48 @@
       edFrom.value = state.from || "";
       edHeadline.value = state.headline || "";
       renderWishEditorItems();
+      updateAddButtonsState();
     }
 
-    function compressPhoto(file) {
-      return new Promise((resolve) => {
+    function compressPhoto(file, maxEdge = 960, maxDataUrlBytes = 320000) {
+      return new Promise((resolve, reject) => {
+        if (file && file.size > 20 * 1024 * 1024) {
+          reject(new Error("FILE_TOO_LARGE"));
+          return;
+        }
         const reader = new FileReader();
+        reader.onerror = () => reject(new Error("FILE_READ_ERROR"));
         reader.onload = (ev) => {
           const im = new Image();
+          im.onerror = () => reject(new Error("IMAGE_DECODE_ERROR"));
           im.onload = () => {
-            const maxW = 640;
-            const scale = Math.min(1, maxW / Math.max(1, im.width));
-            const c = document.createElement("canvas");
-            c.width = Math.round(im.width * scale);
-            c.height = Math.round(im.height * scale);
-            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", 0.78));
+            const drawAt = (edge, quality) => {
+              const longSide = Math.max(1, im.width, im.height);
+              const scale = Math.min(1, edge / longSide);
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(im.width * scale));
+              c.height = Math.max(1, Math.round(im.height * scale));
+              const ctx = c.getContext("2d");
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
+              ctx.drawImage(im, 0, 0, c.width, c.height);
+              return c.toDataURL("image/jpeg", quality);
+            };
+            let dataUrl = "";
+            const qualities = [0.84, 0.78, 0.72, 0.65];
+            for (let i = 0; i < qualities.length; i++) {
+              dataUrl = drawAt(maxEdge, qualities[i]);
+              if (dataUrl.length <= maxDataUrlBytes) break;
+            }
+            if (dataUrl.length > maxDataUrlBytes) {
+              const fallbackEdge = Math.round(maxEdge * 0.78);
+              dataUrl = drawAt(fallbackEdge, 0.76);
+              if (dataUrl.length > maxDataUrlBytes) {
+                dataUrl = drawAt(fallbackEdge, 0.68);
+              }
+            }
+            const approxBytes = Math.round(dataUrl.length * 0.75);
+            resolve({ dataUrl, bytes: dataUrl.length, approxKb: Math.max(1, Math.round(approxBytes / 1024)) });
           };
           im.src = ev.target.result;
         };
@@ -7106,23 +7255,35 @@
         if (it.type === "photo") {
           const row = document.createElement("div");
           row.className = "photo-mini-row";
-          const fileInp = document.createElement("input");
-          fileInp.type = "file"; fileInp.accept = "image/*"; fileInp.hidden = true;
-          const upBtn = document.createElement("button");
-          upBtn.type = "button";
-          upBtn.className = "photo-upload-lbl";
-          upBtn.textContent = (it.photo && !it.photo.startsWith("data:image/svg")) ? "🖼️ 已上传照片（更换/重拍）" : "📷 选照片 / 现场拍照";
-          upBtn.onclick = () => PermissionManager.ensurePhotoPicker(() => fileInp.click());
-          fileInp.onchange = async (e) => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            it.photo = await compressPhoto(f);
-            renderWishEditorItems();
-            rebuildOrnamentPins();
-            showToast("📸 照片已自动压缩并挂上圣诞树");
-          };
-          row.appendChild(upBtn);
-          row.appendChild(fileInp);
+          if (isLiteTier()) {
+            const lockNote = document.createElement("div");
+            lockNote.style.cssText = "font-size:11px;color:rgba(255,205,150,0.85);";
+            lockNote.textContent = "🔒 当前轻享版口令不含照片上传，升级珍藏版即可添加高清实拍图";
+            row.appendChild(lockNote);
+          } else {
+            const fileInp = document.createElement("input");
+            fileInp.type = "file"; fileInp.accept = "image/*"; fileInp.hidden = true;
+            const upBtn = document.createElement("button");
+            upBtn.type = "button";
+            upBtn.className = "photo-upload-lbl";
+            upBtn.textContent = (it.photo && !it.photo.startsWith("data:image/svg")) ? "🖼️ 已上传照片（更换/重拍）" : "📷 选照片 / 现场拍照";
+            upBtn.onclick = () => PermissionManager.ensurePhotoPicker(() => fileInp.click());
+            fileInp.onchange = async (e) => {
+              const f = e.target.files && e.target.files[0];
+              if (!f) return;
+              try {
+                const res = await compressPhoto(f, 960, 320000);
+                it.photo = res.dataUrl;
+                renderWishEditorItems();
+                rebuildOrnamentPins();
+                showToast(`📸 照片已高清优化（约 ${res.approxKb} KB）并挂上圣诞树`);
+              } catch (err) {
+                showToast(err && err.message === "FILE_TOO_LARGE" ? "图片超过 20MB，请换一张小一点的照片" : "图片读取失败，请更换其他照片重试");
+              }
+            };
+            row.appendChild(upBtn);
+            row.appendChild(fileInp);
+          }
           card.appendChild(row);
 
           const inpCap = document.createElement("input");
@@ -7170,73 +7331,67 @@
           card.appendChild(row);
 
           const inpText = document.createElement("textarea");
-          inpText.className = "f-textarea"; inpText.maxLength = 240;
-          inpText.placeholder = "写下想对 TA 说的心里话…";
+          inpText.className = "f-textarea"; inpText.maxLength = LETTER_MAX_CHARS;
+          inpText.placeholder = `写下想对 TA 说的心里话（最多 ${LETTER_MAX_CHARS} 字）…`;
           inpText.value = it.text || "";
-          inpText.oninput = () => { it.text = inpText.value; };
+          const charCounter = document.createElement("div");
+          const syncCharCounter = () => {
+            const len = (inpText.value || "").length;
+            charCounter.className = `char-counter${len > LETTER_MAX_CHARS ? " over" : ""}`;
+            charCounter.textContent = `${len} / ${LETTER_MAX_CHARS} 字${len > LETTER_MAX_CHARS ? "（已超上限，请精简）" : ""}`;
+          };
+          syncCharCounter();
+          inpText.oninput = () => { it.text = inpText.value; syncCharCounter(); };
           card.appendChild(inpText);
+          card.appendChild(charCounter);
 
         } else if (it.type === "gift") {
           if (!Array.isArray(it.boxes) || it.boxes.length === 0) {
             it.boxes = [{ kind: "redpacket", code: "", text: "", photo: "" }];
+          } else if (it.boxes.length > 1) {
+            it.boxes = [it.boxes[0]];
           }
           it.giftMode = "blindbox";
+          const box = it.boxes[0];
 
-          const boxListWrap = document.createElement("div");
-          boxListWrap.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+          const sub = document.createElement("div");
+          sub.className = "blindbox-sub-card";
 
-          it.boxes.forEach((box, bi) => {
-            const sub = document.createElement("div");
-            sub.className = "blindbox-sub-card";
+          const kindSel = document.createElement("select");
+          kindSel.className = "f-select";
+          kindSel.style.fontSize = "12px";
+          [["redpacket", "🧧 红包（口令 / 金额说明）"], ["physical", "📦 实物礼物（图片 / 描述）"]].forEach(([v, txt]) => {
+            const o = document.createElement("option");
+            o.value = v; o.textContent = txt;
+            if ((box.kind || "physical") === v) o.selected = true;
+            kindSel.appendChild(o);
+          });
+          kindSel.onchange = () => {
+            box.kind = kindSel.value;
+            pickedBlindboxMap.delete(idx);
+            unboxedGiftSet.delete(idx);
+            renderWishEditorItems();
+          };
+          sub.appendChild(kindSel);
 
-            const subHead = document.createElement("div");
-            subHead.className = "blindbox-sub-head";
-            subHead.innerHTML = `<span>🎲 盲盒 #${bi + 1}</span>`;
-
-            if (it.boxes.length > 1) {
-              const rmBoxBtn = document.createElement("button");
-              rmBoxBtn.type = "button";
-              rmBoxBtn.className = "mini-del-btn";
-              rmBoxBtn.textContent = "移除";
-              rmBoxBtn.onclick = () => {
-                it.boxes.splice(bi, 1);
-                pickedBlindboxMap.delete(idx);
-                unboxedGiftSet.delete(idx);
-                renderWishEditorItems();
-              };
-              subHead.appendChild(rmBoxBtn);
-            }
-            sub.appendChild(subHead);
-
-            const kindSel = document.createElement("select");
-            kindSel.className = "f-select";
-            kindSel.style.fontSize = "12px";
-            [["redpacket", "🧧 红包（口令 / 金额说明）"], ["physical", "📦 实物礼物（图片 / 描述）"]].forEach(([v, txt]) => {
-              const o = document.createElement("option");
-              o.value = v; o.textContent = txt;
-              if ((box.kind || "physical") === v) o.selected = true;
-              kindSel.appendChild(o);
-            });
-            kindSel.onchange = () => {
-              box.kind = kindSel.value;
-              pickedBlindboxMap.delete(idx);
-              unboxedGiftSet.delete(idx);
-              renderWishEditorItems();
-            };
-            sub.appendChild(kindSel);
-
-            if (box.kind === "redpacket") {
-              const inpCode = document.createElement("input");
-              inpCode.className = "f-input";
-              inpCode.type = "text";
-              inpCode.maxLength = 48;
-              inpCode.placeholder = "红包口令（如微信/支付宝口令红包或金额）";
-              inpCode.value = box.code || "";
-              inpCode.oninput = () => { box.code = inpCode.value; };
-              sub.appendChild(inpCode);
+          if (box.kind === "redpacket") {
+            const inpCode = document.createElement("input");
+            inpCode.className = "f-input";
+            inpCode.type = "text";
+            inpCode.maxLength = 48;
+            inpCode.placeholder = "红包口令（如微信/支付宝口令红包或金额）";
+            inpCode.value = box.code || "";
+            inpCode.oninput = () => { box.code = inpCode.value; };
+            sub.appendChild(inpCode);
+          } else {
+            const row = document.createElement("div");
+            row.className = "photo-mini-row";
+            if (isLiteTier()) {
+              const lockNote = document.createElement("span");
+              lockNote.style.cssText = "font-size:11px;color:rgba(255,205,150,0.8);";
+              lockNote.textContent = "🔒 轻享版不含图片上传";
+              row.appendChild(lockNote);
             } else {
-              const row = document.createElement("div");
-              row.className = "photo-mini-row";
               const fInp = document.createElement("input");
               fInp.type = "file"; fInp.accept = "image/*"; fInp.hidden = true;
               const pBtn = document.createElement("button");
@@ -7247,9 +7402,14 @@
               fInp.onchange = async (e) => {
                 const f = e.target.files && e.target.files[0];
                 if (!f) return;
-                box.photo = await compressPhoto(f);
-                renderWishEditorItems();
-                showToast("🎁 实物礼物图片已添加");
+                try {
+                  const res = await compressPhoto(f, 720, 220000);
+                  box.photo = res.dataUrl;
+                  renderWishEditorItems();
+                  showToast(`🎁 实物礼物图片已优化（约 ${res.approxKb} KB）`);
+                } catch (err) {
+                  showToast(err && err.message === "FILE_TOO_LARGE" ? "图片超过 20MB，请换一张小一点的照片" : "图片读取失败，请更换其他照片重试");
+                }
               };
               row.appendChild(pBtn);
               row.appendChild(fInp);
@@ -7259,35 +7419,20 @@
                 clrImg.onclick = () => { box.photo = ""; renderWishEditorItems(); };
                 row.appendChild(clrImg);
               }
-              sub.appendChild(row);
             }
+            sub.appendChild(row);
+          }
 
-            const inpBoxText = document.createElement("textarea");
-            inpBoxText.className = "f-textarea";
-            inpBoxText.style.minHeight = "56px";
-            inpBoxText.maxLength = 160;
-            inpBoxText.placeholder = box.kind === "redpacket" ? "红包附言（可选）…" : "实物礼物说明 / 领取线索…";
-            inpBoxText.value = box.text || "";
-            inpBoxText.oninput = () => { box.text = inpBoxText.value; };
-            sub.appendChild(inpBoxText);
+          const inpBoxText = document.createElement("textarea");
+          inpBoxText.className = "f-textarea";
+          inpBoxText.style.minHeight = "56px";
+          inpBoxText.maxLength = 160;
+          inpBoxText.placeholder = box.kind === "redpacket" ? "红包附言（可选）…" : "实物礼物说明 / 领取线索…";
+          inpBoxText.value = box.text || "";
+          inpBoxText.oninput = () => { box.text = inpBoxText.value; };
+          sub.appendChild(inpBoxText);
 
-            boxListWrap.appendChild(sub);
-          });
-          card.appendChild(boxListWrap);
-
-          const addBoxBtn = document.createElement("button");
-          addBoxBtn.type = "button";
-          addBoxBtn.className = "outline-block-btn";
-          addBoxBtn.style.cssText = "padding:7px 10px;font-size:12px;border-style:dashed;";
-          addBoxBtn.textContent = "+ 添加一个盲盒";
-          addBoxBtn.onclick = () => {
-            if (it.boxes.length >= 6) { showToast("单个礼盒最多支持 6 个盲盒"); return; }
-            it.boxes.push({ kind: "physical", code: "", text: "", photo: "" });
-            pickedBlindboxMap.delete(idx);
-            unboxedGiftSet.delete(idx);
-            renderWishEditorItems();
-          };
-          card.appendChild(addBoxBtn);
+          card.appendChild(sub);
 
         } else if (it.type === "voice") {
           const row = document.createElement("div");
@@ -7296,7 +7441,13 @@
           const recBtn = document.createElement("button");
           recBtn.type = "button";
           recBtn.className = "rec-btn";
-          recBtn.textContent = it.audio ? "🎙️ 重新录制语音 (≤30s)" : "🎙️ 点击直接录音 (≤30s)";
+          if (isLiteTier()) {
+            recBtn.disabled = true;
+            recBtn.style.opacity = "0.48";
+            recBtn.textContent = "🔒 轻享版不含语音录制";
+          } else {
+            recBtn.textContent = it.audio ? "🎙️ 重新录制语音 (≤30s)" : "🎙️ 点击直接录音 (≤30s)";
+          }
 
           const startRecordingNow = async () => {
             try {
@@ -7342,6 +7493,10 @@
           };
 
           recBtn.onclick = () => {
+            if (isLiteTier()) {
+              showToast("当前轻享版口令不含语音录制，升级珍藏版即可解锁");
+              return;
+            }
             if (activeRecorder && activeRecorder.state === "recording") {
               stopActiveRecorder();
               return;
@@ -7379,12 +7534,23 @@
 
         wishEditorList.appendChild(card);
       });
+      updateAddButtonsState();
     }
 
     document.querySelectorAll(".add-type-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (state.items.length >= 10) { showToast("树上最多建议挂 10 份个人惊喜，视觉最精致"); return; }
         const t = btn.dataset.addType;
+        const counts = countItemsByType();
+        const typeNames = { photo: "照片挂件", letter: "寄语信封", gift: "圣诞礼盒", voice: "语音唱片" };
+        if (isLiteTier() && (t === "photo" || t === "voice")) {
+          showToast(`当前轻享版口令不含${typeNames[t] || "该类型"}，升级珍藏版即可解锁`);
+          return;
+        }
+        if (Object.prototype.hasOwnProperty.call(ITEM_LIMITS, t) && counts[t] >= ITEM_LIMITS[t]) {
+          showToast(`${typeNames[t]}最多可添加 ${ITEM_LIMITS[t]} 个哦`);
+          return;
+        }
+        if (state.items.length >= 10) { showToast("树上最多支持 10 份惊喜"); return; }
         if (t === "photo") {
           state.items.push({ type: "photo", label: "冬日专属瞬间", photo: DEFAULT_PHOTO_SVG, caption: "把这份冬日回忆挂在圣诞树上送给你", date: "2026.12.25" });
         } else if (t === "gift") {
@@ -7392,7 +7558,7 @@
         } else if (t === "voice") {
           state.items.push({ type: "voice", label: "听听我的圣诞祝福", text: "", audio: "", duration: 4 });
         } else {
-          state.items.push({ type: "letter", label: `圣诞寄语 #${state.items.length + 1}`, icon: "envelope-gold", secretMode: false, text: "愿这个冬天的每一片雪花，都替我向你道一声 Merry Christmas。" });
+          state.items.push({ type: "letter", label: `圣诞寄语 #${counts.letter + 1}`, icon: "envelope-gold", secretMode: false, text: "愿这个冬天的每一片雪花，都替我向你道一声 Merry Christmas。" });
         }
         renderWishEditorItems();
         rebuildOrnamentPins();
@@ -7812,20 +7978,198 @@
     const qrPosterWrap = document.getElementById("qrPosterWrap");
     const qrPosterImg = document.getElementById("qrPosterImg");
     const sealToCloudBtn = document.getElementById("sealToCloudBtn");
+    const codeStatusPill = document.getElementById("codeStatusPill");
+    const codeInputRow = document.getElementById("codeInputRow");
+    const redeemCodeInput = document.getElementById("redeemCodeInput");
+    const verifyCodeBtn = document.getElementById("verifyCodeBtn");
     let lastSealedUrl = "";
     let lastPosterDataUrl = "";
 
+    function formatDeadlineShort(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${m}-${day} ${hh}:${mm}`;
+    }
+
+    function updateCodeGateUI() {
+      if (!codeStatusPill || !codeInputRow) return;
+      if (isAdminMode) {
+        codeStatusPill.className = "code-status-pill ok";
+        codeStatusPill.textContent = "👑 管理员模式已启用 · 可直接生成任意新只读短链";
+        codeInputRow.style.display = "none";
+        return;
+      }
+      if (activeRedeemCode && activeCodeMeta) {
+        const tierTxt = activeCodeMeta.tier === "lite" ? "轻享版" : "珍藏版";
+        const disp = activeCodeMeta.displayCode || formatRedeemCode(activeRedeemCode);
+        const rem = Number.isFinite(activeCodeMeta.remainingEdits) ? activeCodeMeta.remainingEdits : 0;
+        const maxE = Number.isFinite(activeCodeMeta.maxEdits) ? activeCodeMeta.maxEdits : 20;
+        if (!activeCodeMeta.canEdit) {
+          codeStatusPill.className = "code-status-pill warn";
+          codeStatusPill.textContent = activeCodeMeta.windowExpired
+            ? `⌛ 口令 ${disp}（${tierTxt}）已过可修改期（原只读短链仍可正常打开）`
+            : `⛔ 口令 ${disp}（${tierTxt}）已达修改次数上限（${maxE} 次，原只读短链仍有效）`;
+        } else {
+          const dlTxt = activeCodeMeta.editDeadline ? ` · 有效期至 ${formatDeadlineShort(activeCodeMeta.editDeadline)}` : " · 首次封缄后 7 天内可改";
+          codeStatusPill.className = "code-status-pill ok";
+          codeStatusPill.textContent = `🎫 已解锁 ${tierTxt}口令 ${disp} · 剩余可保存 ${rem}/${maxE} 次${dlTxt}`;
+        }
+        codeInputRow.style.display = "none";
+        return;
+      }
+      codeStatusPill.className = "code-status-pill";
+      codeStatusPill.textContent = "🔒 当前为试玩预览模式 · 输入下单获取的 8 位定制口令即可封缄生成专属短链";
+      codeInputRow.style.display = "flex";
+    }
+
+    function translateApiError(errCode, detail) {
+      const map = {
+        CODE_REQUIRED: "请先输入 8 位定制口令（下单后自动获取）再封缄生成",
+        INVALID_CODE: "定制口令格式不正确，请核对 8 位字母数字口令",
+        CODE_NOT_FOUND: "未找到该定制口令，请检查是否输入有误",
+        CODE_DISABLED: "该定制口令已被停用，请联系客服处理",
+        CODE_SCENE_MISMATCH: "该口令不适用于当前圣诞贺卡",
+        EDIT_LIMIT_REACHED: "该口令已达到修改次数上限（原有只读短链仍正常有效）",
+        EDIT_WINDOW_EXPIRED: "已超过首次封缄后的 7 天修改期（原有只读短链仍正常有效）",
+        TIER_MEDIA_NOT_ALLOWED: "当前轻享版口令不含照片/语音，请移除后保存或升级珍藏版",
+        TOO_MANY_LETTERS: `寄语最多 ${ITEM_LIMITS.letter} 条，请精简后再封缄`,
+        TOO_MANY_PHOTOS: `照片最多 ${ITEM_LIMITS.photo} 个，请精简后再封缄`,
+        TOO_MANY_GIFTS: `礼盒最多 ${ITEM_LIMITS.gift} 个，请精简后再封缄`,
+        TOO_MANY_GIFT_BOXES: "每个礼盒仅包含 1 个盲盒内容",
+        TOO_MANY_VOICES: `语音最多 ${ITEM_LIMITS.voice} 个，请精简后再封缄`,
+        LETTER_TOO_LONG: `每条寄语最多 ${LETTER_MAX_CHARS} 字，请精简后再封缄`,
+        PHOTO_TOO_LARGE: "单张照片体积过大，请删除后重新选择上传",
+        VOICE_TOO_LARGE: "单段语音体积过大，请适当缩短录音时长",
+        PAYLOAD_TOO_LARGE: "整体体积超过 1.6MB 上限，请精简照片或缩短语音",
+        RECORD_TOO_LARGE: "整体体积超过云端上限，请精简照片或缩短语音",
+        UNAUTHORIZED: "管理员密钥无效，请核对后重试",
+        ADMIN_SECRET_NOT_CONFIGURED: "服务端尚未配置管理员密钥（EdgeKV: sys_admin_secret）"
+      };
+      return map[errCode] || detail || `操作失败（${errCode || "未知错误"}）`;
+    }
+
+    function validateBeforeSeal(info) {
+      const counts = countItemsByType();
+      if (counts.letter > ITEM_LIMITS.letter) return `寄语最多 ${ITEM_LIMITS.letter} 条，请先删除多余寄语`;
+      if (counts.photo > ITEM_LIMITS.photo) return `照片最多 ${ITEM_LIMITS.photo} 个，请先删除多余照片`;
+      if (counts.gift > ITEM_LIMITS.gift) return `礼盒最多 ${ITEM_LIMITS.gift} 个，请先删除多余礼盒`;
+      if (counts.voice > ITEM_LIMITS.voice) return `语音最多 ${ITEM_LIMITS.voice} 个，请先删除多余语音`;
+      for (let i = 0; i < state.items.length; i++) {
+        const it = state.items[i];
+        if (it.type === "letter" && String(it.text || "").length > LETTER_MAX_CHARS) {
+          return `第 ${i + 1} 项寄语超过 ${LETTER_MAX_CHARS} 字，请精简后再封缄`;
+        }
+        if (it.type === "photo" && typeof it.photo === "string" && it.photo.startsWith("data:image/") && !it.photo.startsWith("data:image/svg")) {
+          if (isLiteTier()) return "当前轻享版口令不含照片上传，请移除照片后保存";
+          if (it.photo.length > MAX_PHOTO_DATAURL_BYTES) return `第 ${i + 1} 项照片体积过大，请重新选择上传`;
+        }
+        if (it.type === "gift" && Array.isArray(it.boxes)) {
+          if (it.boxes.length > 1) return `第 ${i + 1} 项礼盒仅支持 1 个盲盒内容`;
+          for (let b = 0; b < it.boxes.length; b++) {
+            const bp = it.boxes[b] && it.boxes[b].photo;
+            if (typeof bp === "string" && bp.startsWith("data:image/") && !bp.startsWith("data:image/svg")) {
+              if (isLiteTier()) return "当前轻享版口令不含图片上传，请移除实物图后保存";
+              if (bp.length > MAX_BOX_PHOTO_DATAURL_BYTES) return `第 ${i + 1} 项礼盒实物图过大，请重新选择上传`;
+            }
+          }
+        }
+        if (it.type === "voice" && typeof it.audio === "string" && it.audio.length > 0) {
+          if (isLiteTier()) return "当前轻享版口令不含语音录制，请清除语音后保存";
+          if (it.audio.length > MAX_VOICE_DATAURL_BYTES) return `第 ${i + 1} 项语音体积过大，请适当缩短录音时长`;
+        }
+      }
+      if (info.byteSize > 1680000) {
+        return "⚠️ 照片/语音总大小超过 1.6MB，请精简后再封缄";
+      }
+      return "";
+    }
+
+    async function verifyRedeemCode(rawCode, opts = {}) {
+      const code = normalizeRedeemCode(rawCode);
+      if (!code) {
+        showToast("请输入有效的 8 位定制口令（如 X7K9-P2M4）");
+        return false;
+      }
+      if (location.protocol === "file:") {
+        showToast("当前为本地离线文件，部署到阿里云 ESA 后即可校验定制口令");
+        return false;
+      }
+      const prevBtnTxt = verifyCodeBtn ? verifyCodeBtn.textContent : "";
+      if (verifyCodeBtn) { verifyCodeBtn.disabled = true; verifyCodeBtn.textContent = "验证中…"; }
+      try {
+        const resp = await fetch(`/api/code?code=${encodeURIComponent(code)}&scene=christmas`, { cache: "no-store" });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data || !data.ok) {
+          showToast(translateApiError(data && data.error, data && data.detail));
+          return false;
+        }
+        activeRedeemCode = data.code || code;
+        activeCodeMeta = data;
+        if (redeemCodeInput) redeemCodeInput.value = data.displayCode || formatRedeemCode(activeRedeemCode);
+        if (opts.loadExisting && data.sealed && data.existingPayload) {
+          state = normalizeState(data.existingPayload);
+          syncViewFromState();
+          rebuildOrnamentPins();
+          const cleanPath = location.pathname.replace(/\/index\.html$/i, "/");
+          const existingUrl = `${location.origin}${cleanPath}?g=${encodeURIComponent(data.giftId)}`;
+          showPackResult(existingUrl, "✅ 已加载上次封缄内容 · 继续修改保存后二维码不变");
+        }
+        updateCodeGateUI();
+        updateAddButtonsState();
+        populateEditorFields();
+        updatePackStats();
+        if (opts.autoOpenEditor) {
+          editorMask.classList.add("open");
+        }
+        if (!data.canEdit) {
+          showToast(data.windowExpired ? "⌛ 口令已过可修改期，下方仍是有效只读短链" : "⛔ 口令已达修改次数上限，下方仍是有效只读短链");
+        } else {
+          const tierTxt = data.tier === "lite" ? "轻享版" : "珍藏版";
+          showToast(`🎫 ${tierTxt}口令 ${data.displayCode} 已解锁，可自由定制并封缄！`);
+        }
+        return true;
+      } catch (err) {
+        console.warn("Verify code failed:", err);
+        showToast("口令校验失败，请检查网络后重试");
+        return false;
+      } finally {
+        if (verifyCodeBtn) { verifyCodeBtn.disabled = false; verifyCodeBtn.textContent = prevBtnTxt || "验证解锁"; }
+      }
+    }
+
+    autoUnlockWithCode = (code) => verifyRedeemCode(code, { autoOpenEditor: true, loadExisting: true });
+
+    if (verifyCodeBtn && redeemCodeInput) {
+      verifyCodeBtn.addEventListener("click", () => {
+        verifyRedeemCode(redeemCodeInput.value, { autoOpenEditor: false, loadExisting: true });
+      });
+      redeemCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          verifyRedeemCode(redeemCodeInput.value, { autoOpenEditor: false, loadExisting: true });
+        }
+      });
+    }
+
     function updatePackStats() {
       const info = buildPackPayload(true);
+      const counts = countItemsByType();
       const kb = (info.byteSize / 1024).toFixed(1);
       const overLimit = info.byteSize > 1680000;
       const chips = [
-        `<span class="pack-stat-chip">🎁 ${state.items.length} 项惊喜</span>`,
-        `<span class="pack-stat-chip">📷 ${info.photoCount} 张实拍照片</span>`,
-        `<span class="pack-stat-chip">🎙️ ${info.voiceCount} 段语音</span>`,
-        `<span class="pack-stat-chip${overLimit ? " warn" : ""}">📦 ${kb} KB${overLimit ? "（超出 1.6MB 上限，请精简）" : ""}</span>`
+        `<span class="pack-stat-chip${counts.letter > ITEM_LIMITS.letter ? " warn" : ""}">✉️ ${counts.letter}/${ITEM_LIMITS.letter}</span>`,
+        `<span class="pack-stat-chip${counts.photo > ITEM_LIMITS.photo ? " warn" : ""}">📸 ${counts.photo}/${ITEM_LIMITS.photo}</span>`,
+        `<span class="pack-stat-chip${counts.gift > ITEM_LIMITS.gift ? " warn" : ""}">🎁 ${counts.gift}/${ITEM_LIMITS.gift}</span>`,
+        `<span class="pack-stat-chip${counts.voice > ITEM_LIMITS.voice ? " warn" : ""}">🎙️ ${counts.voice}/${ITEM_LIMITS.voice}</span>`,
+        `<span class="pack-stat-chip${overLimit ? " warn" : ""}">📦 ${kb} KB${overLimit ? "（超 1.6MB）" : ""}</span>`
       ];
       packStatsBar.innerHTML = chips.join("");
+      updateCodeGateUI();
+      updateAddButtonsState();
     }
 
     function showPackResult(url, badgeText) {
@@ -7877,8 +8221,41 @@
       stopActiveRecorder();
       updatePackStats();
       const info = buildPackPayload(true);
-      if (info.byteSize > 1680000) {
-        showToast("⚠️ 照片/语音总大小超过 1.6MB，请删减 1 张照片或缩短语音后再封缄");
+      const localErr = validateBeforeSeal(info);
+      if (localErr) {
+        showToast(localErr);
+        return;
+      }
+
+      if (location.protocol === "file:") {
+        if (info.photoCount === 0 && info.voiceCount === 0) {
+          const compact = await buildCompactTextUrl();
+          showPackResult(compact.url, "⚡ 本地离线预览 · 纯文字紧凑只读链接");
+          showToast("当前为本地离线文件，已为你生成纯文字只读链接");
+        } else {
+          showToast("当前为纯静态离线环境，未检测到云端接口 /api/gift（部署到阿里云 ESA 即可一键封缄照片与语音）");
+        }
+        return;
+      }
+
+      if (!isAdminMode && !activeRedeemCode) {
+        const typed = redeemCodeInput ? redeemCodeInput.value.trim() : "";
+        if (typed) {
+          const unlocked = await verifyRedeemCode(typed, { autoOpenEditor: false, loadExisting: false });
+          if (!unlocked) return;
+          const recheckErr = validateBeforeSeal(buildPackPayload(true));
+          if (recheckErr) { showToast(recheckErr); return; }
+        } else {
+          if (redeemCodeInput) redeemCodeInput.focus();
+          showToast("请先输入 8 位定制口令（下单后自动获取）");
+          return;
+        }
+      }
+
+      if (!isAdminMode && activeCodeMeta && !activeCodeMeta.canEdit) {
+        showToast(activeCodeMeta.windowExpired
+          ? translateApiError("EDIT_WINDOW_EXPIRED")
+          : translateApiError("EDIT_LIMIT_REACHED"));
         return;
       }
 
@@ -7887,19 +8264,35 @@
       sealToCloudBtn.textContent = "✨ 正在云端封缄星河心意…";
 
       try {
-        if (location.protocol === "file:") throw new Error("OFFLINE_FILE_PROTOCOL");
+        const headers = { "Content-Type": "application/json" };
+        if (isAdminMode && adminSecret) headers["X-Admin-Secret"] = adminSecret;
+        const bodyObj = {
+          v: 14,
+          scene: "christmas",
+          payload: info.payload
+        };
+        if (!isAdminMode && activeRedeemCode) bodyObj.code = activeRedeemCode;
+
         const resp = await fetch("/api/gift", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ v: 13, payload: info.payload })
+          headers,
+          body: JSON.stringify(bodyObj)
         });
-        if (!resp.ok) {
-          let errMsg = `HTTP_${resp.status}`;
-          try { const j = await resp.json(); if (j && j.error) errMsg = j.error; } catch {}
-          throw new Error(errMsg);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data || !data.ok || !data.id) {
+          showToast(translateApiError(data && data.error, data && data.detail));
+          return;
         }
-        const data = await resp.json();
-        if (!data || !data.id) throw new Error("INVALID_API_RESPONSE");
+
+        if (activeCodeMeta && !isAdminMode) {
+          activeCodeMeta.editCount = data.editCount;
+          activeCodeMeta.maxEdits = data.maxEdits;
+          activeCodeMeta.remainingEdits = data.remainingEdits;
+          activeCodeMeta.editDeadline = data.editDeadline;
+          activeCodeMeta.sealed = true;
+          activeCodeMeta.canEdit = (data.remainingEdits > 0) && !(data.editDeadline && Date.now() > data.editDeadline);
+          updateCodeGateUI();
+        }
 
         const cleanPath = location.pathname.replace(/\/index\.html$/i, "/");
         const shortUrl = `${location.origin}${cleanPath}?g=${encodeURIComponent(data.id)}`;
@@ -7909,14 +8302,8 @@
         showPackResult(shortUrl, `✅ 封缄成功 · ${mediaNote}`);
         showToast("✨ 专属送礼短链与扫码海报已生成！");
       } catch (err) {
-        console.warn("Cloud seal unavailable:", err);
-        if (info.photoCount === 0 && info.voiceCount === 0) {
-          const compact = await buildCompactTextUrl();
-          showPackResult(compact.url, "⚡ 已自动切换纯文字紧凑只读链接（未连接云端）");
-          showToast("当前未连接云端，已为你生成纯文字只读链接");
-        } else {
-          showToast("当前为纯静态离线环境，未检测到云端接口 /api/gift（部署到阿里云 ESA 即可一键封缄照片与语音）");
-        }
+        console.warn("Cloud seal failed:", err);
+        showToast("云端封缄失败，请检查网络后重试");
       } finally {
         sealToCloudBtn.disabled = false;
         sealToCloudBtn.textContent = prevLabel;
@@ -8190,6 +8577,9 @@
     hydrateHashGift();
   } else {
     requestAnimationFrame(() => startSantaDeliveryAnimation());
+    if (!isReadonlyGift && redeemCodeParam && typeof autoUnlockWithCode === "function") {
+      autoUnlockWithCode(redeemCodeParam);
+    }
   }
 })();
 </script>
