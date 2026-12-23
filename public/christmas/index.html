@@ -4709,7 +4709,7 @@
 
           float isMainSpiral = aAux.x;
           float energyScale = (aAux.y > 0.01) ? aAux.y : 1.0;
-          float baseEnergy = ((aRole < 0.5) ? 0.40 : mix(0.34, 0.72, isMainSpiral)) * energyScale;
+          float baseEnergy = ((aRole < 0.5) ? 0.78 : mix(0.76, 0.98, isMainSpiral)) * energyScale;
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
           alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.04, 1.0);
@@ -4720,10 +4720,11 @@
         gl_Position = uProj * mvPos;
 
         float camDepth = -mvPos.z;
-        float depthFade = (aRole < 1.5) ? clamp(1.36 - (camDepth - 7.8) * 0.11, 0.48, 1.0) : 1.0;
+        float depthFade = (aRole < 1.5) ? clamp(1.36 - (camDepth - 7.8) * 0.10, 0.56, 1.0) : 1.0;
 
-        float distScale = 27.5 / max(1.2, camDepth);
-        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.2, max(2.2, uMaxPointSize));
+        float distScale = 31.0 / max(1.2, camDepth);
+        float minPt = 3.2 * uPixelRatio;
+        gl_PointSize = clamp(size * distScale * uPixelRatio, minPt, max(minPt, uMaxPointSize));
 
         vColor = col;
         vAlpha = alpha * depthFade;
@@ -4758,36 +4759,35 @@
           vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
           gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else if (vMode > 1.5) {
-          float core = exp(-d * d * 34.0) * 1.15;
+          float core = smoothstep(0.46, 0.14, d) * 0.95 + exp(-d * d * 18.0) * 0.45;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float softCross = (exp(-ay * 22.0) * exp(-ax * 3.8) + exp(-ax * 22.0) * exp(-ay * 3.8)) * 0.28;
+          float softCross = (smoothstep(0.20, 0.03, ay) * smoothstep(0.86, 0.18, ax) + smoothstep(0.20, 0.03, ax) * smoothstep(0.86, 0.18, ay)) * 0.46;
           float halo = exp(-d * d * 14.0) * 0.20 * smoothstep(1.0, 0.62, d);
-          float intensity = min(1.35, core + softCross + halo);
-          vec3 cometCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.94), clamp(core * 0.26, 0.0, 0.40));
+          float intensity = min(1.0, core + softCross + halo);
+          vec3 cometCol = clamp(mix(vColor * 1.15, vec3(1.0, 0.99, 0.94), clamp(core * 0.25, 0.0, 0.35)), 0.0, 1.0);
           gl_FragColor = vec4(cometCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else if (vMode > 0.5) {
-          float core = exp(-d * d * 64.0) * 1.25 + smoothstep(0.18, 0.03, d) * 0.55;
-          float tightHalo = exp(-d * d * 20.0) * 0.14;
+          float core = smoothstep(0.36, 0.10, d) * 1.05 + exp(-d * d * 24.0) * 0.45;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float rayH = exp(-ay * 42.0) * exp(-ax * 2.4);
-          float rayV = exp(-ax * 42.0) * exp(-ay * 2.4);
+          float rayH = smoothstep(0.16, 0.02, ay) * smoothstep(0.96, 0.16, ax);
+          float rayV = smoothstep(0.16, 0.02, ax) * smoothstep(0.96, 0.16, ay);
           float d1 = abs(uv.x + uv.y) * 1.4142;
           float d2 = abs(uv.x - uv.y) * 1.4142;
-          float diag = (exp(-d1 * 48.0) + exp(-d2 * 48.0)) * exp(-d * 4.8) * 0.30;
-          float edgeSoft = smoothstep(1.0, 0.80, d);
-          float intensity = min(1.48, core + tightHalo + (rayH + rayV) * 0.92 + diag) * edgeSoft;
-          vec3 sparkCol = mix(vColor * 1.12, vec3(1.0, 0.99, 0.95), clamp(core * 0.22, 0.0, 0.35));
+          float diag = (smoothstep(0.12, 0.02, d1) + smoothstep(0.12, 0.02, d2)) * smoothstep(0.68, 0.15, d) * 0.45;
+          float edgeSoft = smoothstep(1.0, 0.84, d);
+          float intensity = min(1.0, core + (rayH + rayV) * 0.90 + diag) * edgeSoft;
+          vec3 sparkCol = clamp(mix(vColor * 1.18, vec3(1.0, 0.99, 0.95), clamp(core * 0.26, 0.0, 0.36)), 0.0, 1.0);
           gl_FragColor = vec4(sparkCol, clamp(intensity * vAlpha, 0.0, 1.0));
         } else {
-          float core = exp(-d * d * 54.0) * 1.15 + smoothstep(0.20, 0.03, d) * 0.50;
+          float core = smoothstep(0.44, 0.16, d) * 1.05;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
-          float crossStar = (exp(-ay * 32.0) * exp(-ax * 4.5) + exp(-ax * 32.0) * exp(-ay * 4.5)) * 0.42;
-          float rim = exp(-d * d * 18.0) * 0.12 * smoothstep(1.0, 0.65, d);
-          float intensity = min(1.28, core + crossStar + rim);
-          vec3 starCol = mix(vColor * 1.12, vec3(1.0, 0.99, 0.96), clamp(core * 0.16, 0.0, 0.28));
+          float crossStar = (smoothstep(0.18, 0.03, ay) * smoothstep(0.84, 0.16, ax) + smoothstep(0.18, 0.03, ax) * smoothstep(0.84, 0.16, ay)) * 0.72;
+          float rim = exp(-d * d * 16.0) * 0.18 * smoothstep(1.0, 0.65, d);
+          float intensity = min(1.0, core + crossStar + rim);
+          vec3 starCol = clamp(mix(vColor * 1.18, vec3(1.0, 0.99, 0.96), clamp(core * 0.22, 0.0, 0.32)), 0.0, 1.0);
           gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
         }
       }
@@ -5472,7 +5472,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_COLOR, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       gl.useProgram(particleProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);
