@@ -4236,7 +4236,7 @@
   const gl = acquireWebGLContext();
 
   const N_TRUNK        = 950;   // Role 0: Cohesive starry warm-amber trunk
-  const N_SPIRAL       = 8400;  // Role 1: Outer golden spiral + secondary shimmer + crisp starry inner spiral + interior pine stars
+  const N_SPIRAL       = 13000; // Role 1: Outer golden spiral + secondary shimmer + crisp starry inner spiral + interior pine stars
   const N_COMET_HEAD   = 24;    // Role 2 (aux.x < 0.5): Blazing comet core + tight coma + thick bright head/neck
   const N_COMET_SPINE  = 220;   // Role 2 (0.5..1.5): Cohesive unbroken thick-to-thin glowing comet core stream
   const N_COMET_PLUME  = 220;   // Role 2 (1.5..2.5): Tapered volumetric outer comet body (thick front -> thin tail)
@@ -4938,9 +4938,9 @@
       pushP(ground, [cx + Math.cos(theta + angOffset) * r, y, cz + Math.sin(theta + angOffset) * r], col, sz, 1, p, [0.55, 0.92, 0]);
     }
 
-    // ROLE 1c: Crisp Starry Broad Inner Helical Fill (2,600)
+    // ROLE 1c: Crisp Starry Broad Inner Helical Fill (4,400)
     // 3 staggered broad inner spiral bands with bell-curved scatter for lush non-linear fill (no foggy balls)
-    const N_INNER_SPIRAL = 2600;
+    const N_INNER_SPIRAL = 4400;
     for (let i = 0; i < N_INNER_SPIRAL; i++) {
       const ground = randomGroundDebrisPos();
       const p = 0.01 + (1.0 - Math.pow(Math.random(), 0.48)) * 0.94;
@@ -4976,7 +4976,7 @@
       pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0]);
     }
 
-    // ROLE 1d: Cone-Volume Interior Pine Stars (3,200)
+    // ROLE 1d: Cone-Volume Interior Pine Stars (6,000)
     const N_PINE_STARS = N_SPIRAL - N_PRIMARY_SPIRAL - N_SECOND_GARLAND - N_INNER_SPIRAL;
     for (let i = 0; i < N_PINE_STARS; i++) {
       const ground = randomGroundDebrisPos();

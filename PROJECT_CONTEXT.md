@@ -101,9 +101,9 @@
 
 ### 3.2 3D 星空圣诞树 WebGL 引擎与 5 首圣诞歌单
 
-* **零外链原生 WebGL 粒子引擎（总计严格** **`11,400`** **颗粒子）**：
+* **零外链原生 WebGL 粒子引擎（总计严格** **`16,000`** **颗粒子）**：
     * `N_TRUNK = 950`（Role 0：350 颗柔光内核 + 600 颗清晰琥珀金树皮星点）
-    * `N_SPIRAL = 8400`（Role 1：`1750` 外层黄金主螺旋 `N_PRIMARY_SPIRAL` + `850` 香槟冰蓝次螺旋 `N_SECOND_GARLAND` + **`2600`** **三股错位宽厚内螺旋清晰星粒** **`N_INNER_SPIRAL`**（非硬线、非模糊雾团）+ `3200` 8.5 层裙摆起伏圆锥体积内部松针彩星 `N_PINE_STARS`）
+    * `N_SPIRAL = 13000`（Role 1：`1750` 外层黄金主螺旋 `N_PRIMARY_SPIRAL` + `850` 香槟冰蓝次螺旋 `N_SECOND_GARLAND` + **`4400`** **三股错位宽厚内螺旋清晰星粒** **`N_INNER_SPIRAL`**（非硬线、非模糊雾团）+ `6000` 8.5 层裙摆起伏圆锥体积内部松针彩星 `N_PINE_STARS`）
     * `N_COMET_HEAD = 24`、`N_COMET_SPINE = 220`、`N_COMET_PLUME = 220`、`N_COMET_SPARKS = 180`（前粗后细拖尾彗星）
     * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒闪烁星，**`vMode > 2.5`** **锁定勿改**）
     * `N_BURST = 540`、`N_GROUND_RING = 260`、`N_BGSTARS = 454`
@@ -189,7 +189,7 @@ Entropless/xmas-star-card/
 1. 静态 HTML/SVG 无重复 `id`（当前 `89` 个唯一），且全部 `getElementById()`（当前 `95` 处）均可解析；
 1. `data:image/webp;base64,` 计数为 `0`，**`data:audio/mpeg;base64,`** **计数严格为** **`1`**（约 431 KB 单行，严禁损坏）；
 1. 外部 URL 仅限 `https://fontsapi.zeoseven.com`（与 SVG 命名空间 `http://www.w3.org/2000/svg`）；
-1. 两个 GLSL 着色器共 `14` 处 `pow()` 均被 `max(...)` 保护；总粒子数严格为 `11,400`；
+1. 两个 GLSL 着色器共 `14` 处 `pow()` 均被 `max(...)` 保护；总粒子数严格为 `16,000`；
 1. 提交时仅 `git add public/christmas/index.html`（或相关源码），**切勿提交** **`.DS_Store`** **/** **`public/.DS_Store`**。
 
 ---
@@ -211,4 +211,4 @@ Entropless/xmas-star-card/
 
 在 Antigravity 新对话或 Gemini 网页客户端（配合已导入的 GitHub 仓库或上传的 `PROJECT_CONTEXT.md`）中直接发送：
 
-「请先阅读 `PROJECT_CONTEXT.md` 并基于仓库 `Entropless/xmas-star-card` 最新提交 `8464d48` 工作。注意严格遵守文档第 3、4 节的已定版规范与红线（尤其是：不要破坏 `public/christmas/index.html` 中单行内嵌的 Base64 MP3 音频，不要擅自改写未提及的 WebGL 着色器/粒子数量 `11,400`/树顶星/歌单）。因为 `index.html` 体积较大，请只输出精确的局部代码替换块或安全的 Python 补丁脚本，不要整文件重写。接下来我们要做：\_\_\_\_」
+「请先阅读 `PROJECT_CONTEXT.md` 并基于仓库 `Entropless/xmas-star-card` 最新提交 `8464d48` 工作。注意严格遵守文档第 3、4 节的已定版规范与红线（尤其是：不要破坏 `public/christmas/index.html` 中单行内嵌的 Base64 MP3 音频，不要擅自改写未提及的 WebGL 着色器/粒子数量 `16,000`/树顶星/歌单）。因为 `index.html` 体积较大，请只输出精确的局部代码替换块或安全的 Python 补丁脚本，不要整文件重写。接下来我们要做：\_\_\_\_」
