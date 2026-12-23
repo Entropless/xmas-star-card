@@ -3,6 +3,7 @@
 > **更新时间**：2026-12-22 21:46（对应线上版本 `v20` + `/christmas/` 子路径版，Git 提交 `8464d48`）  
 > **文档用途**：本文件汇总了当前已敲定的全部商业方案、线上部署信息、已定版视觉/音频/交互规范（含严禁回退红线）、分发防白嫖调研结论、代码结构索引与后续路线图。**开启新对话或在 Gemini 网页客户端继续开发时，请先通读本文件。**  
 > **安全说明**：本文件位于仓库根目录，而 `esa.jsonc` 仅托管 `./public` 与 `./src/index.js`，因此本文件**不会被暴露到公网**。
+> **双端共享记忆（Google Doc）**：https://docs.google.com/document/d/1vBS5Vn9veYUzBx-A-dWBs-dfQUhIYeWHe0uhYzMtYdo/edit （Document ID: `1vBS5Vn9veYUzBx-A-dWBs-dfQUhIYeWHe0uhYzMtYdo`；Antigravity 通过 `gdocs mutate sync` 同步，Gemini 网页端 Skill 从 Google Drive 实时挂载）
 
 ---
 
