@@ -44,7 +44,7 @@ description: 星河圣诞夜（Entropless/xmas-star-card）3D 电子贺卡项目
    - `public/christmas/index.html` 内嵌了约 `431 KB` 的单行 Base64 MP3 音频（`#bgmAudio`），`data:audio/mpeg;base64,` 计数**必须严格为 `1`**。
    - **严禁输出或重写整个 `public/christmas/index.html` 文件**（极易截断音频与底部 JS）。修改代码时，只输出精确的「局部替换块（查找原文 -> 替换为）」或带 `assert` 唯一匹配校验的 Python 安全补丁脚本。
 2. **3D 星空圣诞树（WebGL）**
-   - 总粒子数严格锁定 **`16,000`**（`N_TRUNK=950`、`N_SPIRAL=13000` 含 `N_INNER_SPIRAL=4400` 清晰内螺旋星粒与 `N_PINE_STARS=6000` 内部彩星）。
+   - 总粒子数严格锁定 **`11,400`**（`N_TRUNK=950`、`N_SPIRAL=8400` 含 `N_INNER_SPIRAL=2600` 清晰内螺旋星粒与 `N_PINE_STARS=3200` 内部彩星）。
    - 树顶双层八芒闪烁星着色器（`vMode > 2.5`）锁定不改；全部 `14` 处 GLSL `pow(base, exp)` 必须保留 `max(0.0001, base)` 防 NaN 保护。
    - 保留桌面端白屏/黑屏修复（`acquireWebGLContext()` 降级、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、DPR 上限 `2`、封面阶段暂停隐藏 WebGL 渲染）。
 3. **音乐与权限**
@@ -62,6 +62,6 @@ description: 星河圣诞夜（Entropless/xmas-star-card）3D 电子贺卡项目
 1. `node --check src/index.js` 通过；
 2. 提取 `public/christmas/index.html` 中 `<script id="app-logic">` 执行 `node --check` 通过；
 3. 静态 HTML/SVG 无重复 `id`，所有 `getElementById()` 均可解析；
-4. `data:audio/mpeg;base64,` 计数严格为 `1`，`TOTAL_PARTICLES === 16000`，所有 GLSL `pow()` 均有 `max(...)` 保护；
+4. `data:audio/mpeg;base64,` 计数严格为 `1`，`TOTAL_PARTICLES === 11400`，所有 GLSL `pow()` 均有 `max(...)` 保护；
 5. 外部 URL 仅限 `https://fontsapi.zeoseven.com`（与 `http://www.w3.org/2000/svg`）；
 6. 提交时仅暂存修改的源码文件，**严禁提交 `.DS_Store` 或 `public/.DS_Store`**。
