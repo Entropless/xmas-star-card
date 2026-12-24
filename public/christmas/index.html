@@ -4227,10 +4227,10 @@
   const glCanvas = document.getElementById("tree-gl");
   let glContextLost = false;
   function acquireWebGLContext() {
-    const opts = { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: "high-performance" };
+    const opts = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" };
     let ctx = glCanvas.getContext("webgl", opts);
-    if (!ctx) ctx = glCanvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
-    if (!ctx) ctx = glCanvas.getContext("experimental-webgl", { alpha: true, premultipliedAlpha: false });
+    if (!ctx) ctx = glCanvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
+    if (!ctx) ctx = glCanvas.getContext("experimental-webgl", { alpha: true, premultipliedAlpha: true });
     return ctx;
   }
   const gl = acquireWebGLContext();
@@ -4441,7 +4441,7 @@
           if (uThemeAmount > 0.001) {
             col = mix(col, mix(uThemeFoliage, uThemePrimary, 0.55), uThemeAmount * 0.65);
           }
-          alpha = twinkle * (0.36 + 0.30 * windPulse) * smoothstep(3.8, 0.4, gR);
+          alpha = twinkle * (0.36 + 0.30 * windPulse) * (1.0 - smoothstep(0.4, 3.8, gR));
         }
         // ROLE 3: Seamlessly Connected Top Star — formed directly by swirling stars converging at tree apex!
         else if (aRole > 2.5 && aRole < 3.5) {
@@ -4456,7 +4456,7 @@
             size = aSize * (0.50 + 0.50 * starAppear) * (0.94 + 0.09 * starTwinkle) * (1.0 + flash * 0.45);
             vec3 starBase = mix(vec3(1.0, 0.97, 0.84), uThemePrimary, uThemeAmount * 0.32);
             col = mix(starBase, vec3(1.0, 1.0, 1.0), 0.72 + flash * 0.28);
-            alpha = starAppear * (0.95 + 0.05 * starTwinkle);
+            alpha = starAppear * (0.95 + 0.05 * starTwinkle) * 0.72;
             vMode = 3.0;
             vTwinkle = rayShimmer;
           } else if (aAux.x < 0.5) {
@@ -4465,7 +4465,7 @@
             float glintPulse = 0.74 + 0.26 * sin(uTime * 7.8 + 1.9);
             size = aSize * (0.45 + 0.55 * starAppear) * (0.88 + 0.20 * glintPulse) * (1.0 + flash * 0.55);
             col = vec3(1.0, 1.0, 0.96);
-            alpha = starAppear * (0.86 + 0.14 * glintPulse);
+            alpha = starAppear * (0.86 + 0.14 * glintPulse) * 0.62;
             vMode = 1.0;
             vTwinkle = glintPulse;
           } else {
@@ -4732,6 +4732,7 @@
 
     const fs = `
       precision highp float;
+      const float GLOW_EXPOSURE = 0.50;
       varying vec3 vColor;
       varying float vAlpha;
       varying float vMode;
@@ -4753,21 +4754,21 @@
           float d1 = abs(uv.x + uv.y) * 1.4142;
           float d2 = abs(uv.x - uv.y) * 1.4142;
           float glint = (exp(-d1 * 26.0) + exp(-d2 * 26.0)) * exp(-d * 3.4) * (0.72 * vTwinkle);
-          float edgeSoft = smoothstep(1.0, 0.72, d);
+          float edgeSoft = 1.0 - smoothstep(0.72, 1.0, d);
           float intensity = (core * 2.15 + jewelCore + rayV + rayH + glint) * edgeSoft;
           vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
-          gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
+          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(starCol * outA, outA);
         } else if (vMode > 1.5) {
-          float core = smoothstep(0.36, 0.06, d) * 0.85 + exp(-d * d * 20.0) * 0.82;
+          float core = (1.0 - smoothstep(0.06, 0.36, d)) * 0.85 + exp(-d * d * 20.0) * 0.82;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
           float softCross = (exp(-ay * 15.0) * exp(-ax * 3.4) + exp(-ax * 15.0) * exp(-ay * 3.4)) * 0.45;
-          float halo = exp(-d * d * 7.8) * 0.34 * smoothstep(1.0, 0.60, d);
+          float halo = exp(-d * d * 7.8) * 0.34 * (1.0 - smoothstep(0.60, 1.0, d));
           float intensity = min(1.45, core + softCross + halo);
           vec3 cometCol = mix(vColor * 1.05, vec3(1.0, 0.99, 0.94), clamp(core * 0.48, 0.0, 1.0));
-          gl_FragColor = vec4(cometCol, clamp(intensity * vAlpha, 0.0, 1.0));
+          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(cometCol * outA, outA);
         } else if (vMode > 0.5) {
-          float core = smoothstep(0.28, 0.05, d) * 1.05 + exp(-d * d * 36.0) * 0.95;
+          float core = (1.0 - smoothstep(0.05, 0.28, d)) * 1.05 + exp(-d * d * 36.0) * 0.95;
           float tightHalo = exp(-d * d * 12.5) * 0.28;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
@@ -4776,19 +4777,19 @@
           float d1 = abs(uv.x + uv.y) * 1.4142;
           float d2 = abs(uv.x - uv.y) * 1.4142;
           float diag = (exp(-d1 * 34.0) + exp(-d2 * 34.0)) * exp(-d * 4.5) * 0.36;
-          float edgeSoft = smoothstep(1.0, 0.78, d);
+          float edgeSoft = 1.0 - smoothstep(0.78, 1.0, d);
           float intensity = min(1.55, core + tightHalo + (rayH + rayV) * 0.95 + diag) * edgeSoft;
           vec3 sparkCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.55, 0.0, 1.0));
-          gl_FragColor = vec4(sparkCol, clamp(intensity * vAlpha, 0.0, 1.0));
+          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(sparkCol * outA, outA);
         } else {
-          float core = smoothstep(0.34, 0.06, d) * 0.92 + exp(-d * d * 28.0) * 0.82;
+          float core = (1.0 - smoothstep(0.06, 0.34, d)) * 0.92 + exp(-d * d * 28.0) * 0.82;
           float ax = abs(uv.x) * 2.0;
           float ay = abs(uv.y) * 2.0;
           float crossStar = (exp(-ay * 18.0) * exp(-ax * 3.8) + exp(-ax * 18.0) * exp(-ay * 3.8)) * 0.58;
-          float rim = exp(-d * d * 11.5) * 0.24 * smoothstep(1.0, 0.58, d);
+          float rim = exp(-d * d * 11.5) * 0.24 * (1.0 - smoothstep(0.58, 1.0, d));
           float intensity = min(1.38, core + crossStar + rim);
           vec3 starCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.50, 0.0, 1.0));
-          gl_FragColor = vec4(starCol, clamp(intensity * vAlpha, 0.0, 1.0));
+          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(starCol * outA, outA);
         }
       }
     `;
@@ -5099,8 +5100,8 @@
     }
 
     // ROLE 3b: Blazing Dual-Layer Twinkling Diamond Star
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 44.0, 3, 1.0, [0.0, 0, 0]);
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 22.0, 3, 1.0, [0.35, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 28.0, 3, 1.0, [0.0, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 14.0, 3, 1.0, [0.35, 0, 0]);
 
     // ROLE 4: Summit Starburst Firework Cascade (540)
     const burstPal = [[1.0, 0.94, 0.64], [1.0, 0.78, 0.40], [0.70, 0.94, 1.0], [1.0, 0.48, 0.58], [1.0, 0.99, 0.92]];
@@ -5472,7 +5473,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       gl.useProgram(particleProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);

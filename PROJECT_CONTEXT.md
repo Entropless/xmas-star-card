@@ -108,8 +108,9 @@
     * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒闪烁星，**`vMode > 2.5`** **锁定勿改**）
     * `N_BURST = 540`、`N_GROUND_RING = 260`、`N_BGSTARS = 454`
 * **清晰星星粒子着色器优化**：
-    * `vMode > 2.5`（树顶星）100% 保持原版；
+    * `vMode > 2.5`（树顶星）保持双层八芒造型；2026-12-24 曝光修复只收敛亮度与尺寸：逆序 `smoothstep` 修正、预乘输出、`GLOW_EXPOSURE = 0.50`、双层尺寸 `44/22 → 28/14`、双层 alpha `×0.72 / ×0.62`；
     * `vMode == 0.0 / 1.0 / 2.0` 及彗星拖尾（`2b/2c/2d`）改为**紧凑高锐度亮核 + 细腻十字星芒 + 收敛外晕**，解决低 DPR 设备粒子发虚；`gl_PointSize` 最小下限提高至 `2.2`。
+    * **移动端曝光修复（2026-12-24）**：WebGL 上下文改 `premultipliedAlpha: true`；片元输出预乘 `vec4(rgb * a, a)`，`a = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0)`；全局改用 `gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)`，以有界屏幕混合替代 `gl.blendFunc(gl.SRC_ALPHA, gl.ONE)` 的加色累加；修复全部逆序 `smoothstep(big, small, d)` 为 `1.0 - smoothstep(small, big, d)`。模拟 390×844 @DPR3 时树体纯白像素 1.62% → 0.19%，顶星纯白像素 17.6% → 6.0%。
     * 所有 **14 处** GLSL `pow(base, exp)` 均已用 `max(0.0001, base)` 保护，杜绝桌面 GPU 驱动产生 NaN 导致黑屏。
 * **桌面端白屏/黑屏修复锁定**：`acquireWebGLContext()` 降级回退、着色器编译链接校验、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、DPR 上限 `2`、封面阶段暂停隐藏 WebGL 渲染、`canvas#tree-gl { z-index: 1; transform: translateZ(0); }`。
 * **龙卷风生长节奏**：`TORNADO_DURATION_MS = 5400`（5.4 秒），首帧 `rAF` 记录 `tornadoStartMs` 并做 `Math.max(0, ...)`。
