@@ -5364,7 +5364,7 @@
         if (spec.kind === "item") {
           openItemModal(spec.itemIdx);
         } else if (spec.kind === "fortune") {
-          openFortuneModal();
+          PermissionManager.ensureMotionBeforeFortune(() => openFortuneModal());
         } else if (spec.kind === "magic") {
           cycleSnowGlobeMagic();
         } else if (spec.kind === "bell") {
@@ -7121,13 +7121,31 @@
     renderTube();
 
     let lastShakeMs = 0;
+    let motionBase = null;
     const onMotion = (e) => {
       if (PermissionManager.motionState !== "granted") return;
-      const acc = e.accelerationIncludingGravity;
+      // Some browsers expose only acceleration (gravity removed), or only accelerationIncludingGravity.
+      const acc = e.accelerationIncludingGravity || e.acceleration;
       if (!acc) return;
-      const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
-      if (mag > 18.5 && Date.now() - lastShakeMs > 1600) {
-        lastShakeMs = Date.now();
+      const x = Number(acc.x) || 0;
+      const y = Number(acc.y) || 0;
+      const z = Number(acc.z) || 0;
+      const now = Date.now();
+      if (!motionBase) {
+        motionBase = { x, y, z };
+        return;
+      }
+      // Low-pass the current gravity vector; a genuine shake is a sudden deviation from it.
+      const dx = x - motionBase.x;
+      const dy = y - motionBase.y;
+      const dz = z - motionBase.z;
+      const delta = Math.hypot(dx, dy, dz);
+      const mag = Math.hypot(x, y, z);
+      motionBase.x += dx * 0.08;
+      motionBase.y += dy * 0.08;
+      motionBase.z += dz * 0.08;
+      if ((delta > 6.5 || mag > 16) && now - lastShakeMs > 1400) {
+        lastShakeMs = now;
         if (renderTube._trigger) renderTube._trigger();
       }
     };

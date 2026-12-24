@@ -133,7 +133,7 @@
     1. `photo`（拍立得照片）：自动 `canvas` 压缩为 `maxW=640` JPEG；**挂件图标直接显示实时缩略图**（`.charm-photo-card` / `.charm-photo-thumb`），点击直接放大显示（已移除霜花擦拭与操作提示）。
     1. `voice`（黑金唱片语音）：标题改为 **「听听我的圣诞祝福」**，纯动效黑胶唱片与声波引导播放（**零文字提示**）；**定制台已移除文件上传，仅保留网页直接** **`MediaRecorder`** **录音**。
     1. `gift`（盲盒礼物）：**仅保留盲盒模式**（`giftMode: "blindbox"`，`boxes: [{ kind: "redpacket" | "physical", code, text, photo }]`，**1 个礼盒 = 1 个盲盒**，树上最多 3 个礼盒；旧版数据在 `normalizeState()` 自动迁移）；去掉操作提示，改为晃动暗示，**长按** **`500ms`** **多段弹性蓄力爆开**（`#giftSvgLid` 掀盖 + 28 颗火花 + 冲击波），未爆开前松手平滑复原。
-    1. `fortune`（幸运签筒）：极简直接打开摇签筒（无前置提示），靠晃动与光环动效引导，底部仅留圆形 `↻` 重抽图标。
+    1. `fortune`（幸运签筒）：极简摇签筒 + 底部仅留圆形 `↻` 重抽图标；**2026-12-24 摇一摇修复**：点击签筒前恢复 `PermissionManager.ensureMotionBeforeFortune(() => openFortuneModal())`（iOS 弹出动作与方向授权，拒绝/跳过仍可点击抽签）；签筒 `devicemotion` 读取 `accelerationIncludingGravity || acceleration`，以低通重力基线偏差 `> 6.5` 或绝对值 `> 16` 判晃（1.4s 冷却），iOS 权限模拟与 Android 无 `requestPermission` 路径均已验证可摇出签。
     1. **趣味互动彩蛋（默认全开，不再提供编辑开关）**：魔法雪花球单击直接循环切换 4 套主题（`aurora → rose → champagne → classic`）、24 音《铃儿响叮当》双铃铛、摇一摇下雪与全拆无限烟花；`normalizeState()` 强制 `enableFortune / enableMagic / enableBells = true`。
 * **3-Tab 移动端定制台**：已移除原「互动彩蛋」Tab，精简为 `1. 封面标题`、`2. 树上惊喜`、`3. 打包送人`。
 * **草稿自动保存 & 模拟收礼人视角无损返回**：
