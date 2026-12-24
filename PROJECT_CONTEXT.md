@@ -105,14 +105,15 @@
     * `N_TRUNK = 950`（Role 0：350 颗柔光内核 + 600 颗清晰琥珀金树皮星点）
     * `N_SPIRAL = 8400`（Role 1：`1750` 外层黄金主螺旋 `N_PRIMARY_SPIRAL` + `850` 香槟冰蓝次螺旋 `N_SECOND_GARLAND` + **`2600`** **三股错位宽厚内螺旋清晰星粒** **`N_INNER_SPIRAL`**（非硬线、非模糊雾团）+ `3200` 8.5 层裙摆起伏圆锥体积内部松针彩星 `N_PINE_STARS`）
     * `N_COMET_HEAD = 24`、`N_COMET_SPINE = 220`、`N_COMET_PLUME = 220`、`N_COMET_SPARKS = 180`（前粗后细拖尾彗星）
-    * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒闪烁星，**`vMode > 2.5`** **锁定勿改**）
+    * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒星，`aAux.w = 3` 硬边星形 + 独立 halo，保留双层八芒造型）
     * `N_BURST = 540`、`N_GROUND_RING = 260`、`N_BGSTARS = 454`
-* **清晰星星粒子着色器优化**：
-    * `vMode > 2.5`（树顶星）保持双层八芒造型；2026-12-24 曝光修复只收敛亮度与尺寸：逆序 `smoothstep` 修正、预乘输出、`GLOW_EXPOSURE = 0.50`、双层尺寸 `44/22 → 28/14`、双层 alpha `×0.72 / ×0.62`；
-    * `vMode == 0.0 / 1.0 / 2.0` 及彗星拖尾（`2b/2c/2d`）改为**紧凑高锐度亮核 + 细腻十字星芒 + 收敛外晕**，解决低 DPR 设备粒子发虚；`gl_PointSize` 最小下限提高至 `2.2`。
-    * **移动端曝光修复（2026-12-24）**：WebGL 上下文改 `premultipliedAlpha: true`；片元输出预乘 `vec4(rgb * a, a)`，`a = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0)`；全局改用 `gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)`，以有界屏幕混合替代 `gl.blendFunc(gl.SRC_ALPHA, gl.ONE)` 的加色累加；修复全部逆序 `smoothstep(big, small, d)` 为 `1.0 - smoothstep(small, big, d)`。模拟 390×844 @DPR3 时树体纯白像素 1.62% → 0.19%，顶星纯白像素 17.6% → 6.0%。
-    * 所有 **14 处** GLSL `pow(base, exp)` 均已用 `max(0.0001, base)` 保护，杜绝桌面 GPU 驱动产生 NaN 导致黑屏。
-* **桌面端白屏/黑屏修复锁定**：`acquireWebGLContext()` 降级回退、着色器编译链接校验、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、DPR 上限 `2`、封面阶段暂停隐藏 WebGL 渲染、`canvas#tree-gl { z-index: 1; transform: translateZ(0); }`。
+* **清晰星星粒子着色器优化（2026-12-24 星点重设计，替代单纯降曝光）**：
+    * **5 类星点 + 17 float 顶点**：`aAux.w`（保持 8 个顶点属性槽位）：0=微小硬边星尘、1=亮珠、2=四芒 hero 星、3=树顶八芒星、4=彗星/烟花软核；`STRIDE=17`，`vMode` 最终由 `aAux.w` 赋值。粒子总数仍严格 `11,400`，子数量不变；主螺旋每 19 颗、内层螺旋每 53 颗、松针体积每 73 颗挑 1 颗四芒 hero，其余转为更小的星尘/珠点。
+    * **两通道合成**：Pass 0 硬核用预乘 Alpha + `gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)` 普通覆盖；Pass 1 仅给珠点/hero/顶星/彗星画 halo，用有界屏幕混合 `gl.ONE_MINUS_DST_COLOR`，halo 乘 `GLOW_EXPOSURE = 0.50`。每个粒子的硬核与光晕已拆开，普通星尘无十字芒、无 halo。
+    * **尺寸层级**：星尘约 `1–4 CSS px`、珠点约 `3–8`、四芒 hero 约 `9–21`、树顶暖白八芒外层约 `93` / 内层约 `46`（`28/14` 双层原值 + 硬边几何 + 独立 halo）；所有核心用 `vPointPx` 做真像素边缘 AA，不再用径向 `exp` 长尾做普通星形。
+    * **高 DPR 手机**：`resizeGL()` 在 `devicePixelRatio > 2` 时把树层 DPR 上限从 2 提到 `2.35`（`3.6M` 像素预算保护；普通屏仍上限 `2`；封面画布仍为 `2`）。`premultipliedAlpha: true`、逆序 `smoothstep` 修复与 14 处 `pow()` 的 `max(0.0001, base)` 保护保留。
+    * **390×844 @DPR3 无头 Chrome 实测**：树体 `min(RGB)≥245` 纯白像素 `0.19% → 0.14%`，`min(RGB)≥230` 亮核连通域中位面积 `31 → 10`，平均梯度 `6.4 → 7.8`；无控制台/WebGL 错误。竞品「鎏金星光」同截图对比作为观感基准，真机仍需回归。
+* **桌面端白屏/黑屏修复锁定**：`acquireWebGLContext()` 降级回退、着色器编译链接校验、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、普通屏 DPR 上限 `2`（高 DPR 手机树层另见 3.2）、封面阶段暂停隐藏 WebGL 渲染、`canvas#tree-gl { z-index: 1; transform: translateZ(0); }`。
 * **龙卷风生长节奏**：`TORNADO_DURATION_MS = 5400`（5.4 秒），首帧 `rAF` 记录 `tornadoStartMs` 并做 `Math.max(0, ...)`。
 * **5 首圣诞歌单（****`CHRISTMAS_SONGS`****）**：
     * 默认曲目 `0`：内嵌单份 Base64 MP3 轻快清爽版 *We Wish You a Merry Christmas*（**`data:audio/mpeg;base64,`** **计数必须严格为** **`1`****，严禁重写破坏**）。

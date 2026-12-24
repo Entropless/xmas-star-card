@@ -4370,7 +4370,7 @@
       attribute float aPhase;
       attribute float aRole;   // 0=trunk/bridge, 1=spiral tree, 2=comet(head/spine/plume/sparks), 3=topStar+crownSwirl, 4=burst, 5=groundDisc, 6=bg
       attribute float aProg;
-      attribute vec3 aAux;
+      attribute vec4 aAux;     // .xyz=role data; .w=point class: 0=dust 1=bead 2=four-point star 3=top star 4=comet glow
 
       uniform mat4 uProj;
       uniform mat4 uView;
@@ -4387,8 +4387,9 @@
 
       varying vec3 vColor;
       varying float vAlpha;
-      varying float vMode;    // 0=luminous star, 1=diamond sparkle, 2=soft comet glow, 3=crisp twinkling top star (non-bulb!)
+      varying float vMode;    // 0=crisp dust, 1=bead, 2=four-point star, 3=top star, 4=comet glow
       varying float vTwinkle; // dynamic shimmer passed to fragment shader for living starlight rays
+      varying float vPointPx; // actual point sprite size in framebuffer pixels, for true-pixel edge AA
 
       const float PI = 3.14159265;
       const float TAU = 6.28318530;
@@ -4419,7 +4420,6 @@
         vec3 col = aColor;
         float size = aSize;
         float alpha = 1.0;
-        vMode = 0.0;
         vTwinkle = 1.0;
 
         float twinkle = 0.76 + 0.24 * sin(uTime * 2.6 + aPhase * TAU);
@@ -4457,7 +4457,6 @@
             vec3 starBase = mix(vec3(1.0, 0.97, 0.84), uThemePrimary, uThemeAmount * 0.32);
             col = mix(starBase, vec3(1.0, 1.0, 1.0), 0.72 + flash * 0.28);
             alpha = starAppear * (0.95 + 0.05 * starTwinkle) * 0.72;
-            vMode = 3.0;
             vTwinkle = rayShimmer;
           } else if (aAux.x < 0.5) {
             float starAppear = smoothstep(0.80, 0.99, uTornado);
@@ -4466,7 +4465,6 @@
             size = aSize * (0.45 + 0.55 * starAppear) * (0.88 + 0.20 * glintPulse) * (1.0 + flash * 0.55);
             col = vec3(1.0, 1.0, 0.96);
             alpha = starAppear * (0.86 + 0.14 * glintPulse) * 0.62;
-            vMode = 1.0;
             vTwinkle = glintPulse;
           } else {
             float hNorm = clamp(aProg, 0.82, 1.0);
@@ -4507,7 +4505,6 @@
             col = mix(crownBase, vec3(1.0, 0.99, 0.92), 0.35 + flash * 0.55);
             size = aSize * (0.85 + 0.25 * fastSpark) * (1.0 + flash * 0.45);
             alpha = clamp(fastSpark * (0.78 + 0.22 * settleCrown), 0.28, 1.0);
-            vMode = (aAux.z > 0.5 && settleCrown > 0.6) ? 1.0 : 0.0;
           }
         }
         // ROLE 2: Cohesive Thick-Front -> Slender-Back Comet sweeping along the Primary Golden Spiral (~0.9 turn)
@@ -4533,16 +4530,13 @@
             if (aAux.z < 0.5) {
               col = vec3(1.0, 0.99, 0.95);
               alpha = headWindow * fadeIn * inBounds;
-              vMode = 1.0;
             } else if (aAux.z < 1.5) {
               col = mix(vec3(1.0, 0.92, 0.66), uThemePrimary, uThemeAmount * 0.45);
               alpha = headWindow * fadeIn * inBounds * 0.72;
-              vMode = 2.0;
             } else {
               float neckT = clamp(neckLag / 0.022, 0.0, 1.0);
               col = mix(vec3(1.0, 0.98, 0.90), mix(vec3(1.0, 0.85, 0.48), uThemePrimary, uThemeAmount * 0.55), neckT);
               alpha = tailWindow * fadeIn * inBounds * (0.86 - 0.25 * neckT);
-              vMode = 2.0;
             }
           } else if (aAux.x < 1.5) {
             float flowRate = aProg;
@@ -4563,7 +4557,6 @@
             col = mix(vec3(1.0, 0.99, 0.90), spineCol, smoothstep(0.08, 0.68, age));
             size = aSize * (1.35 * pow(max(0.0001, 1.0 - age), 0.95) + 0.22);
             alpha = tailWindow * fadeIn * inBounds * life * 0.92;
-            vMode = (age < 0.22) ? 2.0 : ((age < 0.58 && aSize > 4.2) ? 1.0 : 0.0);
           } else if (aAux.x < 2.5) {
             float flowRate = aProg;
             float age = fract(aAux.y + uTime * flowRate);
@@ -4585,7 +4578,6 @@
             col = mix(vec3(1.0, 0.96, 0.80), plumeCol, smoothstep(0.10, 0.65, age));
             size = aSize * (1.28 * pow(max(0.0001, 1.0 - age), 0.90) + 0.20) * (0.85 + 0.18 * twinkle);
             alpha = tailWindow * fadeIn * inBounds * life * 0.78;
-            vMode = (age < 0.30 && aSize > 3.6) ? 1.0 : 0.0;
           } else {
             float driftRate = aProg;
             float age = fract(aAux.y + uTime * driftRate);
@@ -4607,7 +4599,6 @@
             col = mix(vec3(1.0, 0.99, 0.90), spCol, smoothstep(0.08, 0.55, age));
             size = aSize * (1.10 - 0.58 * age) * (0.72 + 0.34 * twinkle);
             alpha = tailWindow * fadeIn * inBounds * sparkLife * (0.78 + 0.22 * twinkle);
-            vMode = (age < 0.45 && aSize > 2.2) ? 1.0 : 0.0;
           }
         }
         // ROLE 4: Summit Starburst Firework Cascade
@@ -4616,7 +4607,7 @@
           float activeBurst = step(CLIMB_END, uLoopPhase) * uLoopActive;
 
           float speed = aProg;
-          vec3 dir = aAux;
+          vec3 dir = aAux.xyz;
           float dragT = (1.0 - exp(-bt * 2.5)) / 2.5;
           vec3 origin = vec3(0.0, STAR_Y, 0.0);
           pos = origin + dir * (speed * dragT * 3.85);
@@ -4631,7 +4622,6 @@
           col = mix(vec3(1.0, 0.99, 0.92), bCol, smoothstep(0.0, 0.28, bt));
           size = aSize * (1.28 - 0.58 * bt) * (0.75 + 0.25 * twinkle);
           alpha = activeBurst * fadeIn * fadeOut;
-          vMode = (aSize > 3.0) ? 1.0 : 0.0;
         }
         // ROLES 0 (Organic Trunk & Branch Bridges) & 1 (Clear Spiral Garland + Volumetric Tree)
         else {
@@ -4713,7 +4703,6 @@
           col = mix(col, vec3(1.0, 0.95, 0.84), swirlEnv * 0.28);
           size *= (1.0 + swirlEnv * 0.26);
           alpha = clamp(twinkle * baseEnergy * (0.82 + 0.18 * settleTree), 0.04, 1.0);
-          vMode = (aAux.z > 0.5) ? 2.0 : ((isMainSpiral > 0.5 && aSize > 4.25 && settled > 0.5) ? 1.0 : 0.0);
         }
 
         vec4 mvPos = uView * vec4(pos, 1.0);
@@ -4723,7 +4712,17 @@
         float depthFade = (aRole < 1.5) ? clamp(1.36 - (camDepth - 7.8) * 0.11, 0.48, 1.0) : 1.0;
 
         float distScale = 36.5 / max(1.2, camDepth);
-        gl_PointSize = clamp(size * distScale * uPixelRatio, 2.6, max(2.6, uMaxPointSize));
+        // Size hierarchy: aAux.w controls visual scale (CSS px) while keeping the original aSize distribution.
+        float cls = aAux.w;
+        float classScale = 0.26;
+        float minPoint = 2.0;
+        if (cls > 0.5) { classScale = 0.46; minPoint = 2.6; }
+        if (cls > 1.5) { classScale = 1.25; minPoint = 2.6; }
+        if (cls > 2.5) { classScale = 1.0; minPoint = 2.6; }
+        gl_PointSize = clamp(size * distScale * classScale * uPixelRatio, minPoint, max(minPoint, uMaxPointSize));
+        vPointPx = gl_PointSize;
+        vMode = cls;
+        if (cls > 0.5 && cls < 2.5) vTwinkle = twinkle;
 
         vColor = col;
         vAlpha = alpha * depthFade;
@@ -4732,65 +4731,120 @@
 
     const fs = `
       precision highp float;
+      uniform float uPass;
       const float GLOW_EXPOSURE = 0.50;
       varying vec3 vColor;
       varying float vAlpha;
       varying float vMode;
       varying float vTwinkle;
+      varying float vPointPx;
 
       void main() {
         if (vAlpha <= 0.01) discard;
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d = length(uv) * 2.0;
         if (d > 1.0) discard;
+        float px = 1.0 / max(vPointPx, 1.0);
+        float aaD = max(0.022, 2.0 * px);
+        float aaX = max(1.25 * px, 0.002);
+        vec3 white = vec3(1.0, 0.985, 0.94);
 
-        if (vMode > 2.5) {
-          float core = exp(-d * d * 52.0);
-          float jewelCore = exp(-d * d * 18.0) * 0.58;
-          float ax = abs(uv.x) * 2.0;
-          float ay = abs(uv.y) * 2.0;
-          float rayV = exp(-ax * 18.0) * exp(-ay * 1.65) * (1.48 * vTwinkle);
-          float rayH = exp(-ay * 18.0) * exp(-ax * 1.85) * (1.28 * vTwinkle);
-          float d1 = abs(uv.x + uv.y) * 1.4142;
-          float d2 = abs(uv.x - uv.y) * 1.4142;
-          float glint = (exp(-d1 * 26.0) + exp(-d2 * 26.0)) * exp(-d * 3.4) * (0.72 * vTwinkle);
-          float edgeSoft = 1.0 - smoothstep(0.72, 1.0, d);
-          float intensity = (core * 2.15 + jewelCore + rayV + rayH + glint) * edgeSoft;
-          vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
-          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(starCol * outA, outA);
-        } else if (vMode > 1.5) {
-          float core = (1.0 - smoothstep(0.06, 0.36, d)) * 0.85 + exp(-d * d * 20.0) * 0.82;
-          float ax = abs(uv.x) * 2.0;
-          float ay = abs(uv.y) * 2.0;
-          float softCross = (exp(-ay * 15.0) * exp(-ax * 3.4) + exp(-ax * 15.0) * exp(-ay * 3.4)) * 0.45;
-          float halo = exp(-d * d * 7.8) * 0.34 * (1.0 - smoothstep(0.60, 1.0, d));
-          float intensity = min(1.45, core + softCross + halo);
-          vec3 cometCol = mix(vColor * 1.05, vec3(1.0, 0.99, 0.94), clamp(core * 0.48, 0.0, 1.0));
-          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(cometCol * outA, outA);
-        } else if (vMode > 0.5) {
-          float core = (1.0 - smoothstep(0.05, 0.28, d)) * 1.05 + exp(-d * d * 36.0) * 0.95;
-          float tightHalo = exp(-d * d * 12.5) * 0.28;
-          float ax = abs(uv.x) * 2.0;
-          float ay = abs(uv.y) * 2.0;
-          float rayH = exp(-ay * 30.0) * exp(-ax * 2.35);
-          float rayV = exp(-ax * 30.0) * exp(-ay * 2.35);
-          float d1 = abs(uv.x + uv.y) * 1.4142;
-          float d2 = abs(uv.x - uv.y) * 1.4142;
-          float diag = (exp(-d1 * 34.0) + exp(-d2 * 34.0)) * exp(-d * 4.5) * 0.36;
-          float edgeSoft = 1.0 - smoothstep(0.78, 1.0, d);
-          float intensity = min(1.55, core + tightHalo + (rayH + rayV) * 0.95 + diag) * edgeSoft;
-          vec3 sparkCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.55, 0.0, 1.0));
-          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(sparkCol * outA, outA);
-        } else {
-          float core = (1.0 - smoothstep(0.06, 0.34, d)) * 0.92 + exp(-d * d * 28.0) * 0.82;
-          float ax = abs(uv.x) * 2.0;
-          float ay = abs(uv.y) * 2.0;
-          float crossStar = (exp(-ay * 18.0) * exp(-ax * 3.8) + exp(-ax * 18.0) * exp(-ay * 3.8)) * 0.58;
-          float rim = exp(-d * d * 11.5) * 0.24 * (1.0 - smoothstep(0.58, 1.0, d));
-          float intensity = min(1.38, core + crossStar + rim);
-          vec3 starCol = mix(vColor * 1.08, vec3(1.0, 0.99, 0.96), clamp(core * 0.50, 0.0, 1.0));
-          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0); gl_FragColor = vec4(starCol * outA, outA);
+        // PASS 0: solid premultiplied star cores, composited with source-over.
+        if (uPass < 0.5) {
+          if (vMode < 0.5) {
+            // Dust: tiny sharp pin-point, no rays and no halo.
+            float pin = 1.0 - smoothstep(0.64, 0.92, d);
+            float hot = 1.0 - smoothstep(0.0, 0.45, d);
+            vec3 c = mix(vColor, white, 0.05 + hot * 0.18);
+            float a = clamp(pin * vAlpha * 0.93, 0.0, 1.0);
+            gl_FragColor = vec4(c * a, a);
+            return;
+          }
+          if (vMode < 1.5) {
+            // Bead: solid bright core only; its halo is drawn by pass 1.
+            float core = 1.0 - smoothstep(0.31 - aaD, 0.31 + aaD, d);
+            float hot = 1.0 - smoothstep(0.0, 0.24, d);
+            vec3 c = mix(vColor, white, clamp(0.12 + hot * 0.42, 0.0, 1.0));
+            float a = clamp(core * vAlpha, 0.0, 1.0);
+            gl_FragColor = vec4(c * a, a);
+            return;
+          }
+          if (vMode < 2.5) {
+            // Freestanding four-point sparkle: hard-edged diamond body, not a soft cross.
+            float tw = 0.78 + 0.22 * clamp(vTwinkle, 0.0, 1.2);
+            float armLen = 0.445 * tw;
+            float armWide = 0.135 * (0.90 + 0.10 * tw);
+            float ax = abs(uv.x);
+            float ay = abs(uv.y);
+            float vd = 1.0 - (ax / armWide + ay / armLen);
+            float hd = 1.0 - (ay / armWide + ax / armLen);
+            float body = smoothstep(0.0, 1.35 * px / armWide, max(vd, hd));
+            float core = 1.0 - smoothstep(0.105 - aaD, 0.105 + aaD, d);
+            float mask = max(body, core);
+            float hot = 1.0 - smoothstep(0.0, 0.20, d);
+            vec3 c = mix(vColor, white, clamp(0.16 + hot * 0.66, 0.0, 1.0));
+            float a = clamp(mask * vAlpha, 0.0, 1.0);
+            gl_FragColor = vec4(c * a, a);
+            return;
+          }
+          if (vMode < 3.5) {
+            // Top star: double-layer eight-point silhouette with true-pixel AA.
+            float tw = 0.72 + 0.28 * clamp(vTwinkle, 0.0, 1.3);
+            float armLen = 0.445 + 0.055 * tw;
+            float armWide = 0.082 + 0.012 * tw;
+            float diagLen = 0.21 + 0.09 * tw;
+            float diagWide = 0.052 + 0.008 * tw;
+            float ax = abs(uv.x);
+            float ay = abs(uv.y);
+            float aV = 1.0 - (ax / armWide + ay / armLen);
+            float aH = 1.0 - (ay / armWide + ax / armLen);
+            vec2 q = abs(vec2(uv.x + uv.y, uv.x - uv.y) * 0.70710678);
+            float dA = 1.0 - (q.x / diagWide + q.y / diagLen);
+            float dB = 1.0 - (q.y / diagWide + q.x / diagLen);
+            float m = max(max(aV, aH), max(dA, dB));
+            float body = smoothstep(0.0, 1.35 * px / diagWide, m);
+            float core = 1.0 - smoothstep(0.105 - aaD, 0.105 + aaD, d);
+            float mask = max(body, core);
+            float hot = 1.0 - smoothstep(0.0, 0.26, d);
+            vec3 c = mix(vColor, white, clamp(0.06 + hot * 0.62, 0.0, 1.0));
+            float a = clamp(mask * vAlpha, 0.0, 1.0);
+            gl_FragColor = vec4(c * a, a);
+            return;
+          }
+          // Comet / burst: compact hot core; the soft body is drawn by pass 1.
+          float core = 1.0 - smoothstep(0.20 - aaD, 0.20 + aaD, d);
+          vec3 c = mix(vColor, white, 0.32);
+          float a = clamp(core * vAlpha * 0.88, 0.0, 1.0);
+          gl_FragColor = vec4(c * a, a);
+          return;
         }
+
+        // PASS 1: low-energy halo only, composited with bounded screen blending.
+        if (vMode < 0.5) discard;
+        if (vMode < 1.5) {
+          float halo = exp(-d * d * 9.0) * (1.0 - smoothstep(0.74, 1.0, d));
+          float a = clamp(halo * vAlpha * GLOW_EXPOSURE * 0.72, 0.0, 1.0);
+          gl_FragColor = vec4(vColor * a, a);
+          return;
+        }
+        if (vMode < 2.5) {
+          float halo = exp(-d * d * 5.5) * (1.0 - smoothstep(0.74, 1.0, d));
+          float a = clamp(halo * vAlpha * GLOW_EXPOSURE * 0.82, 0.0, 1.0);
+          gl_FragColor = vec4(vColor * a, a);
+          return;
+        }
+        if (vMode < 3.5) {
+          float halo = (exp(-d * d * 3.8) * 0.32 + exp(-d * d * 12.0) * 0.22) * (1.0 - smoothstep(0.70, 1.0, d));
+          float rayH = exp(-abs(uv.x) * 20.0) * exp(-abs(uv.y) * 3.0);
+          float rayV = exp(-abs(uv.y) * 20.0) * exp(-abs(uv.x) * 3.0);
+          float a = clamp((halo * 1.3 + (rayH + rayV) * 0.30) * vAlpha * GLOW_EXPOSURE * (0.8 + 0.2 * vTwinkle), 0.0, 1.0);
+          gl_FragColor = vec4(mix(vColor, white, 0.22) * a, a);
+          return;
+        }
+        float soft = exp(-d * d * 22.0) * 0.85 + exp(-d * d * 6.0) * 0.25;
+        soft *= (1.0 - smoothstep(0.78, 1.0, d));
+        float a = clamp(soft * vAlpha * 0.52, 0.0, 1.0);
+        gl_FragColor = vec4(mix(vColor, white, 0.25) * a, a);
       }
     `;
 
@@ -4829,13 +4883,14 @@
       [pAttr.phase,     1, 10],
       [pAttr.role,      1, 11],
       [pAttr.prog,      1, 12],
-      [pAttr.aux,       3, 13]
+      [pAttr.aux,       4, 13]
     ];
     pUni.themePrimary = gl.getUniformLocation(particleProg, "uThemePrimary");
     pUni.themeFoliage = gl.getUniformLocation(particleProg, "uThemeFoliage");
     pUni.themeAccent  = gl.getUniformLocation(particleProg, "uThemeAccent");
+    pUni.pass         = gl.getUniformLocation(particleProg, "uPass");
 
-    const STRIDE = 16;
+    const STRIDE = 17;
     const data = new Float32Array(TOTAL_PARTICLES * STRIDE);
 
     function randomGroundDebrisPos() {
@@ -4852,7 +4907,7 @@
     }
 
     let cursor = 0;
-    function pushP(groundOrSky, tree, col, size, role, prog, aux) {
+    function pushP(groundOrSky, tree, col, size, role, prog, aux, pointClass = 0) {
       const o = cursor * STRIDE;
       data[o] = groundOrSky[0]; data[o + 1] = groundOrSky[1]; data[o + 2] = groundOrSky[2];
       data[o + 3] = tree[0];    data[o + 4] = tree[1];        data[o + 5] = tree[2];
@@ -4862,6 +4917,7 @@
       data[o + 11] = role;
       data[o + 12] = prog;
       data[o + 13] = aux[0];    data[o + 14] = aux[1];        data[o + 15] = aux[2];
+      data[o + 16] = pointClass;
       cursor++;
     }
 
@@ -4886,9 +4942,9 @@
         (0.25 + 0.17 * blendTop) + Math.random() * 0.05
       ];
       if (isSoftCore) {
-        pushP(ground, [tx, y, tz], col, 3.1 + Math.random() * 1.3, 0, hFrac * 0.88, [0, 0.88, 1.0]);
+        pushP(ground, [tx, y, tz], col, 3.1 + Math.random() * 1.3, 0, hFrac * 0.88, [0, 0.88, 1.0], 1);
       } else {
-        pushP(ground, [tx, y, tz], col, 2.3 + Math.random() * 1.1, 0, hFrac * 0.88, [0, 0.88, 0.0]);
+        pushP(ground, [tx, y, tz], col, 2.3 + Math.random() * 1.1, 0, hFrac * 0.88, [0, 0.88, 0.0], 0);
       }
     }
 
@@ -4922,7 +4978,8 @@
       const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
       const tx = cx + Math.cos(theta + angOffset) * r;
       const tz = cz + Math.sin(theta + angOffset) * r;
-      pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0]);
+      const pointClass = (i % 19 === 0) ? 2 : (isCoreRibbon ? 1 : 0);
+      pushP(ground, [tx, y, tz], col, sz, 1, p, [1.0, 1.0, 0], pointClass);
     }
 
     // ROLE 1b: Secondary Champagne/Ice Shimmer Spiral (850)
@@ -4941,7 +4998,7 @@
       const sz = 2.6 + Math.random() * 1.1;
       const r = coneR * depthFrac;
       const y = TREE_BOTTOM_Y + p * TREE_HEIGHT + yDroop;
-      pushP(ground, [cx + Math.cos(theta + angOffset) * r, y, cz + Math.sin(theta + angOffset) * r], col, sz, 1, p, [0.55, 0.92, 0]);
+      pushP(ground, [cx + Math.cos(theta + angOffset) * r, y, cz + Math.sin(theta + angOffset) * r], col, sz, 1, p, [0.55, 0.92, 0], i % 17 === 0 ? 1 : 0);
     }
 
     // ROLE 1c: Crisp Starry Broad Inner Helical Fill (2,600)
@@ -4979,7 +5036,8 @@
       }
       const sz = 2.4 + Math.random() * 1.3;
       const eScale = 0.68 + Math.random() * 0.16;
-      pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0]);
+      const pointClass = (i % 53 === 0) ? 2 : (i % 13 === 0 ? 1 : 0);
+      pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0], pointClass);
     }
 
     // ROLE 1d: Cone-Volume Interior Pine Stars (3,200)
@@ -5019,18 +5077,19 @@
       }
       const sz = 2.2 + Math.random() * 1.2;
       const eScale = 0.62 + Math.random() * 0.20;
-      pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0]);
+      const pointClass = (i % 73 === 0) ? 2 : (i % 19 === 0 ? 1 : 0);
+      pushP(ground, [tx, y, tz], col, sz, 1, p, [isMain, eScale, 0.0], pointClass);
     }
 
     // ROLE 2a: Blazing Comet Head + Tight Coma + Thick Glowing Front Neck (24)
-    pushP([0, 0, 0], [0, 0, 0], [1.0, 0.99, 0.95], 15.5, 2, 0.0, [0.0, 0.0, 0.0]);
-    pushP([0, 0, 0], [0, 0, 0], [1.0, 0.92, 0.66], 17.5, 2, 0.0, [0.0, 0.0, 1.0]);
+    pushP([0, 0, 0], [0, 0, 0], [1.0, 0.99, 0.95], 15.5, 2, 0.0, [0.0, 0.0, 0.0], 4);
+    pushP([0, 0, 0], [0, 0, 0], [1.0, 0.92, 0.66], 17.5, 2, 0.0, [0.0, 0.0, 1.0], 4);
     for (let i = 0; i < N_COMET_HEAD - 2; i++) {
       const f = i / (N_COMET_HEAD - 3);
       const neckLag = 0.001 + f * 0.021;
       const rad = (0.012 + f * 0.048) * (0.4 + Math.random() * 0.6);
       const sz = 9.0 - f * 3.6 + (Math.random() - 0.5) * 1.1;
-      pushP([0, 0, 0], [0, 0, 0], [1.0, 0.94, 0.72], sz, 2, neckLag, [0.0, rad, 2.0]);
+      pushP([0, 0, 0], [0, 0, 0], [1.0, 0.94, 0.72], sz, 2, neckLag, [0.0, rad, 2.0], 4);
     }
 
     // ROLE 2b: Cohesive Thick-Front -> Needle-Thin Comet Spine Stream (220)
@@ -5046,7 +5105,7 @@
       const radMult = 0.15 + Math.pow(Math.random(), 0.7) * 0.85;
       const col = spinePalette[i % spinePalette.length];
       const sz = 3.4 + Math.random() * 2.2;
-      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, flowRate, [1.0, ageSeed, radMult]);
+      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, flowRate, [1.0, ageSeed, radMult], 4);
     }
 
     // ROLE 2c: Cohesive Tapered Volumetric Outer Comet Body (220)
@@ -5062,7 +5121,7 @@
       const thickMult = 0.25 + Math.pow(Math.random(), 0.75) * 0.80;
       const col = plumePalette[i % plumePalette.length];
       const sz = 2.6 + Math.random() * 2.0;
-      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, flowRate, [2.0, ageSeed, thickMult]);
+      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, flowRate, [2.0, ageSeed, thickMult], 4);
     }
 
     // ROLE 2d: Close Sparkling Stardust shedding cleanly around the tail (180)
@@ -5078,7 +5137,7 @@
       const spreadMult = 0.25 + Math.random() * 0.85;
       const col = sparkPalette[i % sparkPalette.length];
       const sz = 1.65 + Math.random() * 1.65;
-      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, driftRate, [3.0, ageSeed, spreadMult]);
+      pushP([0, 0, 0], [0, 0, 0], col, sz, 2, driftRate, [3.0, ageSeed, spreadMult], 0);
     }
 
     // ROLE 3a: 150 Swirling Crown-Convergence Stars
@@ -5096,12 +5155,12 @@
         ? [1.0, 0.96 + Math.random() * 0.04, 0.78 + Math.random() * 0.18]
         : [1.0, 0.86 + Math.random() * 0.10, 0.46 + Math.random() * 0.22];
       const sz = (1.8 + t * 1.45) + Math.random() * 0.85;
-      pushP(ground, [tx, y, tz], col, sz, 3, 0.84 + t * 0.16, [1.0, Math.random(), isGem]);
+      pushP(ground, [tx, y, tz], col, sz, 3, 0.84 + t * 0.16, [1.0, Math.random(), isGem], isGem > 0.5 ? 2 : 1);
     }
 
     // ROLE 3b: Blazing Dual-Layer Twinkling Diamond Star
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 28.0, 3, 1.0, [0.0, 0, 0]);
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 14.0, 3, 1.0, [0.35, 0, 0]);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.78, 0.34], 28.0, 3, 1.0, [0.0, 0, 0], 3);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.93, 0.64], 14.0, 3, 1.0, [0.35, 0, 0], 3);
 
     // ROLE 4: Summit Starburst Firework Cascade (540)
     const burstPal = [[1.0, 0.94, 0.64], [1.0, 0.78, 0.40], [0.70, 0.94, 1.0], [1.0, 0.48, 0.58], [1.0, 0.99, 0.92]];
@@ -5111,7 +5170,7 @@
       const speed = 0.52 + Math.random() * 1.60;
       pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], burstPal[i % burstPal.length], 2.2 + Math.random() * 1.65, 4, speed, [
         Math.cos(elev) * Math.cos(az), Math.sin(elev), Math.cos(elev) * Math.sin(az)
-      ]);
+      ], i % 11 === 0 ? 2 : 1);
     }
 
     // ROLE 5: Ground Reflection Starlight Disc (260)
@@ -5119,13 +5178,13 @@
       const ang = Math.random() * Math.PI * 2;
       const rad = 0.25 + Math.sqrt(Math.random()) * 3.4;
       const col = Math.random() > 0.42 ? [0.76, 0.90, 1.0] : [0.98, 0.86, 0.60];
-      pushP([Math.cos(ang) * rad, -2.35 + (Math.random() - 0.5) * 0.04, Math.sin(ang) * rad], [0, 0, 0], col, 1.7 + Math.random() * 1.15, 5, 0, [0, 0, 0]);
+      pushP([Math.cos(ang) * rad, -2.35 + (Math.random() - 0.5) * 0.04, Math.sin(ang) * rad], [0, 0, 0], col, 1.7 + Math.random() * 1.15, 5, 0, [0, 0, 0], i % 11 === 0 ? 1 : 0);
     }
 
     // ROLE 6: Deep-Space Ambient Background Stars (454)
     for (let i = 0; i < N_BGSTARS; i++) {
       const sky = randomSkyPos(4.8, 12.2);
-      pushP(sky, sky, [0.80 + Math.random() * 0.2, 0.87 + Math.random() * 0.13, 1.0], 1.3 + Math.random() * 1.25, 6, 0, [0, 0, 0]);
+      pushP(sky, sky, [0.80 + Math.random() * 0.2, 0.87 + Math.random() * 0.13, 1.0], 1.3 + Math.random() * 1.25, 6, 0, [0, 0, 0], 0);
     }
 
     particleBuf = gl.createBuffer();
@@ -5353,9 +5412,14 @@
 
   function resizeGL() {
     const rect = glCanvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(300, rect.width || window.innerWidth);
     const h = Math.max(450, rect.height || window.innerHeight);
+    const rawDpr = window.devicePixelRatio || 1;
+    // Keep the long-standing 2x cap on normal displays, but give high-DPR phones
+    // more real pixels for crisp star edges (clamped by a 3.6M pixel budget).
+    const dpr = rawDpr > 2
+      ? Math.min(rawDpr, 2.35, Math.max(2, Math.sqrt(3600000 / Math.max(1, w * h))))
+      : Math.min(rawDpr, 2);
     glCanvas.width = Math.round(w * dpr);
     glCanvas.height = Math.round(h * dpr);
     glCanvas._cssW = w;
@@ -5473,11 +5537,12 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
-      gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      // Pass 0: crisp premultiplied cores with ordinary source-over alpha.
+      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       gl.useProgram(particleProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);
-      const P_STRIDE = 16 * 4;
+      const P_STRIDE = 17 * 4;
       for (let i = 0; i < pAttrList.length; i++) {
         const [loc, sz, off] = pAttrList[i];
         if (loc >= 0) {
@@ -5498,6 +5563,14 @@
       gl.uniform3fv(pUni.themePrimary, curTheme.primary);
       gl.uniform3fv(pUni.themeFoliage, curTheme.foliage);
       gl.uniform3fv(pUni.themeAccent, curTheme.accent);
+
+      gl.uniform1f(pUni.pass, 0.0);
+      gl.drawArrays(gl.POINTS, 0, TOTAL_PARTICLES);
+
+      // Pass 1: only selected particle halos, using bounded screen blending so
+      // overlapping glows approach 1.0 instead of clipping into white blobs.
+      gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(pUni.pass, 1.0);
       gl.drawArrays(gl.POINTS, 0, TOTAL_PARTICLES);
     }
 
