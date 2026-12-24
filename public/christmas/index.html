@@ -54,13 +54,6 @@
         0 0 60px rgba(212, 160, 68, 0.14);
     }
   }
-  :fullscreen .mobile-viewport,
-  :-webkit-full-screen .mobile-viewport {
-    width: min(460px, 100vw);
-    height: 100vh;
-    max-height: 100vh;
-    border-radius: 0;
-  }
 
   /* =========================================================
      STAGE 3: 3D STARRY NIGHT + CYCLONE + HD COMET RIBBON TREE
@@ -4081,19 +4074,6 @@
     }
   }
 
-  function tryEnterImmersiveFullscreen() {
-    try {
-      const doc = document;
-      if (doc.fullscreenElement || doc.webkitFullscreenElement) return;
-      const el = doc.documentElement;
-      const fn = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (typeof fn === "function") {
-        const p = fn.call(el, { navigationUI: "hide" });
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      }
-    } catch (e) {}
-  }
-
   function openGreetingCardToTree() {
     if (currentStage !== "cover") return;
     if (deliveryPhase === "flying") {
@@ -4107,8 +4087,7 @@
     clearTimeout(openTimer2);
     clearTimeout(openTimer3);
 
-    // Phase 1 (0ms): Immersive fullscreen + unlock BGM from 0:00 + stardust burst + card gently lifts
-    tryEnterImmersiveFullscreen();
+    // Phase 1 (0ms): unlock BGM from 0:00 + stardust burst + card gently lifts
     startMerryChristmasAudio(true);
     playSfx("unseal");
     spawnSealSparks();
@@ -4787,30 +4766,7 @@
             gl_FragColor = vec4(c * a, a);
             return;
           }
-          if (vMode < 3.5) {
-            // Top star: double-layer eight-point silhouette with true-pixel AA.
-            float tw = 0.72 + 0.28 * clamp(vTwinkle, 0.0, 1.3);
-            float armLen = 0.445 + 0.055 * tw;
-            float armWide = 0.082 + 0.012 * tw;
-            float diagLen = 0.21 + 0.09 * tw;
-            float diagWide = 0.052 + 0.008 * tw;
-            float ax = abs(uv.x);
-            float ay = abs(uv.y);
-            float aV = 1.0 - (ax / armWide + ay / armLen);
-            float aH = 1.0 - (ay / armWide + ax / armLen);
-            vec2 q = abs(vec2(uv.x + uv.y, uv.x - uv.y) * 0.70710678);
-            float dA = 1.0 - (q.x / diagWide + q.y / diagLen);
-            float dB = 1.0 - (q.y / diagWide + q.x / diagLen);
-            float m = max(max(aV, aH), max(dA, dB));
-            float body = smoothstep(0.0, 1.35 * px / diagWide, m);
-            float core = 1.0 - smoothstep(0.105 - aaD, 0.105 + aaD, d);
-            float mask = max(body, core);
-            float hot = 1.0 - smoothstep(0.0, 0.26, d);
-            vec3 c = mix(vColor, white, clamp(0.06 + hot * 0.62, 0.0, 1.0));
-            float a = clamp(mask * vAlpha, 0.0, 1.0);
-            gl_FragColor = vec4(c * a, a);
-            return;
-          }
+          if (vMode < 3.5) discard; // top star is rendered by the glow pass below
           // Comet / burst: compact hot core; the soft body is drawn by pass 1.
           float core = 1.0 - smoothstep(0.20 - aaD, 0.20 + aaD, d);
           vec3 c = mix(vColor, white, 0.32);
@@ -4834,11 +4790,21 @@
           return;
         }
         if (vMode < 3.5) {
-          float halo = (exp(-d * d * 3.8) * 0.32 + exp(-d * d * 12.0) * 0.22) * (1.0 - smoothstep(0.70, 1.0, d));
-          float rayH = exp(-abs(uv.x) * 20.0) * exp(-abs(uv.y) * 3.0);
-          float rayV = exp(-abs(uv.y) * 20.0) * exp(-abs(uv.x) * 3.0);
-          float a = clamp((halo * 1.3 + (rayH + rayV) * 0.30) * vAlpha * GLOW_EXPOSURE * (0.8 + 0.2 * vTwinkle), 0.0, 1.0);
-          gl_FragColor = vec4(mix(vColor, white, 0.22) * a, a);
+          // Original glowing dual-layer eight-point ray star, now in the screen-blended pass.
+          float core = exp(-d * d * 52.0);
+          float jewelCore = exp(-d * d * 18.0) * 0.58;
+          float ax = abs(uv.x) * 2.0;
+          float ay = abs(uv.y) * 2.0;
+          float rayV = exp(-ax * 18.0) * exp(-ay * 1.65) * (1.48 * vTwinkle);
+          float rayH = exp(-ay * 18.0) * exp(-ax * 1.85) * (1.28 * vTwinkle);
+          float d1 = abs(uv.x + uv.y) * 1.4142;
+          float d2 = abs(uv.x - uv.y) * 1.4142;
+          float glint = (exp(-d1 * 26.0) + exp(-d2 * 26.0)) * exp(-d * 3.4) * (0.72 * vTwinkle);
+          float edgeSoft = 1.0 - smoothstep(0.72, 1.0, d);
+          float intensity = (core * 2.15 + jewelCore + rayV + rayH + glint) * edgeSoft;
+          vec3 starCol = mix(vColor, vec3(1.0, 1.0, 1.0), clamp((core + jewelCore) * 0.88, 0.0, 1.0));
+          float outA = clamp(intensity * vAlpha * GLOW_EXPOSURE, 0.0, 1.0);
+          gl_FragColor = vec4(starCol * outA, outA);
           return;
         }
         float soft = exp(-d * d * 22.0) * 0.85 + exp(-d * d * 6.0) * 0.25;
@@ -5159,8 +5125,8 @@
     }
 
     // ROLE 3b: Blazing Dual-Layer Twinkling Diamond Star
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.78, 0.34], 28.0, 3, 1.0, [0.0, 0, 0], 3);
-    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.93, 0.64], 14.0, 3, 1.0, [0.35, 0, 0], 3);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 0.97, 0.84], 28.0, 3, 1.0, [0.0, 0, 0], 3);
+    pushP([0, TOP_STAR_Y, 0], [0, TOP_STAR_Y, 0], [1.0, 1.0, 0.96], 14.0, 3, 1.0, [0.35, 0, 0], 3);
 
     // ROLE 4: Summit Starburst Firework Cascade (540)
     const burstPal = [[1.0, 0.94, 0.64], [1.0, 0.78, 0.40], [0.70, 0.94, 1.0], [1.0, 0.48, 0.58], [1.0, 0.99, 0.92]];

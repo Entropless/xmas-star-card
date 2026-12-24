@@ -94,10 +94,10 @@
     * **左侧（****`cx = 92`****，`translate(0, 16)`）**：弯月星空 + 立体螺旋星空圣诞树 SVG（与内部 3D 树视觉一致：200 颗翠绿/薄荷/暖金/冰蓝/宝石红彩星、暖琥珀星粒树干、雪地星光圆盘、4.6 圈金色螺旋光带、彗星亮点与八芒钻石顶星）。
     * **右侧（****`cx = 226`****）**：烫金矢量花体 **`Merry Christmas`**（基于 `SnellRoundhand-Bold` 提取的纯 SVG 轮廓路径 + `gcardScriptGlow` 柔金滤镜，零外链且全设备一致）+ 上下星芒分隔线，下方居中嵌入无边框手写收件人 `请 <span class="gcard-to-name" id="envelopeRecipientName">最特别的你</span> 签收`（`MuyaoPleased` 字体 + 金色虚线下划线，带 `min-width: 0; overflow: hidden; text-overflow: ellipsis;` 防溢出）。
     * **极简开启与上下翻折动画**：无错位蜡封，直接**轻点或上滑整张贺卡**触发（右下角内嵌轻盈上浮双箭头 `.gcard-flip-cue`）：
-    * `0ms`：调用 `tryEnterImmersiveFullscreen()` + 同步解锁并**从** **`0:00`** **启动 BGM** + 底边中央迸发 28 颗金星火花 + 贺卡微抬（`phase-unseal`）；
+    * `0ms`：不再请求全屏，仅同步解锁并**从** **`0:00`** **启动 BGM** + 底边中央迸发 28 颗金星火花 + 贺卡微抬（`phase-unseal`）；
     * `220ms`：前封面绕顶部书脊 `rotateX(160deg)` **向上翻折**，整本贺卡平滑下移 `26%` 居中呈现上下两张奶油羊皮纸内页（动态同步 `#cardInnerEyebrow` 与 `#cardInnerTitle`），同时背后启动 3D 星空龙卷风；
     * `1260ms`：纯 GPU `opacity/transform` 光门绽放（`phase-bloom`），`2040ms` 完成交接进入圣诞树舞台。
-* **沉浸式全屏支持**：已添加 `100dvh`、`viewport-fit=cover`、`apple-mobile-web-app-capable`、`mobile-web-app-capable`、`apple-mobile-web-app-status-bar-style="black-translucent"`、`theme-color="#02050e"`、`:fullscreen` 样式及点击手势 `requestFullscreen({ navigationUI: "hide" })`。（注：浏览器安全限制禁止打开链接未点击前静默全屏；iOS Safari 需「添加到主屏幕」，微信内置浏览器始终保留微信顶栏。）
+* **不再请求全屏（2026-12-24）**：撤销进入圣诞树页时的自动全屏：已移除 `tryEnterImmersiveFullscreen()`、`requestFullscreen` 调用和 `:fullscreen` 尺寸样式，页面保持在普通浏览器视口；保留 `100dvh`、`viewport-fit=cover`、`theme-color="#02050e"` 与安全区适配。
 
 ### 3.2 3D 星空圣诞树 WebGL 引擎与 5 首圣诞歌单
 
@@ -105,14 +105,14 @@
     * `N_TRUNK = 950`（Role 0：350 颗柔光内核 + 600 颗清晰琥珀金树皮星点）
     * `N_SPIRAL = 8400`（Role 1：`1750` 外层黄金主螺旋 `N_PRIMARY_SPIRAL` + `850` 香槟冰蓝次螺旋 `N_SECOND_GARLAND` + **`2600`** **三股错位宽厚内螺旋清晰星粒** **`N_INNER_SPIRAL`**（非硬线、非模糊雾团）+ `3200` 8.5 层裙摆起伏圆锥体积内部松针彩星 `N_PINE_STARS`）
     * `N_COMET_HEAD = 24`、`N_COMET_SPINE = 220`、`N_COMET_PLUME = 220`、`N_COMET_SPARKS = 180`（前粗后细拖尾彗星）
-    * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒星，`aAux.w = 3` 硬边星形 + 独立 halo，保留双层八芒造型）
+    * `N_CROWN_SWIRL = 150`、`N_TOP_STAR = 2`（树顶双层八芒星：**2026-12-24 已恢复原发光星着色器**——径向核心 + 四向长芒 + 斜向 glint；`aAux.w = 3`，在 Pass 1 屏幕混合）
     * `N_BURST = 540`、`N_GROUND_RING = 260`、`N_BGSTARS = 454`
 * **清晰星星粒子着色器优化（2026-12-24 星点重设计，替代单纯降曝光）**：
     * **5 类星点 + 17 float 顶点**：`aAux.w`（保持 8 个顶点属性槽位）：0=微小硬边星尘、1=亮珠、2=四芒 hero 星、3=树顶八芒星、4=彗星/烟花软核；`STRIDE=17`，`vMode` 最终由 `aAux.w` 赋值。粒子总数仍严格 `11,400`，子数量不变；主螺旋每 19 颗、内层螺旋每 53 颗、松针体积每 73 颗挑 1 颗四芒 hero，其余转为更小的星尘/珠点。
-    * **两通道合成**：Pass 0 硬核用预乘 Alpha + `gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)` 普通覆盖；Pass 1 仅给珠点/hero/顶星/彗星画 halo，用有界屏幕混合 `gl.ONE_MINUS_DST_COLOR`，halo 乘 `GLOW_EXPOSURE = 0.50`。每个粒子的硬核与光晕已拆开，普通星尘无十字芒、无 halo。
-    * **尺寸层级**：星尘约 `1–4 CSS px`、珠点约 `3–8`、四芒 hero 约 `9–21`、树顶暖白八芒外层约 `93` / 内层约 `46`（`28/14` 双层原值 + 硬边几何 + 独立 halo）；所有核心用 `vPointPx` 做真像素边缘 AA，不再用径向 `exp` 长尾做普通星形。
+    * **两通道合成**：Pass 0 硬核用预乘 Alpha + `gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)` 普通覆盖；Pass 1 给珠点/hero 的 halo、彗星软核，并单独绘制树顶原发光星（Pass 0 跳过 `vMode=3`），用有界屏幕混合 `gl.ONE_MINUS_DST_COLOR`，halo 乘 `GLOW_EXPOSURE = 0.50`。普通星尘无十字芒、无 halo。
+    * **尺寸层级**：星尘约 `1–4 CSS px`、珠点约 `3–8`、四芒 hero 约 `9–21`；树顶星恢复原发光八芒星（`28/14` 双层），走 `vMode=3` 的径向核心 + 四向长芒 + 斜向 glint，在 Pass 1 屏幕混合，不再是硬边几何。所有核心用 `vPointPx` 做真像素边缘 AA，不再用径向 `exp` 长尾做普通星形。
     * **高 DPR 手机**：`resizeGL()` 在 `devicePixelRatio > 2` 时把树层 DPR 上限从 2 提到 `2.35`（`3.6M` 像素预算保护；普通屏仍上限 `2`；封面画布仍为 `2`）。`premultipliedAlpha: true`、逆序 `smoothstep` 修复与 14 处 `pow()` 的 `max(0.0001, base)` 保护保留。
-    * **390×844 @DPR3 无头 Chrome 实测**：树体 `min(RGB)≥245` 纯白像素 `0.19% → 0.14%`，`min(RGB)≥230` 亮核连通域中位面积 `31 → 10`，平均梯度 `6.4 → 7.8`；无控制台/WebGL 错误。竞品「鎏金星光」同截图对比作为观感基准，真机仍需回归。
+    * **验证（2026-12-24）**：390×844 @DPR3 无头 Chrome 下星点重设计后亮核连通域中位面积 `31 → 10`、平均梯度 `6.4 → 7.8`，无控制台/WebGL 错误；随后恢复原发光顶星并移除自动全屏，再次在 390×844@DPR3 验证无错误、`document.fullscreenElement === null`。竞品「鎏金星光」同截图对比作为观感基准，真机仍需回归。
 * **桌面端白屏/黑屏修复锁定**：`acquireWebGLContext()` 降级回退、着色器编译链接校验、`webglcontextlost/restored` 恢复、`ResizeObserver`、`visibilitychange`、普通屏 DPR 上限 `2`（高 DPR 手机树层另见 3.2）、封面阶段暂停隐藏 WebGL 渲染、`canvas#tree-gl { z-index: 1; transform: translateZ(0); }`。
 * **龙卷风生长节奏**：`TORNADO_DURATION_MS = 5400`（5.4 秒），首帧 `rAF` 记录 `tornadoStartMs` 并做 `Math.max(0, ...)`。
 * **5 首圣诞歌单（****`CHRISTMAS_SONGS`****）**：
